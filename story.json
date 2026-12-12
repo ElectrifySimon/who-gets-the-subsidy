@@ -1,0 +1,41 @@
+{
+ "acts": [
+  {
+   "role": "hook",
+   "claim": "The richest 40% collect 80% of Nigeria's tariff support",
+   "axis": "actor",
+   "exhibit": "nigeria_top40_share",
+   "therefore": "the transfer is aimed at consumption, not at poverty"
+  },
+  {
+   "role": "complication",
+   "claim": "In 21 of 22 measured cases the poorest 40% get less than their share",
+   "axis": "component",
+   "exhibit": "omega_cases_below_neutral",
+   "therefore": "the tariff design produces the result, not the country"
+  },
+  {
+   "role": "turn",
+   "claim": "Tuning the blocks moves 22 cases from 0.20 to neutral at best",
+   "axis": "geography",
+   "assumption": "a better block structure would fix the targeting",
+   "exhibit": "omega_gujarat",
+   "therefore": "improving the blocks moves a regressive subsidy to neutral at best"
+  },
+  {
+   "role": "consequence",
+   "claim": "A 2019 shortfall of 524 billion outran the 428 billion health budget",
+   "axis": "time",
+   "exhibit": "nigeria_2019_shortfall",
+   "therefore": "the budget pays for a transfer that misses the poor"
+  },
+  {
+   "role": "resolution",
+   "claim": "Means testing lifts the poorest 40% from 63% to 123% of a fair share",
+   "axis": "decision",
+   "exhibit": "omega_means_tested",
+   "decision_ref": "Fund a targeted transfer out of the subsidy budget and cut the price support that pays the largest meters.",
+   "therefore": "so the budget can protect the poorest household at a lower cost than the price cut does"
+  }
+ ]
+}

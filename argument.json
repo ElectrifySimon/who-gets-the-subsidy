@@ -1,0 +1,56 @@
+{
+ "audience": "Ministry, regulator and development bank officials who set or finance residential electricity tariffs and already accept that subsidies exist.",
+ "decision": "Fund a targeted transfer out of the subsidy budget and cut the price support that pays the largest meters.",
+ "hardest_questions": [
+  "Which households receive the subsidy money today?",
+  "Is this a country failure or a design failure?",
+  "What does the alternative deliver, and what does it cost?"
+ ],
+ "governing_thought": "Subsidy dollars reach the poorest at 66%",
+ "supports": [
+  {
+   "id": "s1",
+   "claim": "The richest 40% collect 80% of Nigeria's tariff support",
+   "evidence": [
+    "nigeria_top40_share",
+    "nigeria_bottom40_share",
+    "nigeria_poorest20_share"
+   ],
+   "kills_counter": "It is not leakage or corruption at the margin; the largest single recipient group is the one with the most appliances."
+  },
+  {
+   "id": "s2",
+   "claim": "In 21 of 22 measured cases the poorest 40% get less than their share",
+   "evidence": [
+    "omega_cases_below_neutral",
+    "omega_cases",
+    "omega_median"
+   ],
+   "kills_counter": "This is not one government's mistake. Twenty-two utilities across four continents produce the same sign."
+  },
+  {
+   "id": "s3",
+   "claim": "A 2019 shortfall of 524 billion outran the 428 billion health budget",
+   "evidence": [
+    "nigeria_2019_shortfall",
+    "nigeria_health_budget_2019",
+    "jharkhand_spend"
+   ],
+   "kills_counter": "The money is not free, and it is not small: it is a budget line that competes with health and education."
+  },
+  {
+   "id": "s4",
+   "claim": "Means testing lifts the poorest 40% from 63% to 123% of a fair share",
+   "evidence": [
+    "omega_means_tested",
+    "omega_electricity_existing",
+    "jharkhand_savings"
+   ],
+   "kills_counter": "Targeting is not a slogan: the measured cases show the sign of the distribution reversing, and a state budget recovering a third of its spend."
+  }
+ ],
+ "counter": {
+  "reading": "A low tariff is the only protection a poor household has, and removing it would hurt the people it is meant to help.",
+  "answer": "The low tariff already fails that test. The poorest 40% receive about a quarter of the benefit, and in Jharkhand the poorest fifth spend 12.8% of income on electricity against 3.7% for the richest fifth. A transfer funded from the same budget protects them more per unit of spending, which is what the means-tested cases show."
+ }
+}

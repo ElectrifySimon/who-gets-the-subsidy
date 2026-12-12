@@ -1,0 +1,74 @@
+{
+ "phases": {
+  "P0": {
+   "artifacts": {
+    "argument.json": "1bc79b6d99d12af4279949ede7315204295706228eb1fc89f4f417af27950ca1"
+   },
+   "signed": "2026-12-12T18:18:58+00:00"
+  },
+  "P1": {
+   "artifacts": {
+    "argument.json": "1bc79b6d99d12af4279949ede7315204295706228eb1fc89f4f417af27950ca1",
+    "story.json": "a994d680b4cae6df78cae43bb05acc6fa385ecd9fa8de4385f7f9394c921d959"
+   },
+   "signed": "2026-12-12T18:19:03+00:00"
+  },
+  "P2": {
+   "artifacts": {
+    "data/ledger.csv": "6dc4f0c3d20a2e2c2fc663d51e668f32f7a5ac1d29276c4dbc7c293e9a74b864"
+   },
+   "signed": "2026-12-12T18:20:27+00:00"
+  },
+  "P3": {
+   "artifacts": {
+    "dashboard/index.html": "6c4749189e01529d46470a65414fcd4b20063ae9a710251087bbf767636a62b0",
+    "index.html": "4bfee399263c855614f35d98748eeaee35c4a510719aacd55688a6698d3bdff0",
+    "insights/index.html": "719874ad31c82e0d608e34b2f7e9ffe0c29c3a3c79adcf890bb715a0bad2f2a1",
+    "references/index.html": "cc0751d233435fff936ffd112f02f4504f09379bb23798691c2115cbbba97e97"
+   },
+   "signed": "2026-12-12T18:20:27+00:00"
+  },
+  "P4": {
+   "artifacts": {
+    "dashboard/index.html": "8536201b06906c2c40e4e6b5b11c8b7d59fb86e16b5d270cc6368aa3786df557",
+    "index.html": "fd0a05a57eadefe61c69436bac491dcd41561c3c3a6e9d5f4a17f753c97f4c68",
+    "insights/index.html": "295af55393002e249950ab492f7e43ad028abe7014d1f52f919e1630793976d6"
+   },
+   "signed": "2026-12-12T18:22:14+00:00"
+  },
+  "P5": {
+   "artifacts": {
+    "dashboard/index.html": "357d1ad3e7c322dc4a07ccf374e5cf98e3d8224096d1ba6e867108b984a11373",
+    "index.html": "41c5800d5a87d8f67e64b66fc45c2106e99ec8d1054008491025dd55711d5b26",
+    "insights/index.html": "988990f1286420ee1047454ca7ca40eb991eed2c0105a85ed30fd28ab2026b15",
+    "references/index.html": "dc73110d94d1543f5d24e291131796d0f223e52946e3f58c260d3f99aaa19d51"
+   },
+   "signed": "2026-12-12T18:25:01+00:00"
+  },
+  "P6": {
+   "artifacts": {
+    "dashboard/index.html": "26739802fcd07b71e1b34e0029cbacdc9cd7a3ccf85809d5ab57f35e8da09343",
+    "index.html": "b0aedcb3faa0335d55f89da98b3f5496c41b2337ddba699525c589132a35a4c9",
+    "insights/index.html": "397c01a84f7dc553f73418d152b8edee83071356cbb98087138d87fd5e65a612",
+    "references/index.html": "b4b1988e2d3ba93eb93f5b424fe184b3b345d04ca2505962b1cf9cee416d51e5"
+   },
+   "signed": "2026-12-12T18:43:05+00:00"
+  },
+  "P7": {
+   "artifacts": {
+    "argument.json": "1bc79b6d99d12af4279949ede7315204295706228eb1fc89f4f417af27950ca1",
+    "fit.json": "2fe8616dcb3a92e5dbbe6cc527e5c40aa37ebfdc390df8e036fbdf4610090d0f"
+   },
+   "signed": "2026-12-12T18:43:15+00:00"
+  },
+  "P8": {
+   "artifacts": {
+    "dashboard/index.html": "26739802fcd07b71e1b34e0029cbacdc9cd7a3ccf85809d5ab57f35e8da09343",
+    "index.html": "66e79b2e08cb58e23c29647d1380636bdb60c945fc6e1cfa8441405da667a2d3",
+    "insights/index.html": "2a0555a2138519283c6b5e51c1d8256b1403511098fd5f0b2358aa9aac6150b5",
+    "references/index.html": "b4b1988e2d3ba93eb93f5b424fe184b3b345d04ca2505962b1cf9cee416d51e5"
+   },
+   "signed": "2026-12-12T18:45:03+00:00"
+  }
+ }
+}

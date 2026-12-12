@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-shell="story/v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fund a transfer, not a price · 2026</title>
+<meta name="description" content="Electricity affordability, 2026. What a tariff discount does to the household that cannot pay.">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2233">
+<style>
+:root{--ink:#16232c;--line:#dbe2e6;--accent:#0073AB;--surface:#ffffff;--muted:#58585A;
+      --font-display:Montserrat,system-ui,sans-serif;--font-ui:Inter,system-ui,sans-serif}
+[data-theme="dark"]{--ink:#ffffff;--line:rgba(255,255,255,.16);--surface:#0b1620;--muted:rgba(255,255,255,.72)}
+body{-webkit-font-smoothing:auto;text-rendering:optimizeLegibility}
+[data-theme="dark"] .btn{color:#fff!important;border-color:rgba(255,255,255,.30)!important}
+[data-theme="dark"] .btn:hover{background:rgba(255,255,255,.09)!important;border-color:#fff!important}
+[data-theme="dark"] .btn-solid{background:#0073a7!important;border-color:#0073a7!important;color:#fff!important}
+[data-theme="dark"] .btn-solid:hover{background:#0b86bd!important;border-color:#0b86bd!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.62 var(--font-ui)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* header */
+.site-header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.site-header .hd{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:59px}
+.brand{display:flex;align-items:center;gap:10px;font:600 14px/1.2 var(--font-display);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nav{display:flex;gap:8px;flex:none}
+.ibtn{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ibtn svg{width:18px;height:18px}
+.ibtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* hero */
+.hero{position:relative;background:linear-gradient(160deg,#08131f,#0b2233 55%,#0e3550);color:#fff;padding:74px 0 64px}
+.hero .eyebrow{margin:0 0 14px;font:600 12px/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.hero h1{margin:0 0 20px;max-width:100%;font:700 clamp(34px,4.6vw,60px)/1.02 var(--font-display);letter-spacing:-.03em}
+.standfirst{max-width:716px;margin:0;font-size:18px;line-height:1.55;color:rgba(255,255,255,.94)}
+.hero-mark{position:absolute;top:16px;right:24px;max-width:96px}
+@media(max-width:760px){.hero-mark{display:none}}
+/* body */
+section.act{padding:44px 0}
+section.act h2{font:600 26px/1.25 var(--font-display);margin:0 0 14px;max-width:100%}
+section.act p{max-width:680px;margin:0 0 18px}
+/* chart card: the frame, not a stage */
+.card{margin:26px 0 34px;padding:24px 24px 20px;border:1px solid var(--line);border-radius:6px;background:transparent}
+.card h3{margin:0 0 4px;font:600 20px/1.3 var(--font-display);letter-spacing:-.01em}
+.card .unit{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.card .plot{min-height:260px}
+.card .plot svg{display:block;width:100%;height:auto}
+.card .src{margin:12px 0 0;font-size:13px;color:var(--muted)}
+/* footer */
+.site-foot{border-top:1px solid var(--line);padding:34px 0;font-size:13px;color:var(--muted)}
+.ft{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.ft-left{display:flex;flex-direction:column;gap:4px}
+.ft-brand{color:var(--ink);font-weight:600}
+.ft a{display:inline-flex;align-items:center;min-height:32px;color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.ft a:hover{border-bottom-color:var(--accent)}
+@media(max-width:560px){
+  .site-header .hd{gap:8px;min-height:56px}
+  .brand{font-size:12.5px}
+  .brand-year{display:none}
+  .nav{gap:0}
+  .ibtn{width:42px;height:42px}
+  .site-foot{padding:26px 0}
+  .site-foot .ft{flex-direction:column;gap:14px}
+}
+
+.act .lead{font-size:18px;line-height:1.55;margin:0 0 20px;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0 28px}
+.stat .num{margin:0 0 6px;font:700 30px/1 var(--font-display);letter-spacing:-.02em;color:var(--accent)}
+.stat .cap{margin:0;font-size:14px;line-height:1.45;color:var(--muted);max-width:28ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:26px 0 34px}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px}
+.kpi .lab{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{margin:0 0 6px;font:700 30px/1 var(--font-display);letter-spacing:-.02em;color:var(--accent)}
+.kpi .sub{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.tablewrap{border:1px solid var(--line);border-radius:6px;overflow-x:auto;margin:26px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 12px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+.count{margin:0 0 26px;font-size:13px;color:var(--muted)}
+svg text{font-family:var(--font-ui)}
+svg .ax{fill:var(--muted);font-size:13px}
+svg .axn{fill:var(--muted);font-size:13px;text-anchor:middle}
+svg .cat{fill:var(--ink);font-size:14px;text-anchor:middle}
+svg .vl{fill:var(--ink);font-size:15px;font-weight:600}
+svg .vlm{fill:var(--ink);font-size:15px;font-weight:600;text-anchor:middle}
+svg .note{fill:var(--muted);font-size:13px}
+@media(max-width:760px){
+  .stats,.kpis{grid-template-columns:1fr}
+  svg .ax,svg .axn,svg .note{font-size:26px}
+  svg .vl,svg .vlm,svg .cat{font-size:27px}
+  .card{padding:18px 16px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap hd">
+  <a class="brand" href="../index.html">Electricity prices<span class="brand-year"> &middot; 2026</span></a>
+  <nav class="nav">
+    <a class="ibtn" href="../index.html" aria-label="What happened" title="What happened"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></a>
+    <a class="ibtn on" href="../insights/" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg></a>
+    <a class="ibtn" href="../dashboard/" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></a>
+    <button class="ibtn" type="button" data-toggle-theme aria-label="Switch theme" title="Switch theme" style="background:none;cursor:pointer;font:600 13px var(--font-display)">Aa</button>
+    <a class="ibtn" href="../references/" aria-label="References" title="References"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg></a>
+  </nav>
+</div></header>
+<section class="hero"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg></div>
+  <div class="wrap">
+    <p class="eyebrow">What works</p>
+    <h1>Fund a transfer, not a price</h1>
+    <p class="standfirst">Publish who receives the money, move the 80% that misses the poor out of the tariff, and name what the saving buys.</p>
+  </div>
+</section>
+<main class="wrap">
+<section class="act"><h2>A published subsidy budget puts 80% with the top 40%</h2><p>No ministry can defend a transfer it has not measured. Nigeria publishes the share of its tariff shortfall by household group, and that single table settles the argument: 80% of the spending reaches the richest 40%, and less than 2% reaches the poorest fifth. A government that publishes this number annually makes the reform arguable on evidence rather than on ideology. The decision it supports is to fund a targeted transfer out of the subsidy budget and cut the price support that pays the largest meters, and that is the argument the evidence carries.</p><p>The measurement is cheap where a household survey already exists, and it needs no new registry. Consumption from the survey, multiplied by the gap between price and cost of supply, produces the same index the World Bank uses across 22 cases.</p><div class="stats"><div class="stat"><b>80%</b><span>to the richest 40% in Nigeria</span></div><div class="stat"><b>8%</b><span>to the bottom 40%</span></div><div class="stat"><b>2%</b><span>to the poorest 20%</span></div></div></section><section class="act"><h2>Means testing reaches 123% where the price reaches 63%</h2><p>Means-tested electricity subsidies reach an index of 1.23 where quantity-based ones reach 0.63, and the difference is the instrument rather than the budget. Money spent through the tariff is rationed by consumption; money spent through an assessment is rationed by eligibility, so the same envelope can be concentrated on households below a threshold.</p><p>The design constraint is exclusion. Means-tested schemes miss between 75% and 98% of poor households in the cases measured, which is why the transfer has to be simple enough to administer and generous enough to matter, and why a cost-recovering tariff above a small lifeline block is the usual companion.<figure class="card"><h3>A transfer reaches 123% where the price reaches 63%</h3><p class="unit">(index, 1.00 neutral) Targeting method, electricity.</p><div class="plot chart"><svg viewBox="0 0 720 340" role="img" preserveAspectRatio="xMidYMid meet"><line x1="112" y1="34" x2="112" y2="286" stroke="#dbe3e8" stroke-width="1"/><rect x="112" y="55.0" width="204.9" height="42.0" fill="#c9d6dd" rx="3"/><text class="vl" x="328.9" y="81.0">0.63</text><text class="cat" x="120" y="47.0" text-anchor="start">Quantity</text><rect x="112" y="139.0" width="292.7" height="42.0" fill="#c9d6dd" rx="3"/><text class="vl" x="416.7" y="165.0">0.9</text><text class="cat" x="120" y="131.0" text-anchor="start">Geographic</text><rect x="112" y="223.0" width="400.0" height="42.0" fill="#0073AB" rx="3"/><text class="vl" x="524.0" y="249.0">1.23</text><text class="cat" x="120" y="215.0" text-anchor="start">Means-tested</text></svg></div><p class="src">Source: World Bank (2006).</p></figure></section><section class="act"><h2>Capping the tariff at 300 kWh frees 306 crore rupees</h2><p>Jharkhand spends 984 crore rupees a year on residential electricity subsidies and could release 306 crore of it by restricting the benefit above 300 kWh a month, a level few poor households reach. A saving without a destination is a cut, so the proposal pairs the tariff change with the transfer it funds, and the pairing is what makes it survivable in a state assembly.</p><div class="tablewrap"><table class=""><thead><tr><th>Instrument</th><th>Size</th><th>Where it lands</th></tr></thead><tbody><tr><td>Targeted transfer</td><td>123% of a fair share</td><td>Households below a published threshold</td></tr><tr><td>Geographic targeting</td><td>90% of a fair share</td><td>Regions with concentrated poverty</td></tr><tr><td>Quantity targeting</td><td>63% of a fair share</td><td>Whoever consumes most</td></tr></tbody></table></div></section>
+</main>
+<footer class="site-foot"><div class="wrap ft">
+  <div class="ft-left">
+    <span class="ft-brand">Electricity prices &middot; ElectrifySimon</span>
+    <span>Built December 2026</span>
+  </div>
+  <div class="ft-right">Sources and methods in <a href="../references/">References</a></div>
+</div></footer>
+<script>
+(function(){var b=document.querySelector('[data-toggle-theme]');if(!b)return;
+b.addEventListener('click',function(){var h=document.documentElement;
+h.setAttribute('data-theme',h.getAttribute('data-theme')==='dark'?'light':'dark');});})();
+(function(){var t=document.getElementById('ledger');if(!t)return;
+var body=t.tBodies[0],rows=[].slice.call(body.rows),count=document.getElementById('count');
+function paint(){var n=body.rows.length;if(count)count.textContent=n+' countries';}
+[].forEach.call(t.querySelectorAll('th[data-sort]'),function(th){
+ var dir=1;th.style.cursor='pointer';
+ th.addEventListener('click',function(){
+  var i=[].indexOf.call(th.parentNode.children,th);
+  rows.sort(function(a,b){var x=a.cells[i].dataset.v||a.cells[i].textContent,y=b.cells[i].dataset.v||b.cells[i].textContent;
+   var nx=parseFloat(x),ny=parseFloat(y);
+   return (isNaN(nx)||isNaN(ny)?x.localeCompare(y):nx-ny)*dir;});
+  dir=-dir;rows.forEach(function(r){body.appendChild(r);});paint();});});
+paint();})();
+</script>
+</body>
+</html>

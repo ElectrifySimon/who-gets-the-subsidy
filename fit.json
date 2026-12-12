@@ -1,0 +1,20 @@
+{
+ "verdict": "pass",
+ "answers": [
+  {
+   "question": "Which households receive the subsidy money today?",
+   "answered": true,
+   "section": "s1"
+  },
+  {
+   "question": "Is this a country failure or a design failure?",
+   "answered": true,
+   "section": "s2"
+  },
+  {
+   "question": "What does the alternative deliver, and what does it cost?",
+   "answered": true,
+   "section": "s4"
+  }
+ ]
+}

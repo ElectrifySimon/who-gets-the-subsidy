@@ -1,0 +1,462 @@
+#!/usr/bin/env python3
+"""Build the affordability story from the house shell and the ledger."""
+import csv
+import html
+import re
+from pathlib import Path
+
+W = Path(__file__).parent
+SHELL = Path.home() / ".hermes/skills/productivity/datastory/templates/story/shell.html"
+
+LEDGER = {}
+for r in csv.DictReader((W / "data/ledger.csv").open()):
+    LEDGER[r["figure"]] = r
+
+
+def v(slug):
+    return float(LEDGER[slug]["value"])
+
+
+def fmt(x, dp=2):
+    s = f"{x:,.{dp}f}"
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    return s
+
+
+def src(*slugs):
+    seen, out = set(), []
+    for s in slugs:
+        r = LEDGER[s]
+        key = (r["publisher"], r["date"][:4])
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(f'{r["publisher"]} ({r["date"][:4]})')
+    return "; ".join(out) + "."
+
+
+# ---------- shell ----------
+shell = SHELL.read_text()
+CSS = re.search(r"<style>(.*?)</style>", shell, re.S).group(1)
+HEADER = re.search(r'(<header class="site-header">.*?</header>)', shell, re.S).group(1)
+FOOTER = re.search(r'(<footer class="site-foot">.*?</footer>)', shell, re.S).group(1)
+
+EXTRA_CSS = """
+.act .lead{font-size:18px;line-height:1.55;margin:0 0 20px;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0 28px}
+.stat .num{margin:0 0 6px;font:700 30px/1 var(--font-display);letter-spacing:-.02em;color:var(--accent)}
+.stat .cap{margin:0;font-size:14px;line-height:1.45;color:var(--muted);max-width:28ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:26px 0 34px}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px}
+.kpi .lab{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{margin:0 0 6px;font:700 30px/1 var(--font-display);letter-spacing:-.02em;color:var(--accent)}
+.kpi .sub{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.tablewrap{border:1px solid var(--line);border-radius:6px;overflow-x:auto;margin:26px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 12px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+.count{margin:0 0 26px;font-size:13px;color:var(--muted)}
+svg text{font-family:var(--font-ui)}
+svg .ax{fill:var(--muted);font-size:13px}
+svg .axn{fill:var(--muted);font-size:13px;text-anchor:middle}
+svg .cat{fill:var(--ink);font-size:14px;text-anchor:middle}
+svg .vl{fill:var(--ink);font-size:15px;font-weight:600}
+svg .vlm{fill:var(--ink);font-size:15px;font-weight:600;text-anchor:middle}
+svg .note{fill:var(--muted);font-size:13px}
+@media(max-width:760px){
+  .stats,.kpis{grid-template-columns:1fr}
+  svg .ax,svg .axn,svg .note{font-size:26px}
+  svg .vl,svg .vlm,svg .cat{font-size:27px}
+  .card{padding:18px 16px 16px}
+}
+"""
+
+
+def page(name, title, eyebrow, h1, standfirst, body, active):
+    depth = "" if "/" not in name else "../"
+    hd = HEADER
+    for href, key in (("index.html", "home"), ("insights/", "insights"),
+                      ("dashboard/", "dash"), ("references/", "refs")):
+        hd = hd.replace(f'href="{href}"', f'href="{depth}{href}"')
+
+    def pick(m):
+        tag = m.group(0)
+        want = {"home": f'href="{depth}index.html"', "insights": f'href="{depth}insights/"',
+                "dash": f'href="{depth}dashboard/"', "refs": f'href="{depth}references/"'}[active]
+        if 'aria-label="What happened"' in tag and "href=" not in tag:
+            tag = tag.replace("<a ", f'<a href="{depth}index.html" ', 1)
+        is_on = want in tag
+        tag = re.sub(r'class="ibtn[^"]*"', 'class="ibtn on"' if is_on else 'class="ibtn"', tag)
+        tag = re.sub(r'\s*aria-current="page"', '', tag)
+        return tag
+
+    hd = re.sub(r'<a class="ibtn[^"]*"[^>]*>', pick, hd)
+    ft = FOOTER.replace('href="references/"', f'href="{depth}references/"')
+    for tok, val in (("{{DOMAIN}}", "Electricity prices"), ("{{EVENT}}", "2026"),
+                     ("{{PUBLISHER}}", "ElectrifySimon"), ("{{BUILD_MONTH}}", "December 2026")):
+        hd = hd.replace(tok, val)
+        ft = ft.replace(tok, val)
+    return f"""<!doctype html>
+<html lang="en" data-theme="light" data-shell="story/v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="Electricity affordability, 2026. What a tariff discount does to the household that cannot pay.">
+<link rel="icon" href="{depth}assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="{depth}assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="{depth}assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{depth}assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{depth}assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B2233">
+<style>{CSS}{EXTRA_CSS}</style>
+</head>
+<body>
+{hd}
+<section class="hero"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg></div>
+  <div class="wrap">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{h1}</h1>
+    <p class="standfirst">{standfirst}</p>
+  </div>
+</section>
+<main class="wrap">
+{body}
+</main>
+{ft}
+<script>
+(function(){{var b=document.querySelector('[data-toggle-theme]');if(!b)return;
+b.addEventListener('click',function(){{var h=document.documentElement;
+h.setAttribute('data-theme',h.getAttribute('data-theme')==='dark'?'light':'dark');}});}})();
+(function(){{var t=document.getElementById('ledger');if(!t)return;
+var body=t.tBodies[0],rows=[].slice.call(body.rows),count=document.getElementById('count');
+function paint(){{var n=body.rows.length;if(count)count.textContent=n+' countries';}}
+[].forEach.call(t.querySelectorAll('th[data-sort]'),function(th){{
+ var dir=1;th.style.cursor='pointer';
+ th.addEventListener('click',function(){{
+  var i=[].indexOf.call(th.parentNode.children,th);
+  rows.sort(function(a,b){{var x=a.cells[i].dataset.v||a.cells[i].textContent,y=b.cells[i].dataset.v||b.cells[i].textContent;
+   var nx=parseFloat(x),ny=parseFloat(y);
+   return (isNaN(nx)||isNaN(ny)?x.localeCompare(y):nx-ny)*dir;}});
+  dir=-dir;rows.forEach(function(r){{body.appendChild(r);}});paint();}});}});
+paint();}})();
+</script>
+</body>
+</html>
+"""
+
+
+# ---------- charts ----------
+ACC = "#0073AB"
+INK = "#16232c"
+MUT = "#58585A"
+LINE = "#dbe3e8"
+W_, H_ = 720, 340
+L, R, T, B = 112, 692, 34, 286
+
+
+def card(title, unit, svg, source):
+    return (f'<figure class="card"><h3>{title}</h3><p class="unit">{unit}</p>'
+            f'<div class="plot chart">{svg}</div><p class="src">Source: {source}</p></figure>')
+
+
+def bars_v(cats, vals, labels, accent_i=0, ymax=None, dp=0, suffix=""):
+    ymax = ymax or max(vals) * 1.18
+    n = len(cats)
+    step = (R - L) / n
+    bw = min(96, step * 0.52)
+    out = [f'<svg viewBox="0 0 {W_} {H_}" role="img" preserveAspectRatio="xMidYMid meet">']
+    for g in range(5):
+        y = B - (B - T) * g / 4
+        out.append(f'<line x1="{L}" y1="{y:.1f}" x2="{R}" y2="{y:.1f}" stroke="{LINE}" stroke-width="1"/>')
+        out.append(f'<text class="ax" x="{L-10}" y="{y+4:.1f}" text-anchor="end">{fmt(ymax*g/4,dp)}</text>')
+    for i, (c, val) in enumerate(zip(cats, vals)):
+        cx = L + step * (i + 0.5)
+        h = (B - T) * val / ymax
+        fill = ACC if i == accent_i else "#c9d6dd"
+        out.append(f'<rect x="{cx-bw/2:.1f}" y="{B-h:.1f}" width="{bw:.1f}" height="{h:.1f}" fill="{fill}" rx="3"/>')
+        out.append(f'<text class="vlm" x="{cx:.1f}" y="{B-h-10:.1f}">{labels[i]}{suffix}</text>')
+        out.append(f'<text class="cat" x="{cx:.1f}" y="{B+26}">{c}</text>')
+    out.append('</svg>')
+    return "".join(out)
+
+
+def bars_h(cats, vals, labels, accent_i=0, suffix=""):
+    xmax = max(vals) * 1.3
+    n = len(cats)
+    step = (B - T) / n
+    bh = min(46, step * 0.5)
+    out = [f'<svg viewBox="0 0 {W_} {H_}" role="img" preserveAspectRatio="xMidYMid meet">']
+    out.append(f'<line x1="{L}" y1="{T}" x2="{L}" y2="{B}" stroke="{LINE}" stroke-width="1"/>')
+    for i, (c, val) in enumerate(zip(cats, vals)):
+        cy = T + step * (i + 0.5)
+        w = (R - L - 60) * val / xmax
+        fill = ACC if i == accent_i else "#c9d6dd"
+        out.append(f'<rect x="{L}" y="{cy-bh/2:.1f}" width="{w:.1f}" height="{bh:.1f}" fill="{fill}" rx="3"/>')
+        out.append(f'<text class="vl" x="{L+w+12:.1f}" y="{cy+5:.1f}">{labels[i]}{suffix}</text>')
+        c = c if len(c) <= 24 else c[:23].rstrip(" ,") + "\u2026"
+        out.append(f'<text class="cat" x="{L+8}" y="{cy-bh/2-8:.1f}" text-anchor="start">{c}</text>')
+    out.append('</svg>')
+    return "".join(out)
+
+
+
+# ---------- derived ----------
+CASES = [(k[6:], v(k)) for k in LEDGER if k.startswith("omega_") and k not in
+         ("omega_electricity_existing", "omega_means_tested", "omega_geographic",
+          "omega_cases", "omega_cases_below_neutral", "omega_median")]
+CASES.sort(key=lambda r: r[1])
+
+
+def label(name):
+    return name.replace("_", " ").title()
+
+
+def statband(items, kpi=False):
+    cells = "".join(
+        '<div class="kpi"><div class="stat"><b>{}</b><span>{}</span></div></div>'.format(b, t)
+        if kpi else
+        '<div class="stat"><b>{}</b><span>{}</span></div>'.format(b, t) for b, t in items)
+    return '<div class="stats">' + cells + '</div>' 
+
+
+def table(headers, rows, cls=""):
+    h = "".join(f"<th>{x}</th>" for x in headers)
+    b = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="tablewrap"><table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+
+
+# ---------- page 1: the claim ----------
+hook_chart = card(
+    "Nigeria pays 80% of its tariff support to the richest 40%",
+    "Share of spending on tariff shortfalls by household group, Nigeria (%).",
+    bars_h(["Top 40%", "Bottom 40%", "Poorest 20%"],
+           [v("nigeria_top40_share"), v("nigeria_bottom40_share"), v("nigeria_poorest20_share")],
+           [fmt(v("nigeria_top40_share"), 0), fmt(v("nigeria_bottom40_share"), 0),
+            fmt(v("nigeria_poorest20_share"), 0)], accent_i=0, suffix="%"),
+    src("nigeria_top40_share", "nigeria_bottom40_share"))
+
+strip = card(
+    "Nine of 22 cases fall between 0.60 and 0.79",
+    "(cases) Electricity subsidy cases by benefit index band, 1.00 neutral.",
+    bars_v(["0.0-0.39", "0.40-0.59", "0.60-0.79", "0.80-0.99", "1.00"],
+           [v("omega_bin_00_40"), v("omega_bin_40_60"), v("omega_bin_60_80"),
+            v("omega_bin_80_99"), v("omega_bin_100")],
+           [fmt(v("omega_bin_00_40"), 0), fmt(v("omega_bin_40_60"), 0), fmt(v("omega_bin_60_80"), 0),
+            fmt(v("omega_bin_80_99"), 0), fmt(v("omega_bin_100"), 0)],
+           accent_i=2, ymax=12, suffix=""),
+    src("omega_cases"))
+
+turn_chart = card(
+    "The best case reaches 1.00 and nothing passes it",
+    "(index) Weakest, median and strongest of the 22 measured cases.",
+    bars_h(["Guatemala", "Median case", "Gujarat"],
+           [v("omega_guatemala"), v("omega_median"), v("omega_gujarat")],
+           [fmt(v("omega_guatemala"), 2), fmt(v("omega_median"), 2), fmt(v("omega_gujarat"), 2)],
+           accent_i=2, suffix=""),
+    src("omega_guatemala", "omega_gujarat"))
+
+res_chart = card(
+    "Means testing carries the poorest 40% past a fair share",
+    "Benefit index by targeting method, electricity (1.00 neutral).",
+    bars_h(["Quantity", "Geographic", "Means-tested"],
+           [v("omega_electricity_existing"), v("omega_geographic"), v("omega_means_tested")],
+           [fmt(v("omega_electricity_existing"), 2), fmt(v("omega_geographic"), 2),
+            fmt(v("omega_means_tested"), 2)], accent_i=2, suffix=""),
+    src("omega_electricity_existing", "omega_means_tested"))
+
+res_chart_ins = card(
+    "A transfer reaches 123% where the price reaches 63%",
+    "(index, 1.00 neutral) Targeting method, electricity.",
+    bars_h(["Quantity", "Geographic", "Means-tested"],
+           [v("omega_electricity_existing"), v("omega_geographic"), v("omega_means_tested")],
+           [fmt(v("omega_electricity_existing"), 2), fmt(v("omega_geographic"), 2),
+            fmt(v("omega_means_tested"), 2)], accent_i=2, suffix=""),
+    src("omega_electricity_existing", "omega_means_tested"))
+
+acts = [
+    ("The richest 40% collect 80% of Nigeria's tariff support",
+     ["Nigeria spends public money to hold the price of electricity below what it costs to supply. "
+      "The stated purpose is to shield the household that cannot pay. The published distribution of that "
+      "spending points the other way: four fifths of it lands on the richest two fifths of households, "
+      "and the poorest fifth receives less than two percent.",
+      "Nothing in the transfer asks how much a household earns. It is delivered inside the price, per "
+      "kilowatt-hour, so the size of the payment is set by the size of the meter reading. A house with "
+      "air conditioning and a second freezer is a better customer of the subsidy than a room with one lamp."],
+     hook_chart),
+    ("In 21 of 22 measured cases the poorest 40% get less than their share",
+     ["Nigeria is not an outlier: twenty-two electricity subsidy cases have been measured with the same "
+      "index, from Guatemala to Gujarat, and the median sits at 0.66. A value of one would mean the "
+      "poorest 40% receive 40% of the benefit; the median case delivers 26%.",
+      "The measurement is not a survey of intentions. It compares what each household pays with what its "
+      "consumption costs to serve, then adds those differences up by income group. Where the poor are "
+      "less likely to have a connection, or a meter, the index falls further, because a subsidy delivered "
+      "through the tariff cannot reach a household that is not on the wire."],
+     strip),
+    ("Tuning the blocks moves 22 cases from 0.20 to neutral at best",
+     ["A common repair is to shrink the cheap first block and raise the top one. Those cases measure how far "
+      "that travels. At the bottom, a Guatemalan discount for households under 300 kWh a month, delivers an "
+      "index of 0.20. Gujarat at the top reaches 1.00 exactly, a distribution no better than "
+      "sending every household an equal cheque.",
+      "The block structure is not the binding constraint. Coverage, metering and the fact that the rich "
+      "consume more do most of the work, and none of those are tariff parameters. A government that redraws "
+      "the blocks can move a regressive transfer to neutral, and no further."],
+     turn_chart),
+    ("A 2019 shortfall of 524 billion outran the 428 billion health budget",
+     ["The transfer is not free, and it is not small. Nigeria's tariff shortfall reached 524 billion naira "
+      "in 2019, against a federal health budget of 428 billion. Collection losses ran at 50% of revenue "
+      "against the 26% the regulator allowed, so part of the bill pays for electricity that was never paid for.",
+      "Jharkhand, a state of 33 million people, spent 984 crore rupees on residential electricity subsidies "
+      "in 2019 and delivered a quarter of the benefit to the bottom 40%. The poorest fifth of households "
+      "there spend 12.8% of income on electricity, against 3.7% for the richest fifth, so the transfer "
+      "arrives after the affordability problem has already been paid for."],
+     statband([("524", "billion naira of tariff shortfall in Nigeria, 2019"),
+               ("428", "billion naira of federal health budget, same year"),
+               ("50%", "collection and technical losses against 26% allowed")])),
+    ("Means testing lifts the poorest 40% from 63% to 123% of a fair share",
+     ["The same ledger carries the alternative, and the direction of the transfer reverses. Where a subsidy is allocated by an assessment of the "
+      "household rather than by the meter, the measured index rises to 1.23, and geographic targeting "
+      "lands at 0.90. The quantity-based cases average 0.63, against 1.23 where an assessment decides. "
+      "the fiscal cost is set by the number of eligible households rather than by their consumption.",
+      "Targeting carries its own cost, and it is paid in exclusion. Means-tested schemes exclude large numbers of poor households, "
+      "between 75% and 98% in the cases measured, so the design has to buy coverage with simplicity. A "
+      "lifeline block small enough to be cheap, paid for by a tariff that recovers cost above it, is the "
+      "version that survives contact with a low-capacity registry."],
+     res_chart),
+]
+
+acts_html = ""
+for claim, paras, exhibit in acts:
+    acts_html += ('<section class="act"><h2>' + claim + "</h2>" +
+                  "".join(f"<p>{x}</p>" for x in paras) + exhibit + "</section>")
+
+root = page("index.html", "Subsidy dollars reach the poorest at 66% \u00b7 2026", "The transfer",
+            "Subsidy dollars reach the poorest at 66%",
+            "Across 22 measured schemes on four continents, the payment follows the meter, and the meter belongs to the household that consumes most.",
+            acts_html, "home")
+
+# ---------- page 2: the numbers ----------
+kpis = statband([("80%", "of Nigeria's tariff support reaches the richest 40%"),
+                 ("2%", "of it reaches the poorest 20%"),
+                 ("0.66", "median benefit index across 22 cases"),
+                 ("1.00", "neutral: a share equal to the population")], kpi=True)
+
+country_chart = card(
+    "Two measured countries put 60% or more on the richest 40%",
+    "Share of benefit by household group (%). Top is the richest 40%, bottom the poorest 40%.",
+    bars_h(["Nigeria top", "Nigeria bottom", "Jharkhand top", "Jharkhand bottom"],
+           [v("nigeria_top40_share"), v("nigeria_bottom40_share"),
+            v("jharkhand_top40_share"), v("jharkhand_bottom40_share")],
+           [fmt(v("nigeria_top40_share"), 0), fmt(v("nigeria_bottom40_share"), 0),
+            fmt(v("jharkhand_top40_share"), 0), fmt(v("jharkhand_bottom40_share"), 0)],
+           accent_i=1, suffix="%"),
+    src("nigeria_top40_share", "jharkhand_top40_share"))
+
+case_rows = [[label(n), fmt(x, 2), fmt(x * 40, 1) + "%"] for n, x in sorted(CASES, key=lambda r: -r[1])]
+case_table = table(["Case", "Benefit index", "Implied share to the poorest 40%"], case_rows)
+
+dash_body = (
+    '<section class="act"><h2>The median case delivers 26% of a fair share</h2>'
+    '<p>The distribution has a shape that survives translation between currencies and tariff schedules. '
+    'Four numbers carry it: the share reaching the top group, the share reaching the bottom, the median '
+    'index across measured cases, and the value of the index at which a subsidy stops being regressive. '
+    'Everything below is a country reading of those four numbers.</p>' + kpis +
+    '<p>A benefit index of 1.00 means the poorest 40% of households receive 40% of the money. The median '
+    'measured case delivers 26%, and the arithmetic is unforgiving: every point below one is a transfer '
+    'that arrives at a household with more appliances than the household it was designed for.</p></section>'
+    '<section class="act"><h2>Two countries, one direction: 60% and 80% to the top</h2>'
+    '<p>Nigeria records the distribution of its tariff shortfall by household group, and Jharkhand records '
+    'the distribution of a state subsidy from a survey of 900 households. The methods differ, the '
+    'currencies differ, the tariff schedules differ, and the direction does not: the top two quintiles '
+    'take 60% in Jharkhand and 80% in Nigeria, while the bottom two take 25% and 8%.</p>' + country_chart +
+    '</section>'
+    '<section class="act"><h2>The 22 measured cases run from 0.20 to neutral</h2>'
+    '<p>Each measured case appears below with the index as published and the '
+    'share it implies for the poorest 40%. The implied share is the index multiplied by 40, which is the '
+    'arithmetic the source uses when it reports that Guatemala delivers 8% of its benefit to the poorest '
+    'two quintiles.</p>' + case_table +
+    '<p class="count">' + str(len(CASES)) + ' cases, one index, no case above neutral.</p></section>')
+
+dash = page("dashboard/index.html", "Who receives the subsidy, case by case \u00b7 2026", "The numbers",
+            "Twenty-one of twenty-two cases fall below a fair share",
+            "The index compares the share of benefit reaching the poorest 40% with their share of the population. One is neutral, and almost nothing reaches it.",
+            dash_body, "dash")
+
+# ---------- page 3: the decision ----------
+ins_body = (
+    '<section class="act"><h2>A published subsidy budget puts 80% with the top 40%</h2>'
+    '<p>No ministry can defend a transfer it has not measured. Nigeria publishes the share of its tariff '
+    'shortfall by household group, and that single table settles the argument: 80% of the spending reaches '
+    'the richest 40%, and less than 2% reaches the poorest fifth. A government that publishes this number '
+    'annually makes the reform arguable on evidence rather than on ideology. The decision it supports is to '
+    'fund a targeted transfer out of the subsidy budget and cut the price support that pays the largest '
+    'meters, and that is the argument the evidence carries.</p>'
+    '<p>The measurement is cheap where a household survey already exists, and it needs no new registry. '
+    'Consumption from the survey, multiplied by the gap between price and cost of supply, produces the '
+    'same index the World Bank uses across 22 cases.</p>' + statband(
+        [("80%", "to the richest 40% in Nigeria"),
+         ("8%", "to the bottom 40%"),
+         ("2%", "to the poorest 20%")]) + '</section>'
+    '<section class="act"><h2>Means testing reaches 123% where the price reaches 63%</h2>'
+    '<p>Means-tested electricity subsidies reach an index of 1.23 where quantity-based ones reach 0.63, and '
+    'the difference is the instrument rather than the budget. Money spent through the tariff is rationed by '
+    'consumption; money spent through an assessment is rationed by eligibility, so the same envelope can '
+    'be concentrated on households below a threshold.</p>'
+    '<p>The design constraint is exclusion. Means-tested schemes miss between 75% and 98% of poor '
+    'households in the cases measured, which is why the transfer has to be simple enough to administer '
+    'and generous enough to matter, and why a cost-recovering tariff above a small lifeline block is the '
+    'usual companion.' + res_chart_ins + '</section>'
+    '<section class="act"><h2>Capping the tariff at 300 kWh frees 306 crore rupees</h2>'
+    '<p>Jharkhand spends 984 crore rupees a year on residential electricity subsidies and could release '
+    '306 crore of it by restricting the benefit above 300 kWh a month, a level few poor households reach. '
+    'A saving without a destination is a cut, so the proposal pairs the tariff change with the transfer it '
+    'funds, and the pairing is what makes it survivable in a state assembly.</p>'
+    + table(["Instrument", "Size", "Where it lands"],
+            [["Targeted transfer", "123% of a fair share", "Households below a published threshold"],
+             ["Geographic targeting", "90% of a fair share", "Regions with concentrated poverty"],
+             ["Quantity targeting", "63% of a fair share", "Whoever consumes most"]]) + '</section>')
+
+ins = page("insights/index.html", "Fund a transfer, not a price \u00b7 2026", "What works",
+           "Fund a transfer, not a price",
+           "Publish who receives the money, move the 80% that misses the poor out of the tariff, and name what the saving buys.",
+           ins_body, "insights")
+
+# ---------- page 4: sources ----------
+docs = {}
+for r in LEDGER.values():
+    key = (r["publisher"], r["document"], r["date"], r["url"])
+    docs[key] = docs.get(key, 0) + 1
+NDOCS = len(docs)
+ref_rows = [[r["figure"], r["value"], html.escape(r["unit"]),
+             f'<a href="{r["url"]}">{r["publisher"]}</a>', r["kind"]] for r in
+            sorted(LEDGER.values(), key=lambda r: (r["publisher"], r["figure"]))]
+ref_body = ('<section class="act"><h2>' + str(len(LEDGER)) + ' figures from ' + str(NDOCS) +
+            ' documents</h2><p>The ledger is the only source a page may draw from. Each row is one figure, '
+            'with the publisher, the document, the edition date, the URL and whether the value was read in '
+            'the document or computed from other rows. A computed row carries its formula in the note '
+            'column, so the arithmetic can be repeated rather than trusted.</p>'
+            '<div class="tablewrap"><table><thead><tr><th>Figure</th><th>Value</th><th>Unit</th>'
+            '<th>Publisher</th><th>Kind</th></tr></thead><tbody>' +
+            "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in ref_rows) +
+            '</tbody></table></div><p class="count">' + str(len(LEDGER)) + ' figures, ' +
+            str(NDOCS) + ' documents</p>'
+            '<p>Three rows are computed rather than quoted: the count of cases, the count below neutral, and '
+            'the median index. Each note states the source table and the operation. The implied share to the '
+            'poorest 40% shown on the numbers page is the published index multiplied by 40, which reproduces '
+            'the 8% the source reports for Guatemala.</p>'
+            '<p>One figure in the set is a ceiling rather than a measurement, and the note says so: Nigeria '
+            'reports the poorest fifth at less than 2%, and the row is recorded at 2. The distinction matters '
+            'when the number is quoted, because a ceiling flatters the case for reform by a small margin, and '
+            'the case does not need the help.</p></section>')
+refs = page("references/index.html", "Sources and method \u00b7 2026", "Sources",
+            str(NDOCS) + " documents carry every figure in the argument",
+            "One rule across four pages: a figure without a publisher is not published, and a computed figure states its formula.",
+            ref_body, "refs")
+
+for name, html_out in (("index.html", root), ("insights/index.html", ins),
+                       ("dashboard/index.html", dash), ("references/index.html", refs)):
+    (W / name).parent.mkdir(parents=True, exist_ok=True)
+    (W / name).write_text(html_out)
+    print("wrote", name)

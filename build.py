@@ -73,6 +73,13 @@ def nav(depth, active):
 
 
 EXTRA_CSS = """
+.card h3{font:600 26px/1.25 var(--font-display);letter-spacing:-.01em}
+.card .unit{font-size:13px;line-height:1.5;color:var(--muted)}
+.card .src{font-size:12.5px;line-height:1.5;color:var(--muted)}
+@media(max-width:560px){.card h3{font-size:20px}}
+.cta{border-top:1px solid var(--line);margin:48px 0 0;padding:32px 0 0;display:flex;gap:20px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.cta .cta-txt{font-size:13px;line-height:1.5;color:var(--muted);max-width:46ch}
+.cta a{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .card .plot svg.s-d,.card .plot svg.s-m{width:100%;height:auto}
 .card .plot svg.s-m{display:none}
 @media(max-width:560px){
@@ -96,17 +103,36 @@ th{font:600 12px/1 var(--font-display);letter-spacing:.06em;text-transform:upper
 tbody tr:last-child td{border-bottom:0}
 .count{margin:0 0 26px;font-size:13px;color:var(--muted)}
 svg text{font-family:var(--font-ui)}
-svg .ax{fill:var(--muted);font-size:13px}
-svg .axn{fill:var(--muted);font-size:13px;text-anchor:middle}
-svg .cat{fill:var(--ink);font-size:14px;text-anchor:middle}
-svg .vl{fill:var(--ink);font-size:15px;font-weight:600}
-svg .vlm{fill:var(--ink);font-size:15px;font-weight:600;text-anchor:middle}
+svg .ax{fill:var(--muted);font-size:12px}
+svg .axn{fill:var(--muted);font-size:12px;text-anchor:middle}
+svg .axname{fill:var(--muted);font-size:10.5px;font-weight:600}
+.s-m .axname{font-size:12.5px}
+svg .cat{fill:var(--ink);font-size:12px;text-anchor:middle}
+svg .vl{fill:var(--ink);font-size:12px;font-weight:600}
+svg .vlm{fill:var(--ink);font-size:12px;font-weight:600;text-anchor:middle}
 svg .note{fill:var(--muted);font-size:13px}
 @media(max-width:760px){
   .stats,.kpis{grid-template-columns:1fr}
   .card{padding:18px 16px 16px}
 }
 """
+
+
+
+# One action per page, in narrative order. Chrome only: no data hue, no new type size.
+CTA = {
+    "home": ("The structure behind that split.", "mechanism/", "Read the mechanism"),
+    "mech": ("What those shares are worth, case by case.", "incidence/", "See the incidence"),
+    "dash": ("What a government can do instead.", "alternative/", "Read the alternative"),
+    "insights": ("Every figure, with the publisher beside it.", "sources/", "Check the sources"),
+    "refs": ("Back to the argument the figures support.", "index.html", "Return to the claim"),
+}
+
+
+def cta(active, depth):
+    text, href, label = CTA[active]
+    return (f'<section class="cta"><div class="cta-txt">{text}</div>'
+            f'<a href="{depth}{href}">{label} &#8594;</a></section>')
 
 
 def page(name, title, eyebrow, h1, standfirst, body, active):
@@ -131,6 +157,7 @@ def page(name, title, eyebrow, h1, standfirst, body, active):
 
     hd = re.sub(r'<a class="ibtn[^"]*"[^>]*>', pick, hd)
     ft = FOOTER.replace('href="references/"', f'href="{depth}sources/"')
+    cta_html = cta(active, depth)
     for tok, val in (("{{DOMAIN}}", "Electricity prices"), ("{{EVENT}}", "2026"),
                      ("{{PUBLISHER}}", "ElectrifySimon"), ("{{BUILD_MONTH}}", "December 2026")):
         hd = hd.replace(tok, val)
@@ -161,6 +188,7 @@ def page(name, title, eyebrow, h1, standfirst, body, active):
 </section>
 <main class="wrap">
 {body}
+{cta_html}
 </main>
 {ft}
 <script>
@@ -186,10 +214,14 @@ paint();}})();
 
 
 # ---------- charts ----------
-ACC = "#0073AB"
+# chart-system tokens (creative/chart-system, section 2b). Fixed, never judged.
+MAIN = "#0073a7"      # the series that carries the claim
+ACC = "#f3913a"       # a second actor, only when a second actor exists
+NEUTRAL = "#c3ccd4"   # context, never point
 INK = "#16232c"
 MUT = "#58585A"
-LINE = "#dbe3e8"
+LINE = "#e3e3dd"
+CATS_UNIT = ""
 GEOM = {
     "d": dict(W_=720, H_=340, L=112, R=692, T=34, B=286),
     "m": dict(W_=360, H_=430, L=30, R=350, T=26, B=352),
@@ -224,11 +256,14 @@ def card(title, unit, svg, source):
 
 
 def _bars_v(cats, vals, labels, accent_i=0, ymax=None, dp=0, suffix=""):
+    """Distribution: counts by band. Value-axis name at the axis origin, hairline grid."""
     ymax = ymax or max(vals) * 1.18
     n = len(cats)
     step = (R - L) / n
     bw = min(96, step * 0.52)
+    unit = "per cent" if suffix == "%" else "cases"
     out = [f'<svg viewBox="0 0 {W_} {H_}" role="img" preserveAspectRatio="xMidYMid meet">']
+    out.append(f'<text class="axname" x="{L}" y="{T-14}">{unit}</text>')
     for g in range(5):
         y = B - (B - T) * g / 4
         out.append(f'<line x1="{L}" y1="{y:.1f}" x2="{R}" y2="{y:.1f}" stroke="{LINE}" stroke-width="1"/>')
@@ -236,32 +271,43 @@ def _bars_v(cats, vals, labels, accent_i=0, ymax=None, dp=0, suffix=""):
     for i, (c, val) in enumerate(zip(cats, vals)):
         cx = L + step * (i + 0.5)
         h = (B - T) * val / ymax
-        fill = ACC if i == accent_i else "#c9d6dd"
-        out.append(f'<rect x="{cx-bw/2:.1f}" y="{B-h:.1f}" width="{bw:.1f}" height="{h:.1f}" fill="{fill}" rx="3"/>')
+        fill = MAIN if i == accent_i else NEUTRAL
+        out.append(f'<rect x="{cx-bw/2:.1f}" y="{B-h:.1f}" width="{bw:.1f}" height="{h:.1f}" fill="{fill}" rx="2"/>')
         out.append(f'<text class="vlm" x="{cx:.1f}" y="{B-h-10:.1f}">{labels[i]}{suffix}</text>')
         out.append(f'<text class="cat" x="{cx:.1f}" y="{B+26}">{c}</text>')
     out.append('</svg>')
     return "".join(out)
 
 
-def _bars_h(cats, vals, labels, accent_i=0, suffix=""):
-    xmax = max(vals) * 1.3
-    n = len(cats)
+def _bars_h(cats, vals, labels, accent_i=None, suffix=""):
+    """Ranking: horizontal bars, sorted descending, zero baseline, no vertical gridlines.
+
+    The claim bar is the largest value and takes the one saturated hue; every other
+    bar is context and takes the neutral. A bar that is neither the claim nor beside
+    it never gets a colour, because colour here means a value.
+    """
+    rows = sorted(zip(cats, vals, labels), key=lambda r: -r[1])
+    # accent_i is an index into the ORIGINAL order: it names the bar that carries the
+    # claim, which is often not the largest. Sorting must not move the colour to the top.
+    claim_val = vals[accent_i] if accent_i is not None else max(vals)
+    xmax = max(vals) * 1.28
+    n = len(rows)
     step = (B - T) / n
-    bh = min(46, step * 0.5)
+    bh = min(30, step * 0.5)
     out = [f'<svg viewBox="0 0 {W_} {H_}" role="img" preserveAspectRatio="xMidYMid meet">']
+    unit = "per cent" if suffix == "%" else "index"
+    out.append(f'<text class="axname" x="{L}" y="{T-14}">{unit}</text>')
     out.append(f'<line x1="{L}" y1="{T}" x2="{L}" y2="{B}" stroke="{LINE}" stroke-width="1"/>')
-    for i, (c, val) in enumerate(zip(cats, vals)):
+    for i, (c, val, lab) in enumerate(rows):
         cy = T + step * (i + 0.5)
-        w = (R - L - 60) * val / xmax
-        fill = ACC if i == accent_i else "#c9d6dd"
-        out.append(f'<rect x="{L}" y="{cy-bh/2:.1f}" width="{w:.1f}" height="{bh:.1f}" fill="{fill}" rx="3"/>')
-        out.append(f'<text class="vl" x="{L+w+12:.1f}" y="{cy+5:.1f}">{labels[i]}{suffix}</text>')
-        c = c if len(c) <= 24 else c[:23].rstrip(" ,") + "\u2026"
+        w = (R - L - 56) * val / xmax
+        fill = MAIN if abs(val - claim_val) < 1e-9 else NEUTRAL
+        out.append(f'<rect x="{L}" y="{cy-bh/2:.1f}" width="{w:.1f}" height="{bh:.1f}" fill="{fill}" rx="2"/>')
+        out.append(f'<text class="vlm" x="{L+w+12:.1f}" y="{cy+5:.1f}" style="text-anchor:start">{lab}{suffix}</text>')
+        c = c if len(c) <= 26 else c[:25].rstrip(" ,") + "\u2026"
         out.append(f'<text class="cat" x="{L}" y="{cy-bh/2-8:.1f}" style="text-anchor:start">{c}</text>')
     out.append('</svg>')
     return "".join(out)
-
 
 
 # ---------- derived ----------
@@ -488,11 +534,11 @@ mech_body = (
     'the state pays a share of every kilowatt-hour sold, which means the meter decides the size of the '
     'payment rather than the income of the household behind it. Consumption is the means test.</p>'
     + card("Subsidy share reaches 8% for Nigeria\u2019s poorest 40% and 25% in Jharkhand",
-           "Percent of the transfer received by each income group.",
+           "Percent of the transfer received by each income group (%).",
            bars_h(["Nigeria richest 40%", "Nigeria poorest 40%", "Jharkhand richest 40%", "Jharkhand poorest 40%"],
                   [v("nigeria_top40_share"), v("nigeria_bottom40_share"),
                    v("jharkhand_top40_share"), v("jharkhand_bottom40_share")],
-                  ["80%", "8%", "60%", "25%"], accent_i=1),
+                  ["80%", "8%", "60%", "25%"], accent_i=1, suffix="%"),
            src("nigeria_top40_share", "jharkhand_top40_share"))
     + '</section>'
     '<section class="act"><h2>A per-unit transfer makes the poor spend 12.8% of income against 3.7%</h2>'

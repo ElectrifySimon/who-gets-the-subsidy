@@ -345,7 +345,7 @@ kpis = statband([("80%", "of Nigeria's tariff support reaches the richest 40%"),
 
 country_chart = card(
     "Two measured countries put 60% or more on the richest 40%",
-    "Share of benefit by household group (%). Top is the richest 40%, bottom the poorest 40%.",
+    "Share of benefit (%). Top is the richest 40%, bottom the poorest 40%.",
     bars_h(["Nigeria top", "Nigeria bottom", "Jharkhand top", "Jharkhand bottom"],
            [v("nigeria_top40_share"), v("nigeria_bottom40_share"),
             v("jharkhand_top40_share"), v("jharkhand_bottom40_share")],

@@ -67,6 +67,13 @@ section.act p{max-width:680px;margin:0 0 18px}
   .site-foot .ft{flex-direction:column;gap:14px}
 }
 
+.card .plot svg.s-d,.card .plot svg.s-m{width:100%;height:auto}
+.card .plot svg.s-m{display:none}
+@media(max-width:560px){
+  .card .plot svg.s-d{display:none}
+  .card .plot svg.s-m{display:block}
+}
+
 .act .lead{font-size:18px;line-height:1.55;margin:0 0 20px;max-width:680px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0 28px}
 .stat .num{margin:0 0 6px;font:700 30px/1 var(--font-display);letter-spacing:-.02em;color:var(--accent)}
@@ -91,8 +98,6 @@ svg .vlm{fill:var(--ink);font-size:15px;font-weight:600;text-anchor:middle}
 svg .note{fill:var(--muted);font-size:13px}
 @media(max-width:760px){
   .stats,.kpis{grid-template-columns:1fr}
-  svg .ax,svg .axn,svg .note{font-size:26px}
-  svg .vl,svg .vlm,svg .cat{font-size:27px}
   .card{padding:18px 16px 16px}
 }
 </style>

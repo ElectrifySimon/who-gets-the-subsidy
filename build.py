@@ -43,6 +43,13 @@ HEADER = re.search(r'(<header class="site-header">.*?</header>)', shell, re.S).g
 FOOTER = re.search(r'(<footer class="site-foot">.*?</footer>)', shell, re.S).group(1)
 
 EXTRA_CSS = """
+.card .plot svg.s-d,.card .plot svg.s-m{width:100%;height:auto}
+.card .plot svg.s-m{display:none}
+@media(max-width:560px){
+  .card .plot svg.s-d{display:none}
+  .card .plot svg.s-m{display:block}
+}
+
 .act .lead{font-size:18px;line-height:1.55;margin:0 0 20px;max-width:680px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0 28px}
 .stat .num{margin:0 0 6px;font:700 30px/1 var(--font-display);letter-spacing:-.02em;color:var(--accent)}
@@ -67,8 +74,6 @@ svg .vlm{fill:var(--ink);font-size:15px;font-weight:600;text-anchor:middle}
 svg .note{fill:var(--muted);font-size:13px}
 @media(max-width:760px){
   .stats,.kpis{grid-template-columns:1fr}
-  svg .ax,svg .axn,svg .note{font-size:26px}
-  svg .vl,svg .vlm,svg .cat{font-size:27px}
   .card{padding:18px 16px 16px}
 }
 """
@@ -153,8 +158,32 @@ ACC = "#0073AB"
 INK = "#16232c"
 MUT = "#58585A"
 LINE = "#dbe3e8"
-W_, H_ = 720, 340
-L, R, T, B = 112, 692, 34, 286
+GEOM = {
+    "d": dict(W_=720, H_=340, L=112, R=692, T=34, B=286),
+    "m": dict(W_=360, H_=430, L=30, R=350, T=26, B=352),
+}
+W_, H_, L, R, T, B = 720, 340, 112, 692, 34, 286
+
+
+def set_geom(mode):
+    """Two layouts, one drawing routine: desktop 720x340, portrait 360x430."""
+    global W_, H_, L, R, T, B
+    g = GEOM[mode]
+    W_, H_, L, R, T, B = g["W_"], g["H_"], g["L"], g["R"], g["T"], g["B"]
+
+
+def bars_v(*a, **k):
+    set_geom("d"); d = _bars_v(*a, **k).replace('role="img"', 'class="s-d" role="img"')
+    set_geom("m"); m = _bars_v(*a, **k).replace('role="img"', 'class="s-m" role="img"')
+    set_geom("d")
+    return d + m
+
+
+def bars_h(*a, **k):
+    set_geom("d"); d = _bars_h(*a, **k).replace('role="img"', 'class="s-d" role="img"')
+    set_geom("m"); m = _bars_h(*a, **k).replace('role="img"', 'class="s-m" role="img"')
+    set_geom("d")
+    return d + m
 
 
 def card(title, unit, svg, source):
@@ -162,7 +191,7 @@ def card(title, unit, svg, source):
             f'<div class="plot chart">{svg}</div><p class="src">Source: {source}</p></figure>')
 
 
-def bars_v(cats, vals, labels, accent_i=0, ymax=None, dp=0, suffix=""):
+def _bars_v(cats, vals, labels, accent_i=0, ymax=None, dp=0, suffix=""):
     ymax = ymax or max(vals) * 1.18
     n = len(cats)
     step = (R - L) / n
@@ -183,7 +212,7 @@ def bars_v(cats, vals, labels, accent_i=0, ymax=None, dp=0, suffix=""):
     return "".join(out)
 
 
-def bars_h(cats, vals, labels, accent_i=0, suffix=""):
+def _bars_h(cats, vals, labels, accent_i=0, suffix=""):
     xmax = max(vals) * 1.3
     n = len(cats)
     step = (B - T) / n
@@ -197,7 +226,7 @@ def bars_h(cats, vals, labels, accent_i=0, suffix=""):
         out.append(f'<rect x="{L}" y="{cy-bh/2:.1f}" width="{w:.1f}" height="{bh:.1f}" fill="{fill}" rx="3"/>')
         out.append(f'<text class="vl" x="{L+w+12:.1f}" y="{cy+5:.1f}">{labels[i]}{suffix}</text>')
         c = c if len(c) <= 24 else c[:23].rstrip(" ,") + "\u2026"
-        out.append(f'<text class="cat" x="{L+8}" y="{cy-bh/2-8:.1f}" text-anchor="start">{c}</text>')
+        out.append(f'<text class="cat" x="{L}" y="{cy-bh/2-8:.1f}" style="text-anchor:start">{c}</text>')
     out.append('</svg>')
     return "".join(out)
 

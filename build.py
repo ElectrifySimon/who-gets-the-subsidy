@@ -45,7 +45,7 @@ FOOTER = re.search(r'(<footer class="site-foot">.*?</footer>)', shell, re.S).gro
 
 GLYPH = {
     "home": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>',
-    "mech": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 4h18v4H3zM6 10h12v4H6zM9 16h6v4H9z"/></svg>',
+    "mech": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/></svg>',
     "insights": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg>',
     "dash": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>',
     "refs": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg>',
@@ -73,6 +73,37 @@ def nav(depth, active):
 
 
 EXTRA_CSS = """
+/* Header and footer: EU balancing shell (repo eu-balancing-2026-12-07). */
+.wrap{max-width:var(--wrap,1120px);margin:0 auto;padding:0 28px}
+.site-header{background:var(--surface,#fff);border-bottom:1px solid var(--line,#e3e3dd);position:relative;z-index:5}
+.site-header .hd{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:59px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink,#16232c);font-weight:700;font-size:15px;letter-spacing:-.014em;white-space:nowrap}
+.brand svg{flex:none}
+.site-header .nav{display:flex;align-items:center;gap:7px}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#e3e3dd);color:var(--muted,#58585a);background:transparent;transition:background .15s,color .15s,border-color .15s}
+.ibtn svg{width:16px;height:16px}
+.ibtn:hover{color:#0073a7;border-color:#0073a7}
+.ibtn.on{background:#0073a7;border-color:#0073a7;color:#fff}
+.tbtn{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid var(--line,#e3e3dd);color:var(--muted,#58585a);cursor:pointer;font-size:14px;line-height:1}
+.tbtn:hover{color:#0073a7;border-color:#0073a7}
+.site-foot{border-top:1px solid var(--line,#e3e3dd);background:var(--surface,#fff);padding:34px 0 44px;margin-top:56px}
+.site-foot .ft{display:flex;flex-direction:row;gap:44px;justify-content:space-between;align-items:flex-start}
+.site-foot .foot-l{flex:1 1 56%;min-width:0}
+.site-foot .foot-r{flex:1 1 40%;min-width:0}
+.site-foot p{font-size:12.5px;line-height:1.65;color:var(--muted,#58585a);max-width:92ch;margin:0 0 11px}
+.site-foot .foot-disc{color:var(--ink,#16232c);font-size:13px}
+.site-foot .foot-legal{font-size:12px;opacity:.85;margin:0}
+.site-foot a{display:inline-block;padding:6px 0;color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:560px){
+.site-header .hd{flex-wrap:nowrap;min-height:56px;padding:8px 0;gap:8px}
+.brand{font-size:12.5px;white-space:nowrap;gap:8px}
+.brand .b2{display:none}
+.ibtn,.tbtn{width:40px;height:40px}
+.ibtn svg{width:17px;height:17px}
+.site-header .nav{gap:4px}
+.site-foot .ft{flex-direction:column;gap:18px}
+}
+
 .card h3{font:600 26px/1.25 var(--font-display);letter-spacing:-.01em}
 .card .unit{font-size:13px;line-height:1.5;color:var(--muted)}
 .card .src{font-size:12.5px;line-height:1.5;color:var(--muted)}
@@ -135,10 +166,46 @@ def cta(active, depth):
             f'<a href="{depth}{href}">{label} &#8594;</a></section>')
 
 
+
+BAR_MARK = ('<svg viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false">'
+            '<rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/>'
+            '<rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/>'
+            '<rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg>')
+
+
+def header_eu(depth, active):
+    """EU-balancing shell: brand with the bar mark on the left, round icon nav on the right."""
+    items = []
+    for href, key, label in PAGES:
+        on = " on" if key == active else ""
+        items.append(f'<a class="ibtn{on}" href="{depth}{href}" aria-label="{label}" '
+                     f'title="{label}">{GLYPH[key]}</a>')
+        if key == "refs":
+            items.append('<button class="tbtn" type="button" data-toggle-theme '
+                         'aria-label="Switch theme" title="Switch theme">&#9790;</button>')
+    return ('<header class="site-header"><div class="wrap hd">'
+            f'<div class="brand">{BAR_MARK}<span class="b1">Tariff incidence</span>'
+            '<span class="b2">&middot; Electricity subsidy &middot; 2026</span></div>'
+            '<div class="nav">' + "".join(items) + '</div></div></header>')
+
+
+def footer_eu(depth):
+    return ('<footer class="site-foot"><div class="wrap ft">'
+            '<div class="foot-l"><p class="foot-disc">This page republishes published tariff and subsidy data '
+            'for information only: not investment or policy advice, and no warranty of accuracy, completeness '
+            'or timeliness, since sources may be revised. An independent personal project, not affiliated with '
+            'the World Bank, IISD or any government named in the figures.</p></div>'
+            '<div class="foot-r"><p class="foot-src">Built December 2026. Sources: World Bank (2023) tariff and '
+            'subsidy incidence data; IISD Global Subsidies Initiative studies. Charts redrawn from published '
+            f'values, no figure altered. <a href="{depth}sources/">References, APA 7th edition</a>.</p>'
+            '<p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, '
+            'San Francisco, CA 94107, USA.</p></div>'
+            '</div></footer>')
+
+
 def page(name, title, eyebrow, h1, standfirst, body, active):
     depth = "" if "/" not in name else "../"
-    hd = HEADER
-    hd = re.sub(r'<nav class="nav">.*?</nav>', lambda _m: nav(depth, active), hd, flags=re.S)
+    hd = header_eu(depth, active)
     for href, key in (("index.html", "home"), ("alternative/", "insights"),
                       ("incidence/", "dash"), ("sources/", "refs")):
         hd = hd.replace(f'href="{href}"', f'href="{depth}{href}"')
@@ -155,8 +222,8 @@ def page(name, title, eyebrow, h1, standfirst, body, active):
         tag = re.sub(r'\s*aria-current="page"', '', tag)
         return tag
 
-    hd = re.sub(r'<a class="ibtn[^"]*"[^>]*>', pick, hd)
-    ft = FOOTER.replace('href="references/"', f'href="{depth}sources/"')
+    _ = pick  # header is built whole; the template's nav rewrite is retired
+    ft = footer_eu(depth)
     cta_html = cta(active, depth)
     for tok, val in (("{{DOMAIN}}", "Electricity prices"), ("{{EVENT}}", "2026"),
                      ("{{PUBLISHER}}", "ElectrifySimon"), ("{{BUILD_MONTH}}", "December 2026")):

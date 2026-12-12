@@ -21,54 +21,58 @@
   },
   "P3": {
    "artifacts": {
-    "dashboard/index.html": "cffa800cd89b5111459173237b350bd11c5c791c75b371725edb74200c3777ab",
-    "index.html": "bb83f7544bd43dc8c40c8bef0ce0671c4d88074386c76ca88772c6ddcbf27760",
-    "insights/index.html": "def4b483c1faaf89d9d7c9378e1b746a4448c1f201572419696c731210f61c4a",
-    "references/index.html": "ac22b4c8c6ad6f2af622c67b0cfb3a13107706e4e750f38c8ca3014636408c9f"
+    "alternative/index.html": "7501f8e804c5f7c1762549ce0dd3702b9660cd4415ca3038108ea52a65127039",
+    "incidence/index.html": "ccd91ea59aedb77a6d0ba8c6cb43025a9352f0aa8351fb5739b0b6413ceb247e",
+    "index.html": "b26968c2d36b88e753f3fa60a9d4881ce66c3579a8255c160625f2f089293292",
+    "mechanism/index.html": "c987dfd9598d8bb058b48580049542f0aead97f43d4bf4a0449b296db6fd4de9",
+    "sources/index.html": "6a7e71743d83359108987370b23c91c5b523f4a587f0a5582a00413638f56cfc"
    },
-   "signed": "2026-12-12T20:08:58+00:00"
+   "signed": "2026-12-12T21:08:41+00:00"
   },
   "P4": {
    "artifacts": {
-    "dashboard/index.html": "cffa800cd89b5111459173237b350bd11c5c791c75b371725edb74200c3777ab",
-    "index.html": "bb83f7544bd43dc8c40c8bef0ce0671c4d88074386c76ca88772c6ddcbf27760",
-    "insights/index.html": "def4b483c1faaf89d9d7c9378e1b746a4448c1f201572419696c731210f61c4a"
+    "alternative/index.html": "7501f8e804c5f7c1762549ce0dd3702b9660cd4415ca3038108ea52a65127039",
+    "incidence/index.html": "ccd91ea59aedb77a6d0ba8c6cb43025a9352f0aa8351fb5739b0b6413ceb247e",
+    "index.html": "b26968c2d36b88e753f3fa60a9d4881ce66c3579a8255c160625f2f089293292"
    },
-   "signed": "2026-12-12T20:08:58+00:00"
+   "signed": "2026-12-12T21:08:41+00:00"
   },
   "P5": {
    "artifacts": {
-    "dashboard/index.html": "cffa800cd89b5111459173237b350bd11c5c791c75b371725edb74200c3777ab",
-    "index.html": "bb83f7544bd43dc8c40c8bef0ce0671c4d88074386c76ca88772c6ddcbf27760",
-    "insights/index.html": "def4b483c1faaf89d9d7c9378e1b746a4448c1f201572419696c731210f61c4a",
-    "references/index.html": "ac22b4c8c6ad6f2af622c67b0cfb3a13107706e4e750f38c8ca3014636408c9f"
+    "alternative/index.html": "7501f8e804c5f7c1762549ce0dd3702b9660cd4415ca3038108ea52a65127039",
+    "incidence/index.html": "ccd91ea59aedb77a6d0ba8c6cb43025a9352f0aa8351fb5739b0b6413ceb247e",
+    "index.html": "b26968c2d36b88e753f3fa60a9d4881ce66c3579a8255c160625f2f089293292",
+    "mechanism/index.html": "c987dfd9598d8bb058b48580049542f0aead97f43d4bf4a0449b296db6fd4de9",
+    "sources/index.html": "6a7e71743d83359108987370b23c91c5b523f4a587f0a5582a00413638f56cfc"
    },
-   "signed": "2026-12-12T20:08:58+00:00"
+   "signed": "2026-12-12T21:08:41+00:00"
   },
   "P6": {
    "artifacts": {
-    "dashboard/index.html": "cffa800cd89b5111459173237b350bd11c5c791c75b371725edb74200c3777ab",
-    "index.html": "bb83f7544bd43dc8c40c8bef0ce0671c4d88074386c76ca88772c6ddcbf27760",
-    "insights/index.html": "def4b483c1faaf89d9d7c9378e1b746a4448c1f201572419696c731210f61c4a",
-    "references/index.html": "ac22b4c8c6ad6f2af622c67b0cfb3a13107706e4e750f38c8ca3014636408c9f"
+    "alternative/index.html": "7501f8e804c5f7c1762549ce0dd3702b9660cd4415ca3038108ea52a65127039",
+    "incidence/index.html": "ccd91ea59aedb77a6d0ba8c6cb43025a9352f0aa8351fb5739b0b6413ceb247e",
+    "index.html": "b26968c2d36b88e753f3fa60a9d4881ce66c3579a8255c160625f2f089293292",
+    "mechanism/index.html": "c987dfd9598d8bb058b48580049542f0aead97f43d4bf4a0449b296db6fd4de9",
+    "sources/index.html": "6a7e71743d83359108987370b23c91c5b523f4a587f0a5582a00413638f56cfc"
    },
-   "signed": "2026-12-12T20:10:02+00:00"
+   "signed": "2026-12-12T21:09:46+00:00"
   },
   "P7": {
    "artifacts": {
     "argument.json": "51ee5a3888b147c7a26fbcfa9bfdd7642466b49b2688b2eb4628bb749772483c",
     "fit.json": "2fe8616dcb3a92e5dbbe6cc527e5c40aa37ebfdc390df8e036fbdf4610090d0f"
    },
-   "signed": "2026-12-12T20:10:02+00:00"
+   "signed": "2026-12-12T21:09:52+00:00"
   },
   "P8": {
    "artifacts": {
-    "dashboard/index.html": "cffa800cd89b5111459173237b350bd11c5c791c75b371725edb74200c3777ab",
-    "index.html": "bb83f7544bd43dc8c40c8bef0ce0671c4d88074386c76ca88772c6ddcbf27760",
-    "insights/index.html": "def4b483c1faaf89d9d7c9378e1b746a4448c1f201572419696c731210f61c4a",
-    "references/index.html": "ac22b4c8c6ad6f2af622c67b0cfb3a13107706e4e750f38c8ca3014636408c9f"
+    "alternative/index.html": "7501f8e804c5f7c1762549ce0dd3702b9660cd4415ca3038108ea52a65127039",
+    "incidence/index.html": "ccd91ea59aedb77a6d0ba8c6cb43025a9352f0aa8351fb5739b0b6413ceb247e",
+    "index.html": "b26968c2d36b88e753f3fa60a9d4881ce66c3579a8255c160625f2f089293292",
+    "mechanism/index.html": "c987dfd9598d8bb058b48580049542f0aead97f43d4bf4a0449b296db6fd4de9",
+    "sources/index.html": "6a7e71743d83359108987370b23c91c5b523f4a587f0a5582a00413638f56cfc"
    },
-   "signed": "2026-12-12T20:10:03+00:00"
+   "signed": "2026-12-12T21:09:53+00:00"
   }
  }
 }

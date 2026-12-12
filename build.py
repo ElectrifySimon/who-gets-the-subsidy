@@ -42,6 +42,36 @@ CSS = re.search(r"<style>(.*?)</style>", shell, re.S).group(1)
 HEADER = re.search(r'(<header class="site-header">.*?</header>)', shell, re.S).group(1)
 FOOTER = re.search(r'(<footer class="site-foot">.*?</footer>)', shell, re.S).group(1)
 
+
+GLYPH = {
+    "home": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>',
+    "mech": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 4h18v4H3zM6 10h12v4H6zM9 16h6v4H9z"/></svg>',
+    "insights": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg>',
+    "dash": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>',
+    "refs": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg>',
+}
+PAGES = [
+    ("index.html", "home", "What happened"),
+    ("mechanism/", "mech", "Mechanism"),
+    ("alternative/", "insights", "Insights"),
+    ("incidence/", "dash", "Dashboard"),
+    ("sources/", "refs", "References"),
+]
+
+
+def nav(depth, active):
+    """One icon per page row in SCOPE.md, in narrative order."""
+    out = ['<nav class="nav">']
+    for href, key, label in PAGES:
+        if key == "refs":
+            out.append('<button class="ibtn" type="button" data-toggle-theme aria-label="Switch theme" '
+                       'title="Switch theme" style="background:none;cursor:pointer;font:600 13px var(--font-display)">Aa</button>')
+        on = " on" if key == active else ""
+        out.append(f'<a class="ibtn{on}" href="{depth}{href}" aria-label="{label}" title="{label}">{GLYPH[key]}</a>')
+    out.append("</nav>")
+    return "\n    ".join(out)
+
+
 EXTRA_CSS = """
 .card .plot svg.s-d,.card .plot svg.s-m{width:100%;height:auto}
 .card .plot svg.s-m{display:none}
@@ -82,14 +112,16 @@ svg .note{fill:var(--muted);font-size:13px}
 def page(name, title, eyebrow, h1, standfirst, body, active):
     depth = "" if "/" not in name else "../"
     hd = HEADER
-    for href, key in (("index.html", "home"), ("insights/", "insights"),
-                      ("dashboard/", "dash"), ("references/", "refs")):
+    hd = re.sub(r'<nav class="nav">.*?</nav>', lambda _m: nav(depth, active), hd, flags=re.S)
+    for href, key in (("index.html", "home"), ("alternative/", "insights"),
+                      ("incidence/", "dash"), ("sources/", "refs")):
         hd = hd.replace(f'href="{href}"', f'href="{depth}{href}"')
 
     def pick(m):
         tag = m.group(0)
-        want = {"home": f'href="{depth}index.html"', "insights": f'href="{depth}insights/"',
-                "dash": f'href="{depth}dashboard/"', "refs": f'href="{depth}references/"'}[active]
+        want = {"home": f'href="{depth}index.html"', "mech": f'href="{depth}mechanism/"',
+                "insights": f'href="{depth}alternative/"',
+                "dash": f'href="{depth}incidence/"', "refs": f'href="{depth}sources/"'}[active]
         if 'aria-label="What happened"' in tag and "href=" not in tag:
             tag = tag.replace("<a ", f'<a href="{depth}index.html" ', 1)
         is_on = want in tag
@@ -98,7 +130,7 @@ def page(name, title, eyebrow, h1, standfirst, body, active):
         return tag
 
     hd = re.sub(r'<a class="ibtn[^"]*"[^>]*>', pick, hd)
-    ft = FOOTER.replace('href="references/"', f'href="{depth}references/"')
+    ft = FOOTER.replace('href="references/"', f'href="{depth}sources/"')
     for tok, val in (("{{DOMAIN}}", "Electricity prices"), ("{{EVENT}}", "2026"),
                      ("{{PUBLISHER}}", "ElectrifySimon"), ("{{BUILD_MONTH}}", "December 2026")):
         hd = hd.replace(tok, val)
@@ -408,7 +440,7 @@ dash_body = (
     'two quintiles.</p>' + case_table +
     '<p class="count">' + str(len(CASES)) + ' cases, one index, no case above neutral.</p></section>')
 
-dash = page("dashboard/index.html", "Who receives the subsidy, case by case \u00b7 2026", "The numbers",
+dash = page("incidence/index.html", "Who receives the subsidy, case by case \u00b7 2026", "The numbers",
             "Twenty-one of twenty-two cases fall below a fair share",
             "The index compares the share of benefit reaching the poorest 40% with their share of the population. One is neutral, and almost nothing reaches it.",
             dash_body, "dash")
@@ -447,7 +479,40 @@ ins_body = (
              ["Geographic targeting", "90% of a fair share", "Regions with concentrated poverty"],
              ["Quantity targeting", "63% of a fair share", "Whoever consumes most"]]) + '</section>')
 
-ins = page("insights/index.html", "Fund a transfer, not a price \u00b7 2026", "What works",
+# ---------- page 2: mechanism ----------
+mech_body = (
+    '<section class="act"><h2>Nigeria pays the richest 40% 10 times what the poorest collect</h2>'
+    '<p>The tariff shortfall in Nigeria sends 80% of its spending to the richest 40% of households and 8% '
+    'to the bottom 40%, while the poorest fifth receives less than 2%. Jharkhand, measured separately, '
+    'sends 60% to the richest 40% and 25% to the bottom 40%. Both transfers are quantity-based, because '
+    'the state pays a share of every kilowatt-hour sold, which means the meter decides the size of the '
+    'payment rather than the income of the household behind it. Consumption is the means test.</p>'
+    + card("Subsidy share reaches 8% for Nigeria\u2019s poorest 40% and 25% in Jharkhand",
+           "Percent of the transfer received by each income group.",
+           bars_h(["Nigeria richest 40%", "Nigeria poorest 40%", "Jharkhand richest 40%", "Jharkhand poorest 40%"],
+                  [v("nigeria_top40_share"), v("nigeria_bottom40_share"),
+                   v("jharkhand_top40_share"), v("jharkhand_bottom40_share")],
+                  ["80%", "8%", "60%", "25%"], accent_i=1),
+           src("nigeria_top40_share", "jharkhand_top40_share"))
+    + '</section>'
+    '<section class="act"><h2>A per-unit transfer makes the poor spend 12.8% of income against 3.7%</h2>'
+    '<p>In Jharkhand the poorest fifth spent 12.8% of household income on residential electricity while the '
+    'richest fifth spent 3.7%. A payment made per unit therefore covers a large share of a small bill and a '
+    'small share of a large one. The household that needs the most help carries the heaviest relative cost '
+    'and receives the smaller absolute transfer.</p></section>'
+    '<section class="act"><h2>Fiscal cost follows consumption, at 524 billion against a 428 billion health budget</h2>'
+    '<p>Nigeria\u2019s tariff shortfall reached 524 billion naira in 2019, against a federal health budget of '
+    '428 billion for the same year. Jharkhand spent 984 crore rupees on residential electricity in the year '
+    'studied. Because the payment is made per unit, the bill rises with the quantity sold, so the state that '
+    'consumes more pays more whatever its poverty rate.</p></section>'
+)
+mech = page("mechanism/index.html", "The meter decides who collects 80% of the subsidy \u00b7 2026",
+            "The block structure",
+            "The meter decides who collects 80% of the subsidy",
+            "A quantity-based transfer pays per kilowatt-hour, so the share a household collects tracks its consumption: 80% to the richest 40% in Nigeria, 60% in Jharkhand.",
+            mech_body, "mech")
+
+ins = page("alternative/index.html", "Fund a transfer, not a price \u00b7 2026", "What works",
            "Fund a transfer, not a price",
            "Publish who receives the money, move the 80% that misses the poor out of the tariff, and name what the saving buys.",
            ins_body, "insights")
@@ -479,13 +544,14 @@ ref_body = ('<section class="act"><h2>' + str(len(LEDGER)) + ' figures from ' + 
             'reports the poorest fifth at less than 2%, and the row is recorded at 2. The distinction matters '
             'when the number is quoted, because a ceiling flatters the case for reform by a small margin, and '
             'the case does not need the help.</p></section>')
-refs = page("references/index.html", "Sources and method \u00b7 2026", "Sources",
+refs = page("sources/index.html", "Sources and method \u00b7 2026", "Sources",
             str(NDOCS) + " documents carry every figure in the argument",
             "One rule across four pages: a figure without a publisher is not published, and a computed figure states its formula.",
             ref_body, "refs")
 
-for name, html_out in (("index.html", root), ("insights/index.html", ins),
-                       ("dashboard/index.html", dash), ("references/index.html", refs)):
+for name, html_out in (("index.html", root), ("mechanism/index.html", mech),
+                       ("alternative/index.html", ins),
+                       ("incidence/index.html", dash), ("sources/index.html", refs)):
     (W / name).parent.mkdir(parents=True, exist_ok=True)
     (W / name).write_text(html_out)
     print("wrote", name)

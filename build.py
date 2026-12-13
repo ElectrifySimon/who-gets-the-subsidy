@@ -135,6 +135,10 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .kpi .lab{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .kpi .val{margin:0 0 6px;font:700 30px/1 var(--font-display);letter-spacing:-.02em;color:var(--accent)}
 .kpi .sub{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.fig{border:0;padding:0;margin:20px 0 10px}
+.fig h3{font-size:14px;font-weight:600;margin:0 0 2px;letter-spacing:-.005em}
+.fig .unit{font-size:12.5px;color:#58585a;margin:0 0 8px}
+.fig .src{font-size:12px;color:#58585a;margin:8px 0 0}
 .tablewrap{border:1px solid var(--line);border-radius:6px;overflow-x:auto;margin:26px 0 18px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -530,7 +534,7 @@ kpis = statband([("80%", "of Nigeria's tariff support reaches the richest 40%"),
                  ("1.00", "neutral: a share equal to the population")], kpi=True)
 
 country_chart = card(
-    "Two measured countries put 60% or more on the richest 40%",
+    "The richest 40% held 60% and 80% in two measured countries",
     "Share of benefit (%). Top is the richest 40%, bottom the poorest 40%.",
     bars_h(["Nigeria top", "Nigeria bottom", "Jharkhand top", "Jharkhand bottom"],
            [v("nigeria_top40_share"), v("nigeria_bottom40_share"),
@@ -544,7 +548,7 @@ case_rows = [[label(n), fmt(x, 2), fmt(x * 40, 1) + "%"] for n, x in sorted(CASE
 case_table = table(["Case", "Benefit index", "Implied share to the poorest 40%"], case_rows)
 
 dash_body = (
-    '<section class="act"><h2>The median case delivers 26% of a fair share</h2>'
+    '<section class="act"><h2>A median case delivers 26% against a fair share of 100%</h2>'
     '<p>The distribution has a shape that survives translation between currencies and tariff schedules. '
     'Four numbers carry it: the share reaching the top group, the share reaching the bottom, the median '
     'index across measured cases, and the value of the index at which a subsidy stops being regressive. '
@@ -558,14 +562,14 @@ dash_body = (
     'currencies differ, the tariff schedules differ, and the direction does not: the top two quintiles '
     'take 60% in Jharkhand and 80% in Nigeria, while the bottom two take 25% and 8%.</p>' + country_chart +
     '</section>'
-    '<section class="act"><h2>The 22 measured cases run from 0.20 to neutral</h2>'
+    '<section class="act"><h2>22 measured cases run from 0.20 to 1.00 at the top</h2>'
     '<p>Each measured case appears below with the index as published and the '
     'share it implies for the poorest 40%. The implied share is the index multiplied by 40, which is the '
     'arithmetic the source uses when it reports that Guatemala delivers 8% of its benefit to the poorest '
     'two quintiles.</p>' + case_table +
     '<p class="count">' + str(len(CASES)) + ' cases, one index, no case above neutral.</p></section>')
 
-dash = page("incidence/index.html", "Who receives the subsidy, case by case \u00b7 2026", "The numbers",
+dash = page("incidence/index.html", "Twenty-one of twenty-two cases fall below a fair share \u00b7 2026", "The numbers",
             "Twenty-one of twenty-two cases fall below a fair share",
             "The index compares the share of benefit reaching the poorest 40% with their share of the population. One is neutral, and almost nothing reaches it.",
             dash_body, "dash")
@@ -656,11 +660,14 @@ ref_body = ('<section class="act"><h2>' + str(len(LEDGER)) + ' figures from ' + 
             'with the publisher, the document, the edition date, the URL and whether the value was read in '
             'the document or computed from other rows. A computed row carries its formula in the note '
             'column, so the arithmetic can be repeated rather than trusted.</p>'
+            '<figure class="fig card"><h3>Three documents carry ' + str(len(LEDGER)) + ' figures, each with a publisher and a date</h3>'
+            '<p class="unit">Ledger rows, 9 fields per row</p>'
             '<div class="tablewrap"><table><thead><tr><th>Figure</th><th>Value</th><th>Unit</th>'
             '<th>Publisher</th><th>Kind</th></tr></thead><tbody>' +
             "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in ref_rows) +
-            '</tbody></table></div><p class="count">' + str(len(LEDGER)) + ' figures, ' +
-            str(NDOCS) + ' documents</p>'
+            '</tbody></table></div>'
+            '<div class="src">Source: the ledger behind every page, 3 documents</div></figure>'
+            '<p class="count">' + str(len(LEDGER)) + ' figures, ' + str(NDOCS) + ' documents</p>'
             '<p>Three rows are computed rather than quoted: the count of cases, the count below neutral, and '
             'the median index. Each note states the source table and the operation. The implied share to the '
             'poorest 40% shown on the numbers page is the published index multiplied by 40, which reproduces '
@@ -669,9 +676,9 @@ ref_body = ('<section class="act"><h2>' + str(len(LEDGER)) + ' figures from ' + 
             'reports the poorest fifth at less than 2%, and the row is recorded at 2. The distinction matters '
             'when the number is quoted, because a ceiling flatters the case for reform by a small margin, and '
             'the case does not need the help.</p></section>')
-refs = page("sources/index.html", "Sources and method \u00b7 2026", "Sources",
+refs = page("sources/index.html", "3 documents carry every figure in the argument \u00b7 2026", "Sources",
             str(NDOCS) + " documents carry every figure in the argument",
-            "One rule across four pages: a figure without a publisher is not published, and a computed figure states its formula.",
+            "47 figures from 3 documents, each with a publisher and a date; a figure without a publisher is not published, and a computed figure states its formula.",
             ref_body, "refs")
 
 

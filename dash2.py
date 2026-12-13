@@ -84,7 +84,7 @@ html[data-theme="dark"] .dash{--ink:#eef4f8;--muted:#8fa8b8;--line:#1c3543;
       padding:16px 18px 12px;margin:0 0 14px}
 .dash .fignum{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
       white-space:nowrap}
-.dash .fig h2{font-size:15.5px;font-weight:600;margin:6px 0 3px;color:var(--ink);line-height:1.3}
+.dash .fig h3{font-size:15.5px;font-weight:600;margin:6px 0 3px;color:var(--ink);line-height:1.3}
 .dash .fig .unit{font-size:12.5px;color:var(--muted);margin:0 0 4px}
 .dash .fig .key{font-size:11.5px;color:var(--muted);margin:2px 0 8px}
 .dash .fig .key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}.dash .fig .key .sw{background:var(--accent)}.dash .fig .key .ln{width:14px;height:0;border-top:1px dashed var(--muted);border-radius:0}
@@ -116,7 +116,7 @@ def fig(num: str, title: str, unit: str, pid: str, source: str, tall: bool = Fal
         key: str = "") -> str:
     k = f'<p class="key">{key}</p>' if key else ""
     return (f'<figure class="fig card"><div class="fignum">Figure {num}</div>'
-            f'<h2>{title}</h2><p class="unit">{unit}</p>{k}'
+            f'<h3>{title}</h3><p class="unit">{unit}</p>{k}'
             f'<div class="plot{" tall" if tall else ""}" id="{pid}"></div>'
             f'<div class="src">{source}</div></figure>')
 
@@ -301,10 +301,10 @@ JS = r"""
 
 
 def build_body() -> str:
-    kpis = [("Cases measured", str(N)), ("Below a fair share", str(BELOW)),
-            ("Median index (1.00 = fair)", f"{MED:.2f}"),
-            ("Geographic targeting (index)", f"{v('omega_geographic'):.2f}"),
-            ("Means testing (index)", f"{v('omega_means_tested'):.2f}")]
+    kpis = [("Cases measured", str(N)), ("Below fair share", str(BELOW)),
+            ("Median index", f"{MED:.2f}"),
+            ("Geographic index", f"{v('omega_geographic'):.2f}"),
+            ("Means testing", f"{v('omega_means_tested'):.2f}")]
     kpi_html = "".join(
         f'<div class="kpi"><div class="lab">{lab}</div><div class="val">{val}</div></div>'
         for lab, val in kpis)
@@ -312,15 +312,15 @@ def build_body() -> str:
     WB06 = "Source: World Bank (2006), WPS 3878, Table 1; n = 22 cases"
     WB23 = "Source: World Bank (2023), Nigeria and Jharkhand tariff incidence tables"
 
-    over = (fig("1.1", "Benefit index by case, against a fair share",
-                "Index, 1.00 = a fair share; 22 cases, highest at the top",
+    over = (fig("1.1", "Benefit index by case",
+                "1.00 = a fair share · 22 cases, highest at the top",
                 "f11", WB06, tall=True,
                 key='<i class="sw"></i>reaches a fair share <span style="margin-left:16px"><i class="ln"></i>1.00, a fair share</span>')
-            + fig("1.2", "Number of cases by band of the benefit index",
-                  "Cases per band; index bands of 0.20 except the last", "f12", WB06))
+            + fig("1.2", "Cases by band of the benefit index",
+                  "Count of cases · 0.20 steps, last band open", "f12", WB06))
 
     cases = ('<figure class="fig card"><div class="fignum">Figure 2.1</div>'
-             '<h2>All 22 cases, sortable and filterable</h2>'
+             '<h3>Every measured case</h3>'
              '<p class="unit">Index and gap to a fair share; filter by band</p>'
              '<div class="toolbar"><label for="dband">Band</label>'
              '<select id="dband"><option value="">All cases</option>'
@@ -330,17 +330,16 @@ def build_body() -> str:
              '<th class="num">Gap</th><th></th></tr></thead><tbody>' + table_rows() + '</tbody></table>'
              f'<div class="src">{WB06}</div></figure>')
 
-    grp = fig("3.1", "Share of the transfer received, richest and poorest 40%",
+    grp = fig("3.1", "Transfer share by income group",
               "Per cent of transfer; Nigeria and Jharkhand", "f21", WB23)
-    ins = fig("4.1", "Benefit index by targeting instrument",
+    ins = fig("4.1", "Index by targeting instrument",
               "Index, 1.00 = a fair share; mean across the cases in each class", "f31", WB06,
               key='<i class="sw"></i>clears 1.00 <span style="margin-left:16px"><i class="ln"></i>1.00, a fair share</span>')
 
     body = (
         '<div class="dash">'
-        '<h1>Tariff incidence</h1>'
-        '<p class="dek">Twenty-two electricity subsidy cases scored against a fair share of the transfer. '
-        'Every figure is read from the same ledger as the article.</p>'
+        '<h1>Tariff Incidence Dashboard</h1>'
+
         f'<div class="kpis">{kpi_html}</div>'
         '<div class="tabs" role="tablist">'
         '<button class="tab" data-pane="p-over" role="tab" aria-selected="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><span>Overview</span></button>'
@@ -359,4 +358,4 @@ def build_body() -> str:
 
 
 def build_page() -> tuple[str, str, str]:
-    return "Dashboard \u00b7 Tariff incidence", CSS, build_body()
+    return "Tariff Incidence Dashboard \u00b7 2026", CSS, build_body()

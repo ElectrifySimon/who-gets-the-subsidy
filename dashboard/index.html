@@ -147,229 +147,199 @@ svg .note{fill:var(--muted);font-size:13px}
   .card{padding:18px 16px 16px}
 }
 
-@font-face{font-family:"Instrument Sans";src:url(../vendor/fonts/instrument-sans.woff2) format("woff2");
-  font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"Bricolage Grotesque";src:url(../vendor/fonts/bricolage-grotesque.woff2) format("woff2");
-  font-weight:400 800;font-style:normal;font-display:swap}
-
-.de[data-theme="dark"]{color-scheme:dark;--bg:#0a1220;--surface:#111c2c;--surface2:#18253a;--line:#2f4460;
-  --ink:#edf3fc;--muted:#b4c3d6;--accent:#4a8cff;--accent-ink:#f4f8ff;--accent2:#f0b45a;
-  --e1:inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.4);
-  --e2:inset 0 1px 0 rgba(255,255,255,.07),0 2px 4px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.4)}
-.de[data-theme="light"]{color-scheme:light;--bg:#f4f6fa;--surface:#ffffff;--surface2:#eef1f6;--line:#d6dde8;
-  --ink:#101a26;--muted:#5a6b80;--accent:#00463d;--accent-ink:#f4fffc;--accent2:#a86a12;
-  --e1:0 1px 2px rgba(16,24,32,.08);--e2:0 2px 4px rgba(16,24,32,.08),0 14px 34px rgba(16,24,32,.10)}
-.de{--pad:28px;background:var(--bg);color:var(--ink);border-radius:14px;padding:var(--pad);
-    font-family:"Instrument Sans",Figtree,sans-serif;margin:8px 0 0}
-.de .kpis{margin:22px 0 18px}
-.de .kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--e1)}
-.de .kpi .n{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(22px,2.4vw,27px);font-weight:600;line-height:1.05}
-.de .kpi .l{font-size:12px;color:var(--muted);margin-top:6px}
-.de .kpi .u{font-size:.55em;font-weight:600;color:var(--muted);margin-left:2px}
-.de .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
-.de .panel.card{height:auto !important;min-height:0 !important;max-height:none !important}
-.de .plot{height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible}
-.de .panel h2.ct{margin:0 0 6px;font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.015em;max-width:46ch}
-.de .panel{margin:0 0 16px}
-.de .panel p.sub{margin:0 0 16px;font-size:13px;color:#8fa8b8}
-.de .panel p.src{margin:12px 0 0;font-size:12.5px;color:#8fa8b8}
-.de svg text{fill:#c2d0e2;font-size:12px;font-family:"Instrument Sans",sans-serif}
-.de .tab{padding:10px 14px;margin:0 4px 0 0;font-size:14px;font-weight:600;color:#c9d6e6;cursor:pointer;border-radius:9px 9px 0 0}
-.de .tab.on{color:#ffffff;background:var(--surface2);border-bottom-color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)}
-.de .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:22px 0 14px;padding-top:4px}
-.de .tabpane[hidden]{display:none}
-.de .tb{width:100%;border-collapse:collapse;font-size:13px}
-.de .tb th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
-    font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line);cursor:pointer}
-.de .tb td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);font-variant-numeric:tabular-nums}
-.de .tb tr:last-child td{border-bottom:0}
-.de .tb .n{text-align:right}
-.de .bar{height:6px;border-radius:3px;background:var(--accent);display:inline-block;vertical-align:middle}
-.de .toolbar{display:flex;gap:10px;align-items:center;margin:0 0 10px;font-size:12.5px;color:var(--muted)}
-.de .toolbar select{font:inherit;font-size:12.5px;padding:6px 9px;border-radius:9px;border:1px solid var(--line);
-    background:var(--surface2);color:var(--ink)}
-.de .thead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 14px}
-.de .mark{width:38px;height:38px;border-radius:11px;background:var(--accent);color:var(--accent-ink);
-    display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px}
-.de h1{font-size:clamp(21px,2.2vw,27px);margin:0;letter-spacing:-.02em;font-family:"Bricolage Grotesque",sans-serif}
-.de .sub{font-size:12.5px;color:var(--muted);margin:4px 0 0;max-width:70ch}
+.dash{--ink:#16232c;--muted:#58585a;--line:#e3e3dd;--surface:#ffffff;--ground:#f7f7f4;
+      --accent:#0073a7;--neutral:#c3ccd4;--amber:#f3913a;
+      background:var(--ground);border:1px solid var(--line);border-radius:4px;
+      padding:26px 26px 22px;margin:6px 0 0;color:var(--ink)}
+html[data-theme="dark"] .dash{--ink:#eef4f8;--muted:#8fa8b8;--line:#1c3543;
+      --surface:#132630;--ground:#0d1b24;--neutral:#3b5265}
+.dash h1{font-size:22px;margin:0;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.dash .dek{font-size:13px;color:var(--muted);margin:4px 0 0;max-width:78ch;line-height:1.45}
+.dash .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:10px 0 2px}
+.dash .kpi{border:1px solid var(--line);border-radius:3px;padding:9px 12px;background:var(--surface)}
+.dash .kpi .lab{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.dash .kpi .val{font-size:23px;font-weight:600;line-height:1.15;margin-top:4px;color:var(--ink);
+      font-variant-numeric:tabular-nums}
+.dash .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 10px}
+.dash .tab{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13.5px;color:var(--muted);
+      background:none;border:0;padding:9px 13px;cursor:pointer;border-bottom:2px solid transparent}
+.dash .tab svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round}
+.dash .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.dash .pane[hidden]{display:none}
+.dash .fig{border:1px solid var(--line);border-radius:3px;background:var(--surface);
+      padding:16px 18px 12px;margin:0 0 14px}
+.dash .fignum{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+      white-space:nowrap}
+.dash .fig h2{font-size:15.5px;font-weight:600;margin:6px 0 3px;color:var(--ink);line-height:1.3}
+.dash .fig .unit{font-size:12.5px;color:var(--muted);margin:0 0 4px}
+.dash .fig .key{font-size:11.5px;color:var(--muted);margin:2px 0 8px}
+.dash .fig .key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}.dash .fig .key .sw{background:var(--accent)}.dash .fig .key .ln{width:14px;height:0;border-top:1px dashed var(--muted);border-radius:0}
+.dash .plot{width:100%;height:300px}
+.dash .plot.tall{height:520px}
+.dash .src{font-size:9.8px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+      border-top:1px solid var(--line);padding-top:8px;margin:10px 0 0}
+.dash table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.dash th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+      color:var(--muted);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line);cursor:pointer}
+.dash td{padding:7px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;color:var(--ink)}
+.dash tr:last-child td{border-bottom:0}
+.dash .num{text-align:right}
+.dash .bar{display:inline-block;height:5px;background:var(--accent);vertical-align:middle}
+.dash .toolbar{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--muted);margin:10px 0 2px}
+.dash select{font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);
+      border-radius:2px;background:var(--surface);color:var(--ink)}
 @media(max-width:760px){
-  .de{--pad:16px}
-  .de .plot{overflow-x:auto;overflow-y:hidden}
-  .de .plot svg{min-width:880px}
-  .de .panel h2.ct{font-size:16px}
-  .de .kpis{grid-template-columns:1fr 1fr}
-  .de .tabs{overflow-x:auto}
-  .de .tab{margin-right:14px;font-size:12.5px}
+  .dash{padding:16px}
+  .dash .kpis{grid-template-columns:1fr 1fr}
+  .dash .tabs{overflow-x:auto}
+  .dash .plot{height:260px}
+  .dash .plot.tall{height:560px}
 }
-.de /* Astryx neutral theme tokens (MIT,.de @astryxdesign/theme-neutral 0.7.17).
-   Values copied from the package theme.css; the DashDist shell consumes them. */
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#0a1220; --surface:#111c2c; --surface2:#18253a; --line:#2f4460;
-  --ink:#edf3fc; --muted:#9db0c9;
-  --land:#22314b; --sea:#0a1220;
-  --accent:#4a8cff; --accent-fill:#2f6fe0; --accent-ink:#f4f8ff;
-  --accent2:#f0b45a;
-  --warn:#f0b45a; --bad:#ff8f8f;
-  --hi:rgba(255,255,255,.07); --wash-top:rgba(255,255,255,.055); --dot:rgba(255,255,255,.075);
-  --e1:inset 0 1px 0 var(--hi),0 1px 2px rgba(0,0,0,.40);
-  --e2:inset 0 1px 0 var(--hi),0 2px 4px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.40);
-  --e3:inset 0 1px 0 var(--hi),0 10px 20px rgba(0,0,0,.40),0 30px 70px rgba(0,0,0,.55);
-  --shadow:var(--e2);
-}.de[data-theme="light"]{
-  color-scheme:light;
-  --bg:#f2f5fa; --surface:#ffffff; --surface2:#e6ecf5; --line:#d3dce9;
-  --ink:#0a1421; --muted:#4b5b71;
-  --accent:#1b4fd0; --accent-fill:#1b4fd0; --accent-ink:#ffffff;
-  --accent2:#a26a12;
-  --warn:#8a5b00; --bad:#c0262c;
-  --hi:rgba(255,255,255,.90); --wash-top:rgba(255,255,255,.65); --dot:rgba(20,30,40,.10);
-  --e1:inset 0 1px 0 var(--hi),0 1px 2px rgba(16,24,32,.08);
-  --e2:inset 0 1px 0 var(--hi),0 2px 4px rgba(16,24,32,.06),0 14px 34px rgba(16,24,32,.10);
-  --e3:inset 0 1px 0 var(--hi),0 10px 20px rgba(16,24,32,.10),0 30px 70px rgba(16,24,32,.16);
-  --shadow:var(--e2);
-}.de{box-sizing:border-box}html,body{margin:0;padding:0}.de body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(1100px 460px at 18% -12%, color-mix(in srgb,var(--accent) 12%, transparent), transparent 72%)}.de .wrap{position:relative;z-index:1}.de{background-color:var(--bg);background-image:radial-gradient(1200px 620px at 50% -12%,var(--wash-top),transparent 65%);background-attachment:fixed;color:var(--ink);
-  font-family:"Instrument Sans",Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
-  transition:background var(--d-ui) var(--e-out),color var(--d-ui) var(--e-out)}.de .wrap{max-width:1440px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(12px,3vw,24px) 64px}.de .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.de /* masthead */
-.masthead{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:start;padding-bottom:20px}.de .brand{display:flex;align-items:flex-start;gap:12px}.de .brand-text{display:flex;flex-direction:column;gap:4px}.de .brand-text h1{line-height:1.15}.de .subtitle{margin:0;font-size:13px;line-height:1.45;color:var(--muted);max-width:62ch}.de .mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);
-  display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.5px}.de h1{margin:0;font-size:clamp(21px,2.2vw,27px);font-weight:600;letter-spacing:-.02em;font-family:"Bricolage Grotesque","Instrument Sans",sans-serif}.de .lede{margin:8px 0 0;grid-column:1/-1;max-width:70ch;color:var(--muted);font-size:14.5px}.de .footmeta{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--muted);font-size:12px;margin:0 0 16px;
-  padding-bottom:14px;border-bottom:1px solid var(--line)}.de .footmeta b{color:var(--ink);font-weight:600}.de .meta span{display:inline-flex;align-items:center;gap:6px}.de .meta b{color:var(--ink);font-weight:600}.de .themebtn{grid-row:1;grid-column:2;justify-self:end;display:inline-flex;align-items:center;gap:8px;
-  background:var(--surface);border:0;box-shadow:var(--e1);color:var(--ink);border-radius:10px;
-  padding:0 14px;min-height:44px;font-size:13px;cursor:pointer}.de .themebtn:hover{border-color:var(--accent);color:var(--accent)}.de /* kpis */
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:24px 0}.de .kpi{background:var(--surface);background-image:linear-gradient(180deg,var(--hi),transparent 55%);border:0;border-radius:14px;
-  padding:16px 16px 16px;position:relative;box-shadow:var(--e2);transition:transform var(--d-ui) var(--e-out),box-shadow var(--d-ui) var(--e-out)}.de .kpi .u{font-size:.62em;font-weight:600;color:var(--muted);margin-left:1px}.de .spark{display:block;width:100%;height:26px;margin-top:11px;color:var(--accent);opacity:.62}.de .kpi .n{font-size:clamp(21px,2.3vw,26px);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
-  font-feature-settings:"tnum" 1,"cv05" 1}.de .kpi .l{font-size:12px;color:var(--muted);margin-top:5px}.de /* map */
-.mapblock{margin-top:10px;position:relative}.de .mapbar{position:absolute;top:14px;left:14px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-  margin:0;padding:7px;border-radius:14px;border:1px solid color-mix(in srgb,var(--line) 45%, transparent);
-  background:color-mix(in srgb,var(--surface) 76%, transparent);
-  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
-  box-shadow:var(--e3);max-width:calc(100% - 24px)}.de .seg{display:flex;gap:2px;padding:2px;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%, transparent)}.de .seg button{background:transparent;box-shadow:none;border:0;border-radius:8px;color:var(--muted);padding:0 12px;min-height:32px;font-size:12.5px;cursor:pointer;transition:color var(--d-feedback) var(--e-out),background var(--d-feedback) var(--e-out)}.de .seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:650}.de select,.de input[type=search],.de .btn{background:var(--surface);border:0;box-shadow:var(--e1);color:var(--ink);
-  border-radius:10px;padding:0 14px;font-size:14px;min-height:44px;outline:none;font-family:inherit}.de select{cursor:pointer;max-width:100%}.de .btn{cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}.de .btn:hover{border-color:var(--accent);color:var(--accent)}.de .btn.primary{background:var(--accent);color:var(--accent-ink);font-weight:600;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.35)}.de .btn.primary:hover{filter:brightness(1.05);color:var(--accent-ink)}.de #map{height:clamp(420px,64vh,720px);border:1px solid color-mix(in srgb,var(--line) 55%, transparent);
-  border-radius:16px;overflow:hidden;position:relative;background:var(--surface);box-shadow:var(--e2)}.de .mapnote,.de .legend{position:absolute;z-index:2;background:color-mix(in srgb,var(--surface) 80%, transparent);
-  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
-  border:1px solid color-mix(in srgb,var(--line) 45%, transparent);border-radius:12px;
-  padding:10px 12px;font-size:12px;color:var(--muted);box-shadow:var(--e2);
-  max-width:min(58ch,72%)}.de .mapnote{left:12px;bottom:12px}.de .legend{right:12px;bottom:12px;min-width:190px}.de .legend .lg-t{color:var(--ink);font-weight:600;font-size:12px;margin-bottom:6px}.de .legend .lg-bar{height:8px;border-radius:5px;margin:0 0 4px}.de .legend .lg-r{display:flex;justify-content:space-between;font-size:11px;font-variant-numeric:tabular-nums}.de .legend .lg-k i.hatchL{background:repeating-linear-gradient(35deg,#24508f 0 3px,#6b9ede 3px 5px)}.de .lg-k i.hatchC{background:repeating-linear-gradient(35deg,#3d4657 0 3px,#8b98ab 3px 5px)}.de .lg-k b{color:var(--ink);font-weight:600;margin-left:6px;font-variant-numeric:tabular-nums}.de .lg-k{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:11px}.de .legend .lg-k i{width:16px;height:3px;border-radius:2px;display:inline-block}.de #panel{position:absolute;top:12px;right:12px;z-index:3;width:min(280px,calc(100% - 24px));
-  background:var(--surface);border:0;
-  border-radius:12px;padding:16px;font-size:13px;display:none;box-shadow:var(--e3)}.de #panel h3{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}.de #panel .x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:4px}.de #panel .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}.de #panel .row:last-child{border:0}.de #panel .k{color:var(--muted)}.de #panel .v{font-variant-numeric:tabular-nums;font-weight:550}.de /* filters + tabs */
-.controls{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 14px;align-items:center}.de input[type=search]{flex:1 1 220px;min-width:0}.de input[type=search]:focus,.de select:focus{border-color:var(--accent)}.de .count{color:var(--muted);font-size:12.5px;margin-left:auto;white-space:nowrap}.de .tabs{display:flex;gap:26px;margin:0 0 18px;overflow-x:auto;scrollbar-width:none;
-  border-bottom:1px solid var(--line)}.de .tabs::-webkit-scrollbar{display:none}.de .tabs .tab{border-radius:0}.de .tab{background:none;box-shadow:none;border:0;border-bottom:2px solid transparent;border-radius:0;
-  color:var(--muted);white-space:nowrap;margin-bottom:-1px;
-  padding:0 15px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;font-size:13px;cursor:pointer;
-  transition:background var(--d-feedback) var(--e-out),color var(--d-feedback) var(--e-out),border-color var(--d-feedback) var(--e-out),transform 90ms var(--e-out)}.de .tab[aria-selected="true"]{background:none;color:var(--ink);font-weight:600;
-  border-bottom-color:var(--accent);box-shadow:none}.de .tab:hover{color:var(--ink)}.de .tab:active{transform:scale(.97)}.de /* icons */
-.ic{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.75;
-  stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}.de .tab svg.ic{width:15px;height:15px;margin-right:7px;opacity:.9}.de .themebtn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:0;
-  box-shadow:var(--e1);color:var(--ink);border-radius:10px;padding:0 14px;min-height:44px;
-  font-size:13px;cursor:pointer;font-family:inherit}.de .themebtn:hover{color:var(--accent)}.de .disclaimer{margin:14px 0 18px;max-width:96ch;color:color-mix(in srgb,var(--ink) 58%,var(--muted));font-size:12px;line-height:1.55}.de /* table */
-.tblwrap{background:var(--surface);border:0;border-radius:12px;overflow:auto;
-  box-shadow:var(--e2);max-height:min(68vh,760px)}.de table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap}.de caption{text-align:left;padding:14px 16px 4px;color:var(--muted);font-size:12.5px}.de th,.de td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.de th:first-child,.de td:first-child,.de th:nth-child(2),.de td:nth-child(2){text-align:left}.de thead th{position:sticky;top:0;z-index:1;background:var(--surface2);color:var(--muted);font-weight:600;
-  font-size:11.5px;letter-spacing:0;cursor:pointer;user-select:none}.de thead th:hover{color:var(--ink)}.de thead th .ar{opacity:.45;font-size:9px;margin-left:5px}.de thead th[aria-sort] .ar{opacity:1;color:var(--accent)}.de tbody tr{cursor:pointer}.de tbody tr:hover td{background:var(--surface2)}.de tbody tr:hover td:first-child{box-shadow:inset 2px 0 0 var(--accent)}.de td.name{font-weight:550}.de td:first-child{position:sticky;left:0;background:var(--surface);z-index:1}.de tbody tr:hover td:first-child{background:var(--surface2)}.de .na{color:var(--muted);font-weight:400}.de .bad{color:var(--bad);font-weight:600}.de .warn{color:var(--warn);font-weight:600}.de /* charts */
-.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:4px 0 8px}.de .card{background:var(--surface);background-image:linear-gradient(180deg,var(--hi),transparent 60%);
-  border:1px solid color-mix(in srgb,var(--line) 45%, transparent);border-radius:14px;
-  padding:16px 16px 10px;box-shadow:var(--e2)}.de .card h3{margin:0;font-size:13.5px;font-weight:600;letter-spacing:.01em;display:flex;align-items:center;gap:8px}.de .card h3::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--accent);flex:none}.de .card p{margin:3px 0 10px;font-size:12px;color:var(--muted)}.de .card .plot{width:100%;height:300px}.de .card.wide{grid-column:1/-1}.de .card.wide .plot{height:420px}.de .card .note{font-size:11.5px;color:var(--muted);margin:6px 0 2px;min-height:16px}.de /* footer */
-.foot{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.65}.de .footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr .9fr;gap:32px}.de .footgrid section{min-width:0}@media(max-width:980px){.de .footgrid{grid-template-columns:1fr 1fr}}@media(max-width:620px){.de .footgrid{grid-template-columns:1fr;gap:20px}}.de .foot h2{font-size:12px;font-weight:600;margin:0 0 8px;color:var(--ink);letter-spacing:0}.de .foot p{margin:0 0 8px}.de .foot ul{margin:0 0 10px;padding-left:18px}.de .foot li{margin:2px 0}.de .foot a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}.de .foot a:hover{text-decoration-thickness:2px}.de /* gate */
-#lock{max-width:370px;margin:16vh auto;background:var(--surface);border:0;
-  border-radius:12px;padding:28px;box-shadow:var(--shadow)}.de #lock h2{margin:0 0 6px;font-size:19px}.de #lock p{margin:0 0 16px;color:var(--muted);font-size:13px}.de #lock input{width:100%;margin-bottom:10px;background:var(--bg);border:1px solid var(--line);
-  color:var(--ink);border-radius:10px;padding:12px;font-size:16px}.de #lock button{width:100%;background:var(--accent);border:0;color:var(--accent-ink);font-weight:650;
-  padding:12px;border-radius:10px;font-size:15px;cursor:pointer;min-height:44px}.de #err{color:var(--bad);font-size:12px;min-height:16px;margin-top:8px}.de /* motion */
-:root{--e-out:cubic-bezier(.16,1,.3,1);--e-in:cubic-bezier(.7,0,.84,0);--e-io:cubic-bezier(.65,0,.35,1);
-  --d-feedback:120ms;--d-ui:220ms;--d-panel:320ms}.de .kpi{animation:kpi-in 420ms var(--e-out) both;transition:transform var(--d-ui) var(--e-out),border-color var(--d-ui) var(--e-out)}.de .kpi:hover{transform:translateY(-2px);box-shadow:var(--e3)}.de .kpi:nth-child(2){animation-delay:40ms}.de .kpi:nth-child(3){animation-delay:80ms}.de .kpi:nth-child(4){animation-delay:120ms}.de .kpi:nth-child(5){animation-delay:160ms}@keyframes kpi-in{from{opacity:0;transform:translateY(10px)}.de to{opacity:1;transform:none}.de }
-.btn,.de .tab,.de .seg button,.de .themebtn{transition:background var(--d-feedback) var(--e-out),color var(--d-feedback) var(--e-out),
-  border-color var(--d-feedback) var(--e-out),transform 90ms var(--e-out)}.de .btn:active,.de .tab:active,.de .seg button:active,.de .themebtn:active{transform:scale(.97);box-shadow:var(--e1)}.de .card{animation:card-in var(--d-panel) var(--e-out) both}@keyframes card-in{from{opacity:0;transform:translateY(8px)}.de to{opacity:1;transform:none}.de }
-#panel{animation:panel-in var(--d-panel) var(--e-out) both}@keyframes panel-in{from{opacity:0;transform:scale(.97) translateY(-4px)}.de to{opacity:1;transform:none}.de }
-#tbody.enter tr{animation:rows-in 260ms var(--e-out) both}.de #tbody.enter tr:nth-child(-n+8){animation-delay:calc(var(--i,0)*28ms)}@keyframes rows-in{from{opacity:0;transform:translateY(5px)}.de to{opacity:1;transform:none}.de }
-#lock.shake{animation:shake 300ms var(--e-io)}@keyframes shake{0%,100%{transform:translateX(0)}.de 20%{transform:translateX(-7px)}.de 40%{transform:translateX(6px)}.de 60%{transform:translateX(-4px)}.de 80%{transform:translateX(3px)}@media(prefers-reduced-motion:reduce){.de{animation:none!important;transition:none!important}}.de :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}@keyframes rise{from{opacity:0;transform:translateY(8px)}.de to{opacity:1;transform:none}.de }
-.masthead{animation:rise var(--d-panel) var(--e-out) both}.de .kpi{animation:rise var(--d-ui) var(--e-out) both;animation-delay:calc(var(--i,0) * 30ms)}.de #map{animation:rise 380ms var(--e-out) 140ms both}@media(prefers-reduced-motion:reduce){.de{animation:none!important;transition:none!important}}.de svg.ic{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.75;
-  stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}.de .tab svg.ic,.de .btn svg.ic{margin-right:7px}.de .tab svg.ic{width:15px;height:15px;opacity:.9}.de .kpi .l svg.ic{width:14px;height:14px;margin-right:6px;vertical-align:-2px;opacity:.85}.de body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 1.6px);
-  background-size:24px 24px;
-  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.25) 55%,transparent 88%);
-  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.25) 55%,transparent 88%)}.de .wrap{position:relative;z-index:1}.de input[type=search]::placeholder{color:var(--muted);opacity:1}.de [hidden]{display:none!important}@media(max-width:820px){.de .masthead{grid-template-columns:1fr auto}.de .kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.de .card .plot{height:260px}.de .card.wide .plot{height:340px}.de .mapnote{max-width:calc(100% - 24px);bottom:12px}.de .legend{right:12px;top:12px;bottom:auto;min-width:160px}.de #panel{top:auto;bottom:12px;right:12px}}@media(max-width:560px){.de{font-size:14px}.de .wrap{padding:14px 10px 48px}.de .kpi{padding:14px 12px}.de .count{margin-left:0;flex:1 1 100%}.de .tabs{gap:6px}.de .seg button{padding:0 12px}}.de /* ---- v2 surface: graphite and mint. Overrides only; structure untouched. ---- */
-:root[data-theme="dark"]{
-  --bg:#070b13; --surface:#0d1522; --surface2:#131d2c; --line:#26364b;
-  --ink:#eef3fa; --muted:#93a4bc;
-  --accent:#4a8cff; --accent-fill:#2f6fe0; --accent-ink:#f4f8ff;
-  --accent2:#f0b45a;
-  --warn:#f0b45a; --bad:#ff8f8f;
-  --wash-top:rgba(255,255,255,.03); --dot:rgba(255,255,255,.05);
-  --e1:0 1px 2px rgba(0,0,0,.55);
-  --e2:0 10px 30px -8px rgba(0,0,0,.65);
-  --e3:0 24px 60px -14px rgba(0,0,0,.8);
-}.de[data-theme="light"]{
-  --bg:#f2f5fa; --surface:#ffffff; --surface2:#e8eef7; --line:#d5deea;
-  --ink:#0a1421; --muted:#4b5b71;
-  --accent:#1b4fd0; --accent-fill:#1b4fd0; --accent-ink:#ffffff;
-  --accent2:#a26a12;
-  --wash-top:rgba(255,255,255,.7); --dot:rgba(16,26,24,.07);
-  --e1:0 1px 2px rgba(16,26,24,.07);
-  --e2:0 10px 26px -12px rgba(16,26,24,.20);
-  --e3:0 24px 60px -18px rgba(16,26,24,.28);
-}.de body::after{content:"";position:fixed;top:0;left:0;right:0;height:2px;z-index:5;
-  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 35%,transparent) 55%,transparent)}.de{font-size:15px}.de .wrap{padding-top:clamp(20px,3.2vw,36px)}.de .brand-text h1{font-size:clamp(26px,3.1vw,34px);font-weight:700;letter-spacing:-.022em}.de .subtitle{font-size:13.5px;color:var(--muted);max-width:66ch}.de .mark{width:38px;height:38px;border-radius:12px;font-size:14px;letter-spacing:.02em}.de .masthead{padding-bottom:22px}.de .kpi{background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);
-  border-radius:16px;padding:18px 18px 16px;box-shadow:none}.de .kpi:hover{box-shadow:var(--e2)}.de .kpi .n{font-size:clamp(28px,3vw,36px);font-weight:650;letter-spacing:-.03em;line-height:1.05;
-  font-variant-numeric:tabular-nums}.de .kpi .l{font-size:12.5px;color:var(--muted)}.de .card{background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);
-  border-radius:16px;padding:18px 18px 12px;box-shadow:none}.de .card h3{font-size:14px;letter-spacing:-.01em}.de .tabs{gap:30px;margin:0;border-bottom:0}.de .tab{font-size:13.5px;padding:0 1px 12px;min-height:42px}.de #map{border-radius:18px}.de .mapbar{border-radius:14px}.de thead th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}.de tbody td{font-variant-numeric:tabular-nums}.de .seg button.on{background:var(--accent);color:var(--accent-ink)}.de .legend{padding:12px 13px;min-width:210px}.de .lg-t{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;font-weight:600}.de .lg-bar{height:8px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}.de .lg-r{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.de .lg-k{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);margin-top:8px}.de .lg-k i{width:8px;height:8px;border-radius:2px;flex:none}.de .lg-k:first-of-type{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.de .mapnote{font-size:11px;max-width:min(46ch,58%);opacity:.9}.de .maplibregl-ctrl-attrib{background:transparent!important;font-size:10px!important;opacity:.55}.de .maplibregl-ctrl-attrib a{color:var(--muted)!important}.de .mapbar{background:rgba(10,12,13,.72);border:1px solid rgba(255,255,255,.07);box-shadow:var(--e3)}.de[data-theme="light"] .mapbar{background:rgba(255,255,255,.78);border-color:rgba(16,26,24,.10)}.de .seg button.on{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 28%,transparent)}.de[data-theme="light"] .seg button.on{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}.de .kpi .l{font-size:13.5px;color:color-mix(in srgb,var(--ink) 74%,transparent);gap:8px}.de .legend{bottom:14px;right:14px}.de .mapnote{left:14px;bottom:14px}.de .legend{background:rgba(12,15,17,.93);border:1px solid rgba(255,255,255,.12);box-shadow:var(--e3)}.de[data-theme="light"] .legend{background:rgba(255,255,255,.95);border-color:rgba(16,26,24,.14)}.de .lg-t{color:color-mix(in srgb,var(--ink) 82%,transparent)}.de #c-map{height:clamp(420px,62vh,700px);padding:10px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:var(--e2)}.de #bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9;
-  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.96) 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,0) 88%);
-  mask-image:linear-gradient(to bottom,rgba(0,0,0,.96) 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,0) 88%)}.de #glow{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(820px 460px at 16% -10%,rgba(74,140,255,.20),transparent 72%),
-             radial-gradient(620px 380px at 88% 4%,rgba(142,197,255,.10),transparent 76%)}.de[data-theme="light"] #glow{background:radial-gradient(760px 420px at 16% -10%,rgba(47,111,224,.14),transparent 72%)}.de[data-theme="light"] #grain{opacity:.085;mix-blend-mode:multiply}@media(prefers-reduced-motion:reduce){.de #bgfx{opacity:.75}}.de /* ---- DashElectrify additions ---- */
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}@media(max-width:1100px){.de .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}.de .kpi .sub2{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}.de .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 10px;border-radius:99px;
-  border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:transparent;color:var(--muted);cursor:pointer}.de .chip[aria-pressed="true"]{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 55%,transparent);
-  background:color-mix(in srgb,var(--accent) 12%,transparent)}.de .chip i{width:8px;height:8px;border-radius:2px}.de .maptip{position:absolute;z-index:4;pointer-events:none;padding:10px 12px;border-radius:12px;
-  background:rgba(12,15,17,.95);border:1px solid rgba(255,255,255,.12);box-shadow:var(--e3);
-  font-size:12.5px;line-height:1.5;color:#e9efec;min-width:170px;display:none}.de .maptip b{font-size:13.5px;display:block;margin-bottom:4px}.de .maptip .r{display:flex;justify-content:space-between;gap:14px;color:#9fb0ac}.de .maptip .r span:last-child{color:#e9efec;font-variant-numeric:tabular-nums}.de .chartgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:980px){.de .chartgrid{grid-template-columns:1fr}}.de .card .cv{width:100%;height:320px}.de .card .cv.tall{height:380px}.de .card p.note{font-size:12px;color:var(--muted);margin:2px 0 8px}.de #c-map svg{width:100%;height:100%;display:block}.de #c-map .cty{transition:opacity .18s ease,filter .18s ease;cursor:pointer}.de #c-map .cty:hover{filter:brightness(1.25)}.de #c-map .cty.dim{opacity:.18}.de #c-map .dot{pointer-events:all}.de .mapwrap{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--e2);background:#0a1220}.de #c-map svg{display:block;width:100%;height:100%;cursor:grab;touch-action:none}.de #c-map svg.drag{cursor:grabbing}.de .cty{transition:fill .18s var(--e-out),stroke .18s var(--e-out)}.de .cty.lit{filter:drop-shadow(0 1px 0 rgba(255,255,255,.10))}.de .cty:hover{stroke:var(--ink);stroke-width:1.2}.de .cty.dim{opacity:.26}.de .mapwrap .legend{left:16px;right:auto;bottom:16px;background:rgba(10,14,22,.92);border:1px solid rgba(255,255,255,.12);
-  border-radius:12px;padding:10px 12px;backdrop-filter:blur(8px)}.de[data-theme="light"] .mapwrap .legend{background:rgba(255,255,255,.95);border-color:rgba(12,24,40,.12)}.de .mapwrap .mapnote{right:16px;left:auto;bottom:16px;max-width:320px;text-align:right;font-size:11.5px;opacity:.9}.de .lg-k{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:12px;color:var(--ink)}.de .lg-k i{width:11px;height:11px;border-radius:3px;display:inline-block}.de .lg-t{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.de .mapwrap .legend .lg-k i{width:11px;height:11px;border-radius:3px}.de .mapwrap .legend .lg-k{font-size:12px;color:var(--ink);margin-top:6px}.de .mapwrap .legend .lg-t{color:var(--muted);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.de /* ---- country tab ---- */
-#plans table{white-space:nowrap}.de #plans td:nth-child(3){white-space:normal;min-width:300px;max-width:520px}.de #plans td:nth-child(7){white-space:normal;max-width:200px}.de #plans td.pledge{font-weight:600}.de #plans td.pledge.yes{color:var(--accent)}.de #plans td.pledge.maybe{color:var(--accent2)}.de #plans td.pledge.no{color:var(--muted)}.de #plans th,.de #plans td{padding-left:14px;padding-right:14px}.de #country.charts{grid-template-columns:1fr}.de .ctrybar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px}.de .ctrybar label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.de .ctrybar input,.de .ctrybar select{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;min-width:240px}.de .ctrybar .badge{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.de .ctrybar .badge.signed{color:var(--accent);border-color:var(--accent)}.de .ctrybar .badge.eu{color:var(--accent2);border-color:var(--accent2)}.de .ctrybar .sub{font-size:12px;color:var(--muted)}.de .kv{display:flex;flex-direction:column;gap:2px}.de #plans th,.de #plans td{text-align:left}.de .tabrow{display:flex;align-items:center;gap:18px;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}.de .tabrow .tabs{border-bottom:0;margin:0;flex:1 1 auto}.de .btn-dl{display:inline-flex;align-items:center;gap:8px;background:var(--accent-fill);color:var(--accent-ink);
-  border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:10px;padding:0 15px;height:38px;
-  font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;cursor:pointer;
-  box-shadow:var(--e1);transition:transform .16s var(--e-out),box-shadow .16s var(--e-out),filter .16s var(--e-out)}.de .btn-dl:hover{transform:translateY(-1px);box-shadow:var(--e2);filter:brightness(1.06)}.de .btn-dl:active{transform:translateY(0)}.de .btn-dl .ic{width:15px;height:15px;stroke-width:1.9}.de .kvrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.de .kvrow:last-child{border-bottom:0}.de .kvrow span{font-size:12.5px;color:var(--muted)}.de .kvrow b{font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.de .kvrow b.good{color:var(--accent)}.de .kvrow b.warn{color:var(--accent2)}.de .card.wide{grid-column:1 / -1}.de .plan{padding:10px 0;border-bottom:1px solid var(--line)}.de .plan:last-child{border-bottom:0}.de .plan .ptitle{font-size:13.5px;color:var(--ink)}.de .plan .pmeta{font-size:11.5px;color:var(--muted);margin-top:3px}.de .plan a{color:var(--accent);text-decoration:none}.de .plan a:hover{text-decoration:underline}.de .planlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}@media(max-width:980px){.de .planlist{grid-template-columns:1fr}}.de /* ---- phone layout: navigation first,.de nothing hidden behind an overlay ---- */
-.tabrow{position:sticky;top:0;z-index:40;padding:10px 0 0;margin:0 0 8px;
-  background:var(--bg)}.de .tabrow .tabs{flex:1 1 auto;min-width:0;overscroll-behavior-x:contain}.de #overview{margin-top:12px}.de .tabsel{display:none;appearance:none;background:var(--surface2);color:var(--ink);border:1px solid var(--line);
-  border-radius:10px;height:40px;padding:0 34px 0 12px;font:600 13px/1 "Instrument Sans",system-ui,sans-serif;
-  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
-  background-position:calc(100% - 17px) 17px,calc(100% - 12px) 17px;background-size:5px 5px;background-repeat:no-repeat}.de .tblwrap,.de .charts,.de #overview{scroll-margin-top:64px}.de .btn-dl[hidden]{display:none}.de #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:80;opacity:0;pointer-events:none;
-  background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 16px;
-  font-size:13px;box-shadow:var(--e3);transition:opacity .2s var(--e-out),transform .2s var(--e-out)}.de #toast.on{opacity:1;transform:translate(-50%,0)}.de .scrollhint{display:none;margin:0 0 8px;font-size:11.5px;color:var(--muted)}@media(max-width:760px){.de{overflow-x:clip}.de .tabrow{flex-wrap:wrap}.de .tabrow .tabs{flex:1 1 100%;flex-wrap:wrap;gap:0 16px;overflow:visible}.de .tab{font-size:12px;padding:0 1px 7px;min-height:30px}.de .tab svg.ic{width:13px;height:13px;margin-right:4px}.de .btn-dl{flex:0 0 auto;width:40px;height:40px;padding:0;justify-content:center;margin:2px 0 0 auto}.de .btn-dl .lbl{display:none}.de #toast{bottom:auto;top:72px}.de .mapwrap{display:flex;flex-direction:column}.de .mapwrap .mapbar{position:static;order:1;margin:0 0 8px;max-width:none;width:auto}.de #c-map{order:2;aspect-ratio:2/1;height:auto;max-height:min(56vh,340px);padding:6px}.de .mapwrap .legend{position:static;order:3;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;
-    left:auto;right:auto;top:auto;bottom:auto;min-width:0;width:auto;max-width:none;margin:10px 0 0;
-    padding:10px 12px;background:var(--surface)!important;border:1px solid var(--line)!important;
-    box-shadow:none;border-radius:12px}.de .mapwrap .legend .lg-k i{border:1px solid color-mix(in srgb,var(--ink) 24%,transparent)}.de .mapwrap .legend .lg-t{flex:1 1 100%;margin:0 0 2px}.de .mapwrap .legend .lg-k{margin:0}.de .mapwrap .legend .lg-k:first-of-type{padding-top:0;border-top:0}.de .mapwrap .mapnote{position:static;order:4;max-width:none;text-align:left;margin:8px 0 0;font-size:11.5px}.de .tblwrap{position:relative}.de table{min-width:720px}.de #plans table{min-width:940px}.de /* one scroller at phone width: the frozen column would cover its neighbours */
-  thead th{z-index:5}.de tbody td:first-child{position:static!important;background:transparent!important;box-shadow:none!important}.de tbody tr:hover td:first-child{background:var(--surface2)!important}.de .scrollhint{display:block}.de .ctrybar select{min-width:0;width:100%}.de .charts,.de .chartgrid{grid-template-columns:1fr}.de .card p,.de .card .note{white-space:normal;overflow-wrap:anywhere}}@media(max-width:560px){.de .tabrow{flex-wrap:nowrap;align-items:center;gap:8px;padding-top:8px}.de .tabrow .tabs{display:none}.de .tabsel{display:block;flex:1 1 auto;min-width:0}.de .btn-dl{margin:0}.de #plans table{min-width:560px}.de #plans td,.de #plans th{white-space:normal;overflow-wrap:anywhere}.de #plans th:nth-child(2),.de #plans td:nth-child(2){min-width:220px}}@media(max-width:560px){.de #plans{overflow-x:visible}.de #plans table{display:block;min-width:0;width:100%}.de #plans thead{display:none}.de #plans tbody{display:block}.de #plans tbody tr{display:block;border:1px solid var(--line);border-radius:12px;background:var(--surface);
-    padding:10px 12px;margin:0 0 10px}.de #plans tbody td{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:baseline;
-    padding:4px 0;border:0;text-align:left!important;overflow-wrap:anywhere}.de #plans caption{display:block;white-space:normal;width:100%;max-width:none;padding:12px 2px 10px;font-size:12.5px}.de #plans table,.de #plans tbody,.de #plans tbody tr{width:100%;max-width:100%;min-width:0}.de #plans tbody td::before{content:attr(data-label);color:var(--muted);font-size:10.5px;
-    letter-spacing:.05em;text-transform:uppercase}.de #plans tbody td:first-child{font-weight:600;position:static!important;background:none!important}.de #plans tbody td:first-child::before{content:"";display:none}}@media(max-width:400px){.de .kpi .n{font-size:clamp(21px,6.6vw,27px)}.de .tab{font-size:12px}.de #theme-t{display:none}}</style>
+</style>
 </head>
 <body>
 <header class="site-header"><div class="wrap hd"><div class="brand"><svg viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg><span class="b1">Tariff incidence</span><span class="b2">&middot; Electricity subsidy &middot; 2026</span></div><div class="nav"><a class="ibtn" href="../index.html" aria-label="What happened" title="What happened"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></a><a class="ibtn" href="../mechanism/" aria-label="Mechanism" title="Mechanism"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/></svg></a><a class="ibtn" href="../alternative/" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg></a><a class="ibtn on" href="../dashboard/" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></a><a class="ibtn" href="../incidence/" aria-label="Incidence" title="Incidence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-4M12 4v1.5M20 12h-1.5M12 20v-1.5M4 12h1.5"/></svg></a><a class="ibtn" href="../sources/" aria-label="References" title="References"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg></a><button class="tbtn" type="button" data-toggle-theme aria-label="Switch theme" title="Switch theme">&#9790;</button></div></div></header>
 
 <main class="wrap">
-<div class="de" data-theme="dark"><div class="thead"><div style="display:flex;gap:12px;align-items:center"><span class="mark">TI</span><div><h1>Tariff incidence</h1><p class="sub" style="margin:4px 0 0;max-width:70ch">Twenty-two electricity subsidy cases scored against a fair share of the transfer. Every figure is read from the same ledger as the article.</p></div></div><button class="themebtn" type="button" aria-label="Switch theme">Light</button></div><div class="kpis"><div class="kpi"><div class="n">22</div><div class="l">cases measured</div></div><div class="kpi"><div class="n">21</div><div class="l">below a fair share</div></div><div class="kpi"><div class="n">0.66</div><div class="l">median index</div></div><div class="kpi"><div class="n">0.90</div><div class="l">geographic targeting</div></div><div class="kpi"><div class="n">1.23</div><div class="l">means testing</div></div></div><div class="tabs" role="tablist"><button class="tab on" data-pane="p-over" role="tab" aria-selected="true">Overview</button><button class="tab" data-pane="p-case" role="tab" aria-selected="false">Cases</button><button class="tab" data-pane="p-grp" role="tab" aria-selected="false">Income groups</button><button class="tab" data-pane="p-ins" role="tab" aria-selected="false">Instruments</button></div><div class="tabpane" id="p-over"><figure class="panel card"><h2 class="ct">One of 22 cases reaches a fair share, and it is Gujarat</h2><p class="sub">index, 1.00 is a fair share &middot; 22 cases</p><div class="plot"><svg viewBox="0 0 1000 524" width="100%" height="524" role="img" aria-label="Benefit index for each of 22 electricity subsidy cases" style="display:block;width:100%;height:auto"><text class="axname" x="18" y="22" font-size="12" font-weight="600" fill="#8fa8b8" letter-spacing=".04em">index</text><line x1="227.2" y1="36" x2="227.2" y2="502" stroke="#1c3543" stroke-width="1"/><line x1="392.1" y1="36" x2="392.1" y2="502" stroke="#1c3543" stroke-width="1"/><line x1="557.0" y1="36" x2="557.0" y2="502" stroke="#1c3543" stroke-width="1"/><line x1="721.9" y1="36" x2="721.9" y2="502" stroke="#1c3543" stroke-width="1"/><line x1="886.8" y1="36" x2="886.8" y2="502" stroke="#1c3543" stroke-width="1"/><line x1="886.8" y1="36" x2="886.8" y2="502" stroke="#8fa8b8" stroke-width="1.4" stroke-dasharray="4 3"/><text x="174" y="54" text-anchor="end" font-size="11.5" fill="#8fa8b8">Guatemala</text><circle cx="227.2" cy="50" r="4.5" fill="#c3ccd4"/><text x="946" y="54" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.20</text><text x="174" y="75" text-anchor="end" font-size="11.5" fill="#8fa8b8">Rwanda</text><circle cx="350.9" cy="71" r="4.5" fill="#c3ccd4"/><text x="946" y="75" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.35</text><text x="174" y="96" text-anchor="end" font-size="11.5" fill="#8fa8b8">Sao Tome</text><circle cx="400.4" cy="92" r="4.5" fill="#c3ccd4"/><text x="946" y="96" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.41</text><text x="174" y="117" text-anchor="end" font-size="11.5" fill="#8fa8b8">Bihar</text><circle cx="416.8" cy="113" r="4.5" fill="#c3ccd4"/><text x="946" y="117" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.43</text><text x="174" y="138" text-anchor="end" font-size="11.5" fill="#8fa8b8">Cape Verde</text><circle cx="458.1" cy="134" r="4.5" fill="#c3ccd4"/><text x="946" y="138" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.48</text><text x="174" y="159" text-anchor="end" font-size="11.5" fill="#8fa8b8">Honduras</text><circle cx="466.3" cy="155" r="4.5" fill="#c3ccd4"/><text x="946" y="159" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.49</text><text x="174" y="180" text-anchor="end" font-size="11.5" fill="#8fa8b8">Tamil Nadu</text><circle cx="499.3" cy="176" r="4.5" fill="#c3ccd4"/><text x="946" y="180" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.53</text><text x="174" y="201" text-anchor="end" font-size="11.5" fill="#8fa8b8">Delhi</text><circle cx="532.3" cy="197" r="4.5" fill="#c3ccd4"/><text x="946" y="201" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.57</text><text x="174" y="222" text-anchor="end" font-size="11.5" fill="#8fa8b8">West Bengal</text><circle cx="573.5" cy="218" r="4.5" fill="#c3ccd4"/><text x="946" y="222" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.62</text><text x="174" y="243" text-anchor="end" font-size="11.5" fill="#8fa8b8">Kerala</text><circle cx="598.2" cy="239" r="4.5" fill="#c3ccd4"/><text x="946" y="243" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.65</text><text x="174" y="264" text-anchor="end" font-size="11.5" fill="#8fa8b8">Uttar Pradesh</text><circle cx="606.5" cy="260" r="4.5" fill="#c3ccd4"/><text x="946" y="264" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.66</text><text x="174" y="285" text-anchor="end" font-size="11.5" fill="#8fa8b8">Maharashtra</text><circle cx="606.5" cy="281" r="4.5" fill="#c3ccd4"/><text x="946" y="285" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.66</text><text x="174" y="306" text-anchor="end" font-size="11.5" fill="#8fa8b8">Haryana</text><circle cx="606.5" cy="302" r="4.5" fill="#c3ccd4"/><text x="946" y="306" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.66</text><text x="174" y="327" text-anchor="end" font-size="11.5" fill="#8fa8b8">Madhya Pradesh</text><circle cx="639.4" cy="323" r="4.5" fill="#c3ccd4"/><text x="946" y="327" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.70</text><text x="174" y="348" text-anchor="end" font-size="11.5" fill="#8fa8b8">Orissa</text><circle cx="647.7" cy="344" r="4.5" fill="#c3ccd4"/><text x="946" y="348" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.71</text><text x="174" y="369" text-anchor="end" font-size="11.5" fill="#8fa8b8">Karnataka</text><circle cx="672.4" cy="365" r="4.5" fill="#c3ccd4"/><text x="946" y="369" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.74</text><text x="174" y="390" text-anchor="end" font-size="11.5" fill="#8fa8b8">Andhra Pradesh</text><circle cx="705.4" cy="386" r="4.5" fill="#c3ccd4"/><text x="946" y="390" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.78</text><text x="174" y="411" text-anchor="end" font-size="11.5" fill="#8fa8b8">Peru</text><circle cx="738.4" cy="407" r="4.5" fill="#c3ccd4"/><text x="946" y="411" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.82</text><text x="174" y="432" text-anchor="end" font-size="11.5" fill="#8fa8b8">Rajasthan</text><circle cx="754.9" cy="428" r="4.5" fill="#c3ccd4"/><text x="946" y="432" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.84</text><text x="174" y="453" text-anchor="end" font-size="11.5" fill="#8fa8b8">Punjab</text><circle cx="812.6" cy="449" r="4.5" fill="#c3ccd4"/><text x="946" y="453" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.91</text><text x="174" y="474" text-anchor="end" font-size="11.5" fill="#8fa8b8">Hungary</text><circle cx="870.3" cy="470" r="4.5" fill="#c3ccd4"/><text x="946" y="474" font-size="12" fill="#8fa8b8" font-variant-numeric="tabular-nums">0.98</text><text x="174" y="495" text-anchor="end" font-size="11.5" fill="#eef4f8">Gujarat</text><circle cx="886.8" cy="491" r="4.5" fill="#0073a7"/><text x="946" y="495" font-size="12" fill="#eef4f8" font-variant-numeric="tabular-nums">1.00</text><text x="227.2" y="520" text-anchor="middle" font-size="12.5" fill="#8fa8b8">0.2</text><text x="392.1" y="520" text-anchor="middle" font-size="12.5" fill="#8fa8b8">0.4</text><text x="557.0" y="520" text-anchor="middle" font-size="12.5" fill="#8fa8b8">0.6</text><text x="721.9" y="520" text-anchor="middle" font-size="12.5" fill="#8fa8b8">0.8</text><text x="886.8" y="520" text-anchor="middle" font-size="12.5" fill="#8fa8b8">1.0</text></svg></div><p class="src">Source: World Bank (2006), WPS 3878, Table 1. n = 22 electricity subsidy cases.</p></figure><figure class="panel card"><h2 class="ct">Nine of 22 cases cluster between 0.60 and 0.79 of a fair share</h2><p class="sub">cases &middot; band of the benefit index &middot; click a column to filter the table</p><div class="plot"><svg viewBox="0 0 1000 250" width="100%" height="250" role="img" aria-label="Cases by benefit-index band" style="display:block;width:100%;height:auto"><text class="axname" x="152" y="42" font-size="12" font-weight="600" fill="#8fa8b8" letter-spacing=".04em">cases</text><line x1="170" y1="196.0" x2="928" y2="196.0" stroke="#1c3543" stroke-width="1"/><text x="164" y="200.0" text-anchor="end" font-size="11.5" fill="#8fa8b8">0</text><line x1="170" y1="152.8" x2="928" y2="152.8" stroke="#1c3543" stroke-width="1"/><text x="164" y="156.8" text-anchor="end" font-size="11.5" fill="#8fa8b8">3</text><line x1="170" y1="109.6" x2="928" y2="109.6" stroke="#1c3543" stroke-width="1"/><text x="164" y="113.6" text-anchor="end" font-size="11.5" fill="#8fa8b8">6</text><line x1="170" y1="66.4" x2="928" y2="66.4" stroke="#1c3543" stroke-width="1"/><text x="164" y="70.4" text-anchor="end" font-size="11.5" fill="#8fa8b8">9</text><g class="bin" data-band="0.00-0.39" style="cursor:pointer"><rect x="223.1" y="167.2" width="74.2" height="28.8" fill="#2c4657" rx="2"/><text x="260.2" y="158.2" text-anchor="middle" font-size="13" font-weight="600" fill="#eef4f8">2</text><text x="260.2" y="214.0" text-anchor="middle" font-size="12.5" fill="#8fa8b8">0.00-0.39</text></g><g class="bin" data-band="0.40-0.59" style="cursor:pointer"><rect x="371.5" y="109.6" width="74.2" height="86.4" fill="#2c4657" rx="2"/><text x="408.6" y="100.6" text-anchor="middle" font-size="13" font-weight="600" fill="#eef4f8">6</text><text x="408.6" y="214.0" text-anchor="middle" font-size="12.5" fill="#8fa8b8">0.40-0.59</text></g><g class="bin" data-band="0.60-0.79" style="cursor:pointer"><rect x="519.9" y="66.4" width="74.2" height="129.6" fill="#0073a7" rx="2"/><text x="557.0" y="57.4" text-anchor="middle" font-size="13" font-weight="600" fill="#eef4f8">9</text><text x="557.0" y="214.0" text-anchor="middle" font-size="12.5" fill="#8fa8b8">0.60-0.79</text></g><g class="bin" data-band="0.80-0.99" style="cursor:pointer"><rect x="668.3" y="138.4" width="74.2" height="57.6" fill="#2c4657" rx="2"/><text x="705.4" y="129.4" text-anchor="middle" font-size="13" font-weight="600" fill="#eef4f8">4</text><text x="705.4" y="214.0" text-anchor="middle" font-size="12.5" fill="#8fa8b8">0.80-0.99</text></g><g class="bin" data-band="1.00" style="cursor:pointer"><rect x="816.7" y="181.6" width="74.2" height="14.4" fill="#2c4657" rx="2"/><text x="853.8" y="172.6" text-anchor="middle" font-size="13" font-weight="600" fill="#eef4f8">1</text><text x="853.8" y="214.0" text-anchor="middle" font-size="12.5" fill="#8fa8b8">1.00</text></g></svg></div><p class="src">Source: World Bank (2006), WPS 3878, Table 1. n = 22 electricity subsidy cases.</p></figure></div><div class="tabpane" id="p-case" hidden><figure class="panel card"><h2 class="ct">All 22 cases, sortable</h2><p class="sub">index &middot; 22 cases &middot; band filter recomputes the count line</p><div class="toolbar"><label for="dband">Band</label><select id="dband"><option value="">All cases</option><option value="0.00-0.39">0.00 to 0.39</option><option value="0.40-0.59">0.40 to 0.59</option><option value="0.60-0.79">0.60 to 0.79</option><option value="0.80-0.99">0.80 to 0.99</option><option value="1.00">1.00 exactly</option></select><span id="dstat" style="margin-left:auto"></span></div><div class="plot"><table class="tb"><thead><tr><th>Case</th><th class="n">Index</th><th class="n">Gap</th><th></th></tr></thead><tbody><tr data-band="1.00"><td>Gujarat</td><td class="n">1.00</td><td class="n">+0.00</td><td style="width:120px"><span class="bar" style="width:100%;background:#90d7c8"></span></td></tr><tr data-band="0.80-0.99"><td>Hungary</td><td class="n">0.98</td><td class="n">-0.02</td><td style="width:120px"><span class="bar" style="width:98%;background:#3b4a5a"></span></td></tr><tr data-band="0.80-0.99"><td>Punjab</td><td class="n">0.91</td><td class="n">-0.09</td><td style="width:120px"><span class="bar" style="width:91%;background:#3b4a5a"></span></td></tr><tr data-band="0.80-0.99"><td>Rajasthan</td><td class="n">0.84</td><td class="n">-0.16</td><td style="width:120px"><span class="bar" style="width:84%;background:#3b4a5a"></span></td></tr><tr data-band="0.80-0.99"><td>Peru</td><td class="n">0.82</td><td class="n">-0.18</td><td style="width:120px"><span class="bar" style="width:82%;background:#3b4a5a"></span></td></tr><tr data-band="0.60-0.79"><td>Andhra Pradesh</td><td class="n">0.78</td><td class="n">-0.22</td><td style="width:120px"><span class="bar" style="width:78%;background:#3b4a5a"></span></td></tr><tr data-band="0.60-0.79"><td>Karnataka</td><td class="n">0.74</td><td class="n">-0.26</td><td style="width:120px"><span class="bar" style="width:74%;background:#3b4a5a"></span></td></tr><tr data-band="0.60-0.79"><td>Orissa</td><td class="n">0.71</td><td class="n">-0.29</td><td style="width:120px"><span class="bar" style="width:71%;background:#3b4a5a"></span></td></tr><tr data-band="0.60-0.79"><td>Madhya Pradesh</td><td class="n">0.70</td><td class="n">-0.30</td><td style="width:120px"><span class="bar" style="width:70%;background:#3b4a5a"></span></td></tr><tr data-band="0.60-0.79"><td>Uttar Pradesh</td><td class="n">0.66</td><td class="n">-0.34</td><td style="width:120px"><span class="bar" style="width:66%;background:#3b4a5a"></span></td></tr><tr data-band="0.60-0.79"><td>Maharashtra</td><td class="n">0.66</td><td class="n">-0.34</td><td style="width:120px"><span class="bar" style="width:66%;background:#3b4a5a"></span></td></tr><tr data-band="0.60-0.79"><td>Haryana</td><td class="n">0.66</td><td class="n">-0.34</td><td style="width:120px"><span class="bar" style="width:66%;background:#3b4a5a"></span></td></tr><tr data-band="0.60-0.79"><td>Kerala</td><td class="n">0.65</td><td class="n">-0.35</td><td style="width:120px"><span class="bar" style="width:65%;background:#3b4a5a"></span></td></tr><tr data-band="0.60-0.79"><td>West Bengal</td><td class="n">0.62</td><td class="n">-0.38</td><td style="width:120px"><span class="bar" style="width:62%;background:#3b4a5a"></span></td></tr><tr data-band="0.40-0.59"><td>Delhi</td><td class="n">0.57</td><td class="n">-0.43</td><td style="width:120px"><span class="bar" style="width:57%;background:#3b4a5a"></span></td></tr><tr data-band="0.40-0.59"><td>Tamil Nadu</td><td class="n">0.53</td><td class="n">-0.47</td><td style="width:120px"><span class="bar" style="width:53%;background:#3b4a5a"></span></td></tr><tr data-band="0.40-0.59"><td>Honduras</td><td class="n">0.49</td><td class="n">-0.51</td><td style="width:120px"><span class="bar" style="width:49%;background:#3b4a5a"></span></td></tr><tr data-band="0.40-0.59"><td>Cape Verde</td><td class="n">0.48</td><td class="n">-0.52</td><td style="width:120px"><span class="bar" style="width:48%;background:#3b4a5a"></span></td></tr><tr data-band="0.40-0.59"><td>Bihar</td><td class="n">0.43</td><td class="n">-0.57</td><td style="width:120px"><span class="bar" style="width:43%;background:#3b4a5a"></span></td></tr><tr data-band="0.40-0.59"><td>Sao Tome</td><td class="n">0.41</td><td class="n">-0.59</td><td style="width:120px"><span class="bar" style="width:41%;background:#3b4a5a"></span></td></tr><tr data-band="0.00-0.39"><td>Rwanda</td><td class="n">0.35</td><td class="n">-0.65</td><td style="width:120px"><span class="bar" style="width:35%;background:#3b4a5a"></span></td></tr><tr data-band="0.00-0.39"><td>Guatemala</td><td class="n">0.20</td><td class="n">-0.80</td><td style="width:120px"><span class="bar" style="width:20%;background:#3b4a5a"></span></td></tr></tbody></table></div><p class="src">Source: World Bank (2006), WPS 3878, Table 1. n = 22 electricity subsidy cases.</p></figure></div><div class="tabpane" id="p-grp" hidden><figure class="panel card"><h2 class="ct">The richest 40% take 80% of Nigeria&#8217;s transfer, ten times the poorest</h2><p class="sub">share of transfer, per cent &middot; two jurisdictions</p><div class="plot"><svg viewBox="0 0 1000 270" width="100%" height="270" role="img" aria-label="Share of the subsidy transfer by income group" style="display:block;width:100%;height:auto"><text class="axname" x="150" y="42" font-size="12" font-weight="600" fill="#8fa8b8" letter-spacing=".04em">share of transfer, per cent</text><line x1="150.0" y1="50" x2="150.0" y2="218" stroke="#1c3543" stroke-width="1"/><text x="150.0" y="238" text-anchor="middle" font-size="12.5" fill="#8fa8b8">0%</text><line x1="332.5" y1="50" x2="332.5" y2="218" stroke="#1c3543" stroke-width="1"/><text x="332.5" y="238" text-anchor="middle" font-size="12.5" fill="#8fa8b8">25%</text><line x1="515.0" y1="50" x2="515.0" y2="218" stroke="#1c3543" stroke-width="1"/><text x="515.0" y="238" text-anchor="middle" font-size="12.5" fill="#8fa8b8">50%</text><line x1="697.5" y1="50" x2="697.5" y2="218" stroke="#1c3543" stroke-width="1"/><text x="697.5" y="238" text-anchor="middle" font-size="12.5" fill="#8fa8b8">75%</text><line x1="880.0" y1="50" x2="880.0" y2="218" stroke="#1c3543" stroke-width="1"/><text x="880.0" y="238" text-anchor="middle" font-size="12.5" fill="#8fa8b8">100%</text><text x="136" y="86" text-anchor="end" font-size="12.5" fill="#eef4f8">Nigeria</text><rect x="150" y="56" width="584.0" height="20" fill="#0073a7" rx="2"/><text x="744.0" y="70" font-size="12" fill="#eef4f8">80% <tspan fill="#8fa8b8">richest 40%</tspan></text><rect x="150" y="82" width="58.4" height="20" fill="#f3913a" rx="2"/><text x="218.4" y="96" font-size="12" fill="#eef4f8">8% <tspan fill="#8fa8b8">poorest 40%</tspan></text><text x="136" y="172" text-anchor="end" font-size="12.5" fill="#eef4f8">Jharkhand</text><rect x="150" y="142" width="438.0" height="20" fill="#0073a7" rx="2"/><text x="598.0" y="156" font-size="12" fill="#eef4f8">60% <tspan fill="#8fa8b8">richest 40%</tspan></text><rect x="150" y="168" width="182.5" height="20" fill="#f3913a" rx="2"/><text x="342.5" y="182" font-size="12" fill="#eef4f8">25% <tspan fill="#8fa8b8">poorest 40%</tspan></text></svg></div><p class="src">Source: World Bank (2023), Nigeria and Jharkhand tariff incidence tables.</p></figure></div><div class="tabpane" id="p-ins" hidden><figure class="panel card"><h2 class="ct">Means testing is the only instrument that clears a fair share</h2><p class="sub">index, 1.00 is a fair share &middot; three instruments</p><div class="plot"><svg viewBox="0 0 1000 210" width="100%" height="210" role="img" aria-label="Benefit index by targeting instrument" style="display:block;width:100%;height:auto"><text class="axname" x="250" y="34" font-size="12" font-weight="600" fill="#8fa8b8" letter-spacing=".04em">index</text><line x1="250.0" y1="44" x2="250.0" y2="178" stroke="#1c3543"/><text x="250.0" y="196" text-anchor="middle" font-size="12.5" fill="#8fa8b8">0.0</text><line x1="467.9" y1="44" x2="467.9" y2="178" stroke="#1c3543"/><text x="467.9" y="196" text-anchor="middle" font-size="12.5" fill="#8fa8b8">0.5</text><line x1="685.7" y1="44" x2="685.7" y2="178" stroke="#1c3543"/><text x="685.7" y="196" text-anchor="middle" font-size="12.5" fill="#8fa8b8">1.0</text><line x1="860.0" y1="44" x2="860.0" y2="178" stroke="#1c3543"/><text x="860.0" y="196" text-anchor="middle" font-size="12.5" fill="#8fa8b8">1.4</text><line x1="685.7" y1="44" x2="685.7" y2="178" stroke="#8fa8b8" stroke-width="1.4" stroke-dasharray="4 3"/><text x="234" y="67" text-anchor="end" font-size="12.5" fill="#eef4f8">Existing consumption subsidy</text><circle cx="524.5" cy="62" r="7" fill="#c3ccd4"/><text x="538.5" y="67" font-size="12.5" fill="#eef4f8">0.63</text><text x="234" y="111" text-anchor="end" font-size="12.5" fill="#eef4f8">Geographic targeting</text><circle cx="642.1" cy="106" r="7" fill="#c3ccd4"/><text x="656.1" y="111" font-size="12.5" fill="#eef4f8">0.90</text><text x="234" y="155" text-anchor="end" font-size="12.5" fill="#eef4f8">Means testing</text><circle cx="785.9" cy="150" r="7" fill="#0073a7"/><text x="799.9" y="155" font-size="12.5" fill="#eef4f8">1.23</text></svg></div><p class="src">Source: World Bank (2006), WPS 3878, Table 1. n = 22 electricity subsidy cases.</p></figure></div><script>
+<div class="dash"><h1>Tariff incidence</h1><p class="dek">Twenty-two electricity subsidy cases scored against a fair share of the transfer. Every figure is read from the same ledger as the article.</p><div class="kpis"><div class="kpi"><div class="lab">Cases measured</div><div class="val">22</div></div><div class="kpi"><div class="lab">Below a fair share</div><div class="val">21</div></div><div class="kpi"><div class="lab">Median index (1.00 = fair)</div><div class="val">0.66</div></div><div class="kpi"><div class="lab">Geographic targeting (index)</div><div class="val">0.90</div></div><div class="kpi"><div class="lab">Means testing (index)</div><div class="val">1.23</div></div></div><div class="tabs" role="tablist"><button class="tab" data-pane="p-over" role="tab" aria-selected="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><span>Overview</span></button><button class="tab" data-pane="p-case" role="tab" aria-selected="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8"/></svg><span>Cases</span></button><button class="tab" data-pane="p-grp" role="tab" aria-selected="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V7M6 13V3M10 13V9M14 13V5"/></svg><span>Income groups</span></button><button class="tab" data-pane="p-ins" role="tab" aria-selected="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="8" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="13" cy="8" r="1.6"/></svg><span>Instruments</span></button></div><div class="pane" id="p-over"><figure class="fig card"><div class="fignum">Figure 1.1</div><h2>Benefit index by case, against a fair share</h2><p class="unit">Index, 1.00 = a fair share; 22 cases, highest at the top</p><p class="key"><i class="sw"></i>reaches a fair share <span style="margin-left:16px"><i class="ln"></i>1.00, a fair share</span></p><div class="plot tall" id="f11"></div><div class="src">Source: World Bank (2006), WPS 3878, Table 1; n = 22 cases</div></figure><figure class="fig card"><div class="fignum">Figure 1.2</div><h2>Number of cases by band of the benefit index</h2><p class="unit">Cases per band; index bands of 0.20 except the last</p><div class="plot" id="f12"></div><div class="src">Source: World Bank (2006), WPS 3878, Table 1; n = 22 cases</div></figure></div><div class="pane" id="p-case" hidden><figure class="fig card"><div class="fignum">Figure 2.1</div><h2>All 22 cases, sortable and filterable</h2><p class="unit">Index and gap to a fair share; filter by band</p><div class="toolbar"><label for="dband">Band</label><select id="dband"><option value="">All cases</option><option value="0.00-0.39">0.00-0.39</option><option value="0.40-0.59">0.40-0.59</option><option value="0.60-0.79">0.60-0.79</option><option value="0.80-0.99">0.80-0.99</option><option value="1.00">1.00</option></select><span id="dstat" style="margin-left:auto"></span></div><table><thead><tr><th>Case</th><th class="num">Index</th><th class="num">Gap</th><th></th></tr></thead><tbody><tr data-band="1.00"><td>Gujarat</td><td class="num">1.00</td><td class="num">+0.00</td><td style="width:110px"><span class="bar" style="width:100%"></span></td></tr><tr data-band="0.80-0.99"><td>Hungary</td><td class="num">0.98</td><td class="num">-0.02</td><td style="width:110px"><span class="bar" style="width:98%"></span></td></tr><tr data-band="0.80-0.99"><td>Punjab</td><td class="num">0.91</td><td class="num">-0.09</td><td style="width:110px"><span class="bar" style="width:91%"></span></td></tr><tr data-band="0.80-0.99"><td>Rajasthan</td><td class="num">0.84</td><td class="num">-0.16</td><td style="width:110px"><span class="bar" style="width:84%"></span></td></tr><tr data-band="0.80-0.99"><td>Peru</td><td class="num">0.82</td><td class="num">-0.18</td><td style="width:110px"><span class="bar" style="width:82%"></span></td></tr><tr data-band="0.60-0.79"><td>Andhra Pradesh</td><td class="num">0.78</td><td class="num">-0.22</td><td style="width:110px"><span class="bar" style="width:78%"></span></td></tr><tr data-band="0.60-0.79"><td>Karnataka</td><td class="num">0.74</td><td class="num">-0.26</td><td style="width:110px"><span class="bar" style="width:74%"></span></td></tr><tr data-band="0.60-0.79"><td>Orissa</td><td class="num">0.71</td><td class="num">-0.29</td><td style="width:110px"><span class="bar" style="width:71%"></span></td></tr><tr data-band="0.60-0.79"><td>Madhya Pradesh</td><td class="num">0.70</td><td class="num">-0.30</td><td style="width:110px"><span class="bar" style="width:70%"></span></td></tr><tr data-band="0.60-0.79"><td>Uttar Pradesh</td><td class="num">0.66</td><td class="num">-0.34</td><td style="width:110px"><span class="bar" style="width:66%"></span></td></tr><tr data-band="0.60-0.79"><td>Maharashtra</td><td class="num">0.66</td><td class="num">-0.34</td><td style="width:110px"><span class="bar" style="width:66%"></span></td></tr><tr data-band="0.60-0.79"><td>Haryana</td><td class="num">0.66</td><td class="num">-0.34</td><td style="width:110px"><span class="bar" style="width:66%"></span></td></tr><tr data-band="0.60-0.79"><td>Kerala</td><td class="num">0.65</td><td class="num">-0.35</td><td style="width:110px"><span class="bar" style="width:65%"></span></td></tr><tr data-band="0.60-0.79"><td>West Bengal</td><td class="num">0.62</td><td class="num">-0.38</td><td style="width:110px"><span class="bar" style="width:62%"></span></td></tr><tr data-band="0.40-0.59"><td>Delhi</td><td class="num">0.57</td><td class="num">-0.43</td><td style="width:110px"><span class="bar" style="width:57%"></span></td></tr><tr data-band="0.40-0.59"><td>Tamil Nadu</td><td class="num">0.53</td><td class="num">-0.47</td><td style="width:110px"><span class="bar" style="width:53%"></span></td></tr><tr data-band="0.40-0.59"><td>Honduras</td><td class="num">0.49</td><td class="num">-0.51</td><td style="width:110px"><span class="bar" style="width:49%"></span></td></tr><tr data-band="0.40-0.59"><td>Cape Verde</td><td class="num">0.48</td><td class="num">-0.52</td><td style="width:110px"><span class="bar" style="width:48%"></span></td></tr><tr data-band="0.40-0.59"><td>Bihar</td><td class="num">0.43</td><td class="num">-0.57</td><td style="width:110px"><span class="bar" style="width:43%"></span></td></tr><tr data-band="0.40-0.59"><td>Sao Tome</td><td class="num">0.41</td><td class="num">-0.59</td><td style="width:110px"><span class="bar" style="width:41%"></span></td></tr><tr data-band="0.00-0.39"><td>Rwanda</td><td class="num">0.35</td><td class="num">-0.65</td><td style="width:110px"><span class="bar" style="width:35%"></span></td></tr><tr data-band="0.00-0.39"><td>Guatemala</td><td class="num">0.20</td><td class="num">-0.80</td><td style="width:110px"><span class="bar" style="width:20%"></span></td></tr></tbody></table><div class="src">Source: World Bank (2006), WPS 3878, Table 1; n = 22 cases</div></figure></div><div class="pane" id="p-grp" hidden><figure class="fig card"><div class="fignum">Figure 3.1</div><h2>Share of the transfer received, richest and poorest 40%</h2><p class="unit">Per cent of transfer; Nigeria and Jharkhand</p><div class="plot" id="f21"></div><div class="src">Source: World Bank (2023), Nigeria and Jharkhand tariff incidence tables</div></figure></div><div class="pane" id="p-ins" hidden><figure class="fig card"><div class="fignum">Figure 4.1</div><h2>Benefit index by targeting instrument</h2><p class="unit">Index, 1.00 = a fair share; mean across the cases in each class</p><p class="key"><i class="sw"></i>clears 1.00 <span style="margin-left:16px"><i class="ln"></i>1.00, a fair share</span></p><div class="plot" id="f31"></div><div class="src">Source: World Bank (2006), WPS 3878, Table 1; n = 22 cases</div></figure></div></div><script src="../vendor/echarts.min.js"></script><script>
 (function(){
-  var tabs=[].slice.call(document.querySelectorAll('.de .tab'));
-  tabs.forEach(function(t){
-    t.addEventListener('click',function(){
-      tabs.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false');});
-      t.classList.add('on');t.setAttribute('aria-selected','true');
-      [].forEach.call(document.querySelectorAll('.de .tabpane'),function(p){p.hidden=true;});
-      var pane=document.getElementById(t.getAttribute('data-pane'));
+  var D = {"cases": [["Guatemala", 0.2], ["Rwanda", 0.35], ["Sao Tome", 0.41], ["Bihar", 0.43], ["Cape Verde", 0.48], ["Honduras", 0.49], ["Tamil Nadu", 0.53], ["Delhi", 0.57], ["West Bengal", 0.62], ["Kerala", 0.65], ["Uttar Pradesh", 0.66], ["Maharashtra", 0.66], ["Haryana", 0.66], ["Madhya Pradesh", 0.7], ["Orissa", 0.71], ["Karnataka", 0.74], ["Andhra Pradesh", 0.78], ["Peru", 0.82], ["Rajasthan", 0.84], ["Punjab", 0.91], ["Hungary", 0.98], ["Gujarat", 1.0]], "bins": [["0.00-0.39", 2], ["0.40-0.59", 6], ["0.60-0.79", 9], ["0.80-0.99", 4], ["1.00", 1]], "groups": [{"country": "Nigeria", "rich": 80.0, "poor": 8.0}, {"country": "Jharkhand", "rich": 60.0, "poor": 25.0}], "instruments": [["Existing consumption subsidy", 0.63], ["Geographic targeting", 0.9], ["Means testing", 1.23]]};
+  var charts = {};
+  function tok(n){
+    return getComputedStyle(document.querySelector('.dash')).getPropertyValue(n).trim();
+  }
+  function frame(){
+    return {ink:tok('--ink'),muted:tok('--muted'),line:tok('--line'),
+            accent:tok('--accent'),neutral:tok('--neutral'),amber:tok('--amber')};
+  }
+  function axisValue(t){
+    return {type:'value',axisLine:{show:false},axisTick:{show:false},
+      axisLabel:{color:t.muted,fontSize:10.5},
+      splitLine:{show:true,lineStyle:{color:t.line,opacity:.55}}};
+  }
+  function axisCat(t){
+    return {type:'category',axisLine:{show:false},axisTick:{show:false},
+      axisLabel:{color:t.muted,fontSize:10.5}};
+  }
+  function mount(id, build){
+    var el=document.getElementById(id);
+    if(!el || !el.offsetHeight){return;}
+    var c=charts[id]||(charts[id]=echarts.init(el));
+    c.setOption(build(frame()), true);
+    c.resize();
+  }
+  var builders = {
+    f11: function(t){
+      var o={
+        textStyle:{fontFamily:'Figtree,system-ui,sans-serif'},
+        animation:false,
+        grid:{left:158,right:50,top:40,bottom:28,containLabel:false},
+        tooltip:{confine:true,backgroundColor:t.ink,borderWidth:0,
+                 textStyle:{color:'#fff',fontSize:12},
+                 formatter:function(p){return p.value[1]+' &nbsp; '+p.value[0].toFixed(2);}},
+        xAxis:Object.assign(axisValue(t),{min:0.2,max:1.05,interval:0.2}),
+        yAxis:Object.assign(axisCat(t),{data:D.cases.map(function(r){return r[0];})})
+      };
+      o.series=[
+        {type:'scatter',symbolSize:7,
+         data:D.cases.map(function(r){return {value:[r[1],r[0]],
+           itemStyle:{color:r[1]>=0.995?t.accent:t.muted}};}),
+         markLine:{silent:true,symbol:'none',label:{show:false},
+           lineStyle:{color:t.muted,type:'dashed',width:1},data:[{xAxis:1}]}},
+        {type:'scatter',symbolSize:0,
+         data:D.cases.filter(function(r){return r[1]>=0.995;}).map(function(r){
+           return {value:[r[1],r[0]],label:{show:true,position:'right',distance:10,
+             formatter:r[1].toFixed(2),color:t.ink,fontSize:11.5,fontWeight:600}};})}];
+      return o;
+    },
+    f12: function(t){
+      return {
+        textStyle:{fontFamily:'Figtree,system-ui,sans-serif'},
+        animation:false,
+        grid:{left:40,right:26,top:38,bottom:28,containLabel:false},
+        tooltip:{confine:true,backgroundColor:t.ink,borderWidth:0,
+                 textStyle:{color:'#fff',fontSize:12}},
+        xAxis:Object.assign(axisCat(t),{data:D.bins.map(function(r){return r[0];})}),
+        yAxis:Object.assign(axisValue(t),{min:0,max:10,splitNumber:3}),
+        series:[{type:'bar',barMaxWidth:26,barCategoryGap:'42%',
+          data:D.bins.map(function(r){return {value:r[1],
+            itemStyle:{color:r[0]==='0.60-0.79'?t.accent:t.neutral}};}),
+          label:{show:true,position:'top',color:t.ink,fontSize:11.5,fontWeight:600}}]
+      };
+    },
+    f21: function(t){
+      return {
+        textStyle:{fontFamily:'Figtree,system-ui,sans-serif'},
+        animation:false,
+        grid:{left:96,right:70,top:46,bottom:26,containLabel:false},
+        legend:{left:0,top:0,icon:'rect',itemWidth:9,itemHeight:9,itemGap:14,
+                textStyle:{color:t.muted,fontSize:11}},
+        tooltip:{confine:true,backgroundColor:t.ink,borderWidth:0,
+                 textStyle:{color:'#fff',fontSize:12}},
+        xAxis:Object.assign(axisValue(t),{min:0,max:100,
+          axisLabel:{color:t.muted,fontSize:10.5,formatter:'{value}%'}}),
+        yAxis:Object.assign(axisCat(t),{inverse:true,data:D.groups.map(function(r){return r.country;}),
+          axisLabel:{color:t.ink,fontSize:11.5}}),
+        series:[
+          {name:'Richest 40%',type:'bar',barMaxWidth:14,barCategoryGap:'46%',
+           itemStyle:{color:t.accent},data:D.groups.map(function(r){return r.rich;}),
+           label:{show:true,position:'right',color:t.ink,fontSize:11.5,formatter:'{c}%'}},
+          {name:'Poorest 40%',type:'bar',barMaxWidth:14,barCategoryGap:'46%',
+           itemStyle:{color:t.amber},data:D.groups.map(function(r){return r.poor;}),
+           label:{show:true,position:'right',color:t.ink,fontSize:11.5,formatter:'{c}%'}}]
+      };
+    },
+    f31: function(t){
+      return {
+        textStyle:{fontFamily:'Figtree,system-ui,sans-serif'},
+        animation:false,
+        grid:{left:238,right:70,top:30,bottom:28,containLabel:false},
+        tooltip:{confine:true,backgroundColor:t.ink,borderWidth:0,
+                 textStyle:{color:'#fff',fontSize:12}},
+        xAxis:Object.assign(axisValue(t),{min:0,max:1.4}),
+        yAxis:Object.assign(axisCat(t),{inverse:true,data:D.instruments.map(function(r){return r[0];}),
+          axisLabel:{color:t.ink,fontSize:11.5}}),
+        series:[{type:'scatter',symbolSize:12,
+          data:D.instruments.map(function(r){return {value:[r[1],r[0]],
+            itemStyle:{color:r[1]>=1?t.accent:t.neutral},
+            label:{show:true,position:'right',distance:10,formatter:r[1].toFixed(2),
+              color:t.ink,fontSize:11.5,fontWeight:600}};}),
+          markLine:{silent:true,symbol:'none',label:{show:false},
+            lineStyle:{color:t.muted,type:'dashed',width:1},data:[{xAxis:1}]}}]
+      };
+    }
+  };
+  var PANES=[['f11','p-over'],['f12','p-over'],['f21','p-grp'],['f31','p-ins']];
+  function mountAll(){
+    PANES.forEach(function(p){
+      var pane=document.getElementById(p[1]);
+      if(pane && !pane.hidden){ mount(p[0],builders[p[0]]); }
+    });
+  }
+  var tabs=[].slice.call(document.querySelectorAll('.dash .tabs .tab'));
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false');});
+      b.setAttribute('aria-selected','true');
+      [].forEach.call(document.querySelectorAll('.dash .pane'),function(p){p.hidden=true;});
+      var pane=document.getElementById(b.getAttribute('data-pane'));
       if(pane){pane.hidden=false;}
+      mountAll();
     });
   });
-  var tb=document.querySelector('.de .tb');
+  var tb=document.querySelector('.dash table');
   if(tb){
     var body=tb.tBodies[0], sel=document.getElementById('dband'), stat=document.getElementById('dstat');
     function paint(){
+      if(!stat){return;}
       var rows=[].slice.call(body.rows);
       var shown=rows.filter(function(r){return r.style.display!=='none';});
       var below=shown.filter(function(r){return parseFloat(r.cells[1].textContent)<1;}).length;
-      if(stat){stat.textContent=shown.length+' of '+rows.length+' cases shown, '+below+' below neutral';}
+      stat.textContent=shown.length+' of '+rows.length+' cases shown, '+below+' below a fair share';
     }
     if(sel){sel.addEventListener('change',function(){
-      [].forEach.call(body.rows,function(r){r.style.display=(!sel.value||r.getAttribute('data-band')===sel.value)?'':'none';});
+      [].forEach.call(body.rows,function(r){
+        r.style.display=(!sel.value||r.getAttribute('data-band')===sel.value)?'':'none';});
       paint();});}
     [].forEach.call(tb.tHead.rows[0].cells,function(th,i){
       var dir=1;
@@ -383,24 +353,13 @@ svg .note{fill:var(--muted);font-size:13px}
     });
     paint();
   }
-  [].forEach.call(document.querySelectorAll('.de .bin'),function(g){
-    g.addEventListener('click',function(){
-      var sel=document.getElementById('dband');
-      if(!sel){return;}
-      sel.value=g.getAttribute('data-band');
-      sel.dispatchEvent(new Event('change'));
-      var tab=[].filter.call(document.querySelectorAll('.de .tab'),function(x){
-        return x.getAttribute('data-pane')==='p-case';})[0];
-      if(tab){tab.click();}
-    });});
-  var t=document.querySelector('.de .themebtn');
-  if(t){t.addEventListener('click',function(){
-    var app=document.querySelector('.de');
-    var dark=app.getAttribute('data-theme')!=='light';
-    app.setAttribute('data-theme',dark?'light':'dark');
-    t.textContent=dark?'Dark':'Light';});}
+  mountAll();
+  window.addEventListener('resize',function(){mountAll();});
+  new MutationObserver(function(){mountAll();})
+    .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  window.__dash = {mountAll:mountAll, charts:charts};
 })();
-</script></div>
+</script>
 
 </main>
 <footer class="site-foot"><div class="wrap ft"><div class="foot-l"><p class="foot-disc">This page republishes published tariff and subsidy data for information only: not investment or policy advice, and no warranty of accuracy, completeness or timeliness, since sources may be revised. An independent personal project, not affiliated with the World Bank, IISD or any government named in the figures.</p></div><div class="foot-r"><p class="foot-src">Built December 2026. Sources: World Bank (2023) tariff and subsidy incidence data; IISD Global Subsidies Initiative studies. Charts redrawn from published values, no figure altered. <a href="../sources/">References, APA 7th edition</a>.</p><p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p></div></div></footer>

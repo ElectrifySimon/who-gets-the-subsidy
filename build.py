@@ -676,8 +676,8 @@ refs = page("sources/index.html", "Sources and method \u00b7 2026", "Sources",
 
 
 # ---------- page 5: the dashboard (DashElectrify shell) ----------
-import dashbuild
-_dtitle, _dcss, _dbody = dashbuild.build_page()
+import dash2
+_dtitle, _dcss, _dbody = dash2.build_page()
 board = page("dashboard/index.html", _dtitle, "", "", "", _dbody, "board",
              raw=True, extra_css=_dcss)
 

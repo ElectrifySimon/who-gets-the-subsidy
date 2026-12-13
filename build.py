@@ -47,14 +47,16 @@ GLYPH = {
     "home": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>',
     "mech": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/></svg>',
     "insights": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg>',
-    "dash": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>',
+    "dash": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-4M12 4v1.5M20 12h-1.5M12 20v-1.5M4 12h1.5"/></svg>',
     "refs": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg>',
+    "board": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>',
 }
 PAGES = [
     ("index.html", "home", "What happened"),
     ("mechanism/", "mech", "Mechanism"),
     ("alternative/", "insights", "Insights"),
-    ("incidence/", "dash", "Dashboard"),
+    ("dashboard/", "board", "Dashboard"),
+    ("incidence/", "dash", "Incidence"),
     ("sources/", "refs", "References"),
 ]
 
@@ -108,6 +110,12 @@ EXTRA_CSS = """
 .card .unit{font-size:13px;line-height:1.5;color:var(--muted)}
 .card .src{font-size:12.5px;line-height:1.5;color:var(--muted)}
 @media(max-width:560px){.card h3{font-size:20px}}
+.stats .stat b{display:block;line-height:1.05}
+.stats .stat span{display:block;margin-top:5px}
+.filterbar{display:flex;gap:14px;align-items:center;margin:18px 0 10px;font-size:13px;color:var(--muted)}
+.filterbar select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.filterbar .bstat{margin-left:auto}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .cta{border-top:1px solid var(--line);margin:48px 0 0;padding:32px 0 0;display:flex;gap:20px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
 .cta .cta-txt{font-size:13px;line-height:1.5;color:var(--muted);max-width:46ch}
 .cta a{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
@@ -154,7 +162,8 @@ svg .note{fill:var(--muted);font-size:13px}
 CTA = {
     "home": ("The structure behind that split.", "mechanism/", "Read the mechanism"),
     "mech": ("What those shares are worth, case by case.", "incidence/", "See the incidence"),
-    "dash": ("What a government can do instead.", "alternative/", "Read the alternative"),
+    "dash": ("All 22 cases, sortable, with the gap to neutral.", "dashboard/", "Open the dashboard"),
+    "board": ("What a government can do instead.", "alternative/", "Read the alternative"),
     "insights": ("Every figure, with the publisher beside it.", "sources/", "Check the sources"),
     "refs": ("Back to the argument the figures support.", "index.html", "Return to the claim"),
 }
@@ -378,9 +387,9 @@ def _bars_h(cats, vals, labels, accent_i=None, suffix=""):
 
 
 # ---------- derived ----------
-CASES = [(k[6:], v(k)) for k in LEDGER if k.startswith("omega_") and k not in
-         ("omega_electricity_existing", "omega_means_tested", "omega_geographic",
-          "omega_cases", "omega_cases_below_neutral", "omega_median")]
+CASES = [(k[6:], v(k)) for k in LEDGER if k.startswith("omega_") and not k.startswith("omega_bin_")
+         and k not in ("omega_electricity_existing", "omega_means_tested", "omega_geographic",
+                       "omega_cases", "omega_cases_below_neutral", "omega_median")]
 CASES.sort(key=lambda r: r[1])
 
 
@@ -662,9 +671,119 @@ refs = page("sources/index.html", "Sources and method \u00b7 2026", "Sources",
             "One rule across four pages: a figure without a publisher is not published, and a computed figure states its formula.",
             ref_body, "refs")
 
+
+# ---------- page 5: the dashboard ----------
+CASES_DESC = sorted(CASES, key=lambda r: -r[1])
+MED = v("omega_median")
+
+
+def case_label(name):
+    return name.replace("_", " ").title()
+
+
+def dots(vals):
+    """Deviation strip: every case against the 1.00 neutral line. No categories, so no bar chart."""
+    lo, hi = 0.20, 1.06
+    x = lambda t: L + (R - L - 40) * (t - lo) / (hi - lo)
+    out = [f'<svg viewBox="0 0 {W_} {H_}" role="img" preserveAspectRatio="xMidYMid meet">']
+    out.append(f'<text class="axname" x="{L}" y="{T-14}">index, 1.00 is a fair share</text>')
+    for tick in (0.2, 0.4, 0.6, 0.8, 1.0):
+        out.append(f'<text class="ax" x="{x(tick):.1f}" y="{B-6:.1f}" text-anchor="middle">{tick:.1f}</text>')
+    out.append(f'<line x1="{x(1.0):.1f}" y1="{T+6}" x2="{x(1.0):.1f}" y2="{B-20}" stroke="{INK}" stroke-width="1" stroke-dasharray="4 3"/>')
+    out.append(f'<text class="ax" x="{x(1.0)-6:.1f}" y="{T+2}" text-anchor="end">neutral</text>')
+    for i, (name, val) in enumerate(sorted(vals, key=lambda r: r[1])):
+        cy = T + 26 + (i % 11) * 17 + (0 if i < 11 else 0)
+        cx = x(val)
+        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.2" fill="{MAIN if i == len(vals)-1 else NEUTRAL}"/>')
+    out.append('</svg>')
+    return "".join(out)
+
+
+def dots_pair(vals):
+    set_geom("d"); d = dots(vals).replace('role="img"', 'class="s-d" role="img"')
+    set_geom("m"); m = dots(vals).replace('role="img"', 'class="s-m" role="img"')
+    set_geom("d")
+    return d + m
+
+
+def band_of(val):
+    if val >= 0.995:
+        return "100"
+    if val >= 0.8:
+        return "80-99"
+    if val >= 0.6:
+        return "60-79"
+    if val >= 0.4:
+        return "40-59"
+    return "0-39"
+
+
+rows = "".join(
+    f'<tr data-band="{band_of(val)}"><td>{case_label(name)}</td>'
+    f'<td class="num">{fmt(val, 2)}</td>'
+    f'<td class="num">{fmt(val - 1.0, 2)}</td></tr>'
+    for name, val in CASES_DESC)
+
+board_body = (
+    '<section class="act"><h2>Twenty-one of twenty-two cases sit below neutral</h2>'
+    '<p>Every figure on this page is read from the same ledger as the text. Sort the table by index, or '
+    'filter it to a band, and the counts above it recompute; nothing on the page is a picture of a number '
+    'that the table does not carry. The strip plots each case against the 1.00 line, where a household '
+    'group would receive a share equal to its size.</p>'
+    '<div class="stats">'
+    f'<div class="stat"><b>{fmt(v("omega_cases"), 0)}</b><span>cases measured</span></div>'
+    f'<div class="stat"><b>{fmt(v("omega_cases_below_neutral"), 0)}</b><span>below the neutral line</span></div>'
+    f'<div class="stat"><b>{fmt(MED, 2)}</b><span>median index</span></div>'
+    f'<div class="stat"><b>{fmt(v("nigeria_bottom40_share"), 0)}%</b><span>to Nigeria\u2019s poorest 40%</span></div>'
+    '</div></section>'
+    '<section class="act"><h2>The distribution clusters between 0.60 and 0.79</h2>'
+    + card("Nine of 22 cases fall between 0.60 and 0.79",
+           "Cases by benefit index band, 1.00 neutral (cases).",
+           bars_v(["0.0-0.39", "0.40-0.59", "0.60-0.79", "0.80-0.99", "1.00"],
+                  [v("omega_bin_00_40"), v("omega_bin_40_60"), v("omega_bin_60_80"),
+                   v("omega_bin_80_99"), v("omega_bin_100")],
+                  [fmt(v("omega_bin_00_40"), 0), fmt(v("omega_bin_40_60"), 0),
+                   fmt(v("omega_bin_60_80"), 0), fmt(v("omega_bin_80_99"), 0),
+                   fmt(v("omega_bin_100"), 0)], accent_i=2, ymax=12),
+           src("omega_cases"))
+    + '</section>'
+    '<section class="act"><h2>Every case, with the gap to a fair share</h2>'
+    + card("The weakest case collects a fifth of a fair share",
+           "Benefit index and gap to neutral, 22 cases (index).",
+           dots_pair(CASES),
+           src("omega_cases", "omega_cases_below_neutral"))
+    + '<div class="filterbar"><label for="band">Band</label>'
+      '<select id="band"><option value="">All cases</option>'
+      '<option value="100">1.00 exactly</option><option value="80-99">0.80 to 0.99</option>'
+      '<option value="60-79">0.60 to 0.79</option><option value="40-59">0.40 to 0.59</option>'
+      '<option value="0-39">below 0.40</option></select>'
+      '<span class="bstat" id="bstat">22 of 22 cases shown, 21 below neutral</span></div>'
+    '<div class="tablewrap"><table id="btable"><thead><tr><th data-sort="0">Case</th>'
+    '<th data-sort="1" class="num">Index</th><th data-sort="2" class="num">Gap to 1.00</th></tr></thead>'
+    f'<tbody>{rows}</tbody></table></div>'
+    '<script>(function(){{var t=document.getElementById("btable"),body=t.tBodies[0],'
+    'sel=document.getElementById("band"),out=document.getElementById("bstat");'
+    'function paint(){{var rows=[].slice.call(body.rows),shown=rows.filter(function(r){{return r.style.display!=="none";}});'
+    'var below=shown.filter(function(r){{return parseFloat(r.cells[1].textContent)<1;}}).length;'
+    'out.textContent=shown.length+" of "+rows.length+" cases shown, "+below+" below neutral";}}'
+    'sel.addEventListener("change",function(){{var v=sel.value;[].forEach.call(body.rows,function(r){{'
+    'r.style.display=(!v||r.getAttribute("data-band")===v)?"":"none";}});paint();}});'
+    '[].forEach.call(t.tHead.rows[0].cells,function(th,i){{var dir=1;th.style.cursor="pointer";'
+    'th.addEventListener("click",function(){{dir=-dir;var rows=[].slice.call(body.rows);'
+    'rows.sort(function(a,b){{var x=a.cells[i].textContent,y=b.cells[i].textContent;'
+    'var nx=parseFloat(x),ny=parseFloat(y);return (isNaN(nx)||isNaN(ny)?x.localeCompare(y):nx-ny)*dir;}});'
+    'rows.forEach(function(r){{body.appendChild(r);}});paint();}});}});paint();}})();</script>'
+    '</section>')
+
+board = page("dashboard/index.html", "Dashboard \u00b7 2026", "Dashboard",
+             "Twenty-two cases, against a fair share of 1.00",
+             "Sort the table or filter it to a band; the counts above recompute from the rows on screen.",
+             board_body, "board")
+
 for name, html_out in (("index.html", root), ("mechanism/index.html", mech),
                        ("alternative/index.html", ins),
-                       ("incidence/index.html", dash), ("sources/index.html", refs)):
+                       ("dashboard/index.html", board), ("incidence/index.html", dash),
+                       ("sources/index.html", refs)):
     (W / name).parent.mkdir(parents=True, exist_ok=True)
     (W / name).write_text(html_out)
     print("wrote", name)

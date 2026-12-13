@@ -58,6 +58,7 @@ earlier.
 | 3 | `/incidence/` | How much: the transfer by income group, in the countries that measured it | that the effect is small or ambiguous |
 | 4 | `/alternative/` | What else works: targeting, lifeline blocks, and what each costs | that the choice is subsidy or nothing |
 | 5 | `/sources/` | Every figure, its publisher, its edition, its status | that a figure can be trusted because it is repeated |
+| 6 | `/dashboard/` | the 22 cases as sortable data, with controls that recompute |
 
 ## Scope boundaries
 

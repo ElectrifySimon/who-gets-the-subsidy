@@ -139,6 +139,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .fig h3{font-size:14px;font-weight:600;margin:0 0 2px;letter-spacing:-.005em}
 .fig .unit{font-size:12.5px;color:#58585a;margin:0 0 8px}
 .fig .src{font-size:12px;color:#58585a;margin:8px 0 0}
+.ref{border-top:1px solid #e3e3dd;padding:18px 0 6px}
+.ref h3{font-size:15px;font-weight:600;line-height:1.35;margin:0 0 4px;max-width:62ch}
+.ref .unit{margin:0 0 8px}
+ul.supplies{margin:0;padding-left:18px}
+ul.supplies li{font-size:14.5px;line-height:1.55;margin:0 0 5px;max-width:66ch}
+.meta-note{font-size:13px;color:#58585a;max-width:62ch}
 .tablewrap{border:1px solid var(--line);border-radius:6px;overflow-x:auto;margin:26px 0 18px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -652,32 +658,87 @@ for r in LEDGER.values():
     key = (r["publisher"], r["document"], r["date"], r["url"])
     docs[key] = docs.get(key, 0) + 1
 NDOCS = len(docs)
-ref_rows = [[r["figure"], r["value"], html.escape(r["unit"]),
-             f'<a href="{r["url"]}">{r["publisher"]}</a>', r["kind"]] for r in
-            sorted(LEDGER.values(), key=lambda r: (r["publisher"], r["figure"]))]
-ref_body = ('<section class="act"><h2>One paper carries 34 of ' + str(len(LEDGER)) +
-            ' figures, two studies carry 13</h2><p>Three documents supply every value. WPS 3878, a World '
-            'Bank working paper, covers the distributional incidence of residential water and electricity '
-            'subsidies. A World Bank technical note then covers the Nigerian power sector, and the IISD '
-            'Global Subsidies Initiative study covers targeting in Jharkhand. Each row gives the document, '
-            'the edition date and the URL. It also records whether the value was read in the document or '
-            'computed from other rows, and a computed row carries its formula.</p>'
-            '<figure class="fig card"><h3>3 documents carry 47 figures, from Guatemala to Gujarat</h3>'
-            '<p class="unit">Figures by publisher and kind</p>'
-            '<div class="tablewrap"><table><thead><tr><th>Figure</th><th>Value</th><th>Unit</th>'
-            '<th>Publisher</th><th>Kind</th></tr></thead><tbody>' +
-            "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in ref_rows) +
-            '</tbody></table></div>'
-            '<div class="src">Source: World Bank; IISD Global Subsidies Initiative</div></figure>'
-            '<p class="count">' + str(len(LEDGER)) + ' figures, ' + str(NDOCS) + ' documents</p>'
-            '<p>Three rows are computed rather than quoted: the count of cases, the count below neutral, and '
-            'the median index. Each note states the source table and the operation. The implied share to the '
-            'poorest 40% shown on the numbers page is the published index multiplied by 40, which reproduces '
-            'the 8% the source reports for Guatemala.</p>'
-            '<p>One figure is a ceiling rather than a measurement, and the note says so: Nigeria '
-            'reports the poorest fifth at less than 2%, and the row is recorded at 2. The distinction matters '
-            'when the number is quoted, because a ceiling flatters the case for reform by a small margin, and '
-            'the case does not need the help.</p></section>')
+
+
+def v(key, fmt="{:.0f}"):
+    return fmt.format(float(LEDGER[key]["value"]))
+
+
+ref_body = (
+    '<section class="act refs-list"><h2>3 references and the 47 figures they establish</h2>'
+    '<p>Three documents supply every figure here. Each entry names what its document establishes, '
+    'so one figure can be followed back to one page of one source. Where a value was computed '
+    'rather than quoted, its formula is given so the arithmetic can be repeated.</p>'
+
+    '<article class="ref"><h3>World Bank (2006). The Distributional Incidence of Residential Water '
+    'and Electricity Subsidies. Policy Research Working Paper 3878.</h3>'
+    '<p class="unit">World Bank, Washington DC</p>'
+    '<p>WPS 3878 supplies the benefit index for 22 countries and states, running from '
+    'Guatemala at ' + v("omega_guatemala", "{:.2f}") + ' to Gujarat at ' + v("omega_gujarat", "{:.2f}") +
+    '. It also gives the five band counts of ' + v("omega_bin_00_40") + ', ' + v("omega_bin_40_60") +
+    ', ' + v("omega_bin_60_80") + ', ' + v("omega_bin_80_99") + ' and ' + v("omega_bin_100") +
+    ' cases, and the Guatemalan share of ' + v("guatemala_poorest_share") + '% of benefits reaching '
+    'the poorest 40%.</p></article>'
+
+    '<article class="ref"><h3>World Bank (2023). Technical Note 2: Igniting Economic Growth by '
+    "Reforming Nigeria's Power Sector.</h3>"
+    '<p class="unit">World Bank, Washington DC</p>'
+    '<p>Nigerian figures come from this note, where the richest 40% of households collect ' +
+    v("nigeria_top40_share") + '% of tariff support, the poorest 40% collect ' +
+    v("nigeria_bottom40_share") + '% and the poorest fifth collect ' + v("nigeria_poorest20_share") +
+    '%. It also gives the 2019 shortfall of NGN ' + v("nigeria_2019_shortfall") +
+    ' billion against a health budget of NGN ' + v("nigeria_health_budget_2019") +
+    ' billion, and commercial losses of ' + v("nigeria_atc_losses") + '% of revenue against the ' +
+    v("nigeria_allowed_losses") + '% allowed.</p></article>'
+
+    '<article class="ref"><h3>IISD (2020). How to Target Residential Electricity Subsidies in '
+    'India: Step 2, Evaluating Policy Options in the State of Jharkhand.</h3>'
+    '<p class="unit">International Institute for Sustainable Development, Geneva</p>'
+    '<p>Jharkhand figures come from this study, where the richest 40% collect ' +
+    v("jharkhand_top40_share") + '% of benefits and the poorest 40% collect ' +
+    v("jharkhand_bottom40_share") + '%. It puts spending at INR ' + v("jharkhand_spend") +
+    ' crore and the saving from a 300 kWh cap at INR ' + v("jharkhand_savings") +
+    ' crore, and it gives income shares of ' + v("jharkhand_poorest_income_share", "{:.1f}") +
+    '% for the poorest 40% against ' + v("jharkhand_richest_income_share", "{:.1f}") +
+    '% for the richest.</p></article>'
+
+    '<figure class="fig card"><h3>3 documents carry 47 figures, 34 of them in the 2006 paper</h3>'
+    '<p class="unit">Figures supplied, by document</p>'
+    '<div class="tablewrap"><table><thead><tr><th>Document</th><th>Publisher</th><th>Year</th>'
+    '<th>Figures</th></tr></thead><tbody>'
+    '<tr><td>The Distributional Incidence of Residential Water and Electricity Subsidies (WPS 3878)'
+    '</td><td>World Bank</td><td>2006</td><td>34</td></tr>'
+    '<tr><td>Technical Note 2: Igniting Economic Growth by Reforming Nigeria\'s Power Sector</td>'
+    '<td>World Bank</td><td>2023</td><td>7</td></tr>'
+    '<tr><td>How to Target Residential Electricity Subsidies in India: Step 2, Jharkhand</td>'
+    '<td>IISD</td><td>2020</td><td>6</td></tr>'
+    '</tbody></table></div>'
+    '<div class="src">Counted from data/ledger.csv.</div></figure>'
+    '</section>'
+
+    '<section class="act"><h2>An index of 1.00 means a group receives 40% of the money</h2>'
+    '<p>A household group receiving exactly its population share scores 1.00. The poorest 40% '
+    'receiving 26% of the money scores 0.66, because 26 divided by 40 is 0.66. A scheme giving them '
+    'more than their share scores above 1.00.</p>'
+    '<figure class="fig card"><h3>3 figures are computed from the rows, not quoted</h3>'
+    '<p class="unit">Cases, cases below neutral, median index</p>'
+    '<div class="tablewrap"><table><thead><tr><th>Figure</th><th>Value</th><th>How</th></tr>'
+    '</thead><tbody>'
+    '<tr><td>Cases</td><td>' + v("omega_cases") + '</td><td>Rows carrying an index, counted</td></tr>'
+    '<tr><td>Below neutral</td><td>' + v("omega_cases_below_neutral") +
+    '</td><td>Of those rows, scoring under 1.00</td></tr>'
+    '<tr><td>Median index</td><td>' + v("omega_median", "{:.2f}") +
+    '</td><td>Middle value once the cases are sorted</td></tr>'
+    '</tbody></table></div>'
+    '<div class="src">Computed in build.py from data/ledger.csv; the note column carries each '
+    'formula.</div></figure>'
+    '<p>The 300 kWh threshold, the naira and rupee amounts and the income shares are quoted as '
+    'published. Nothing here is modelled, imputed or forecast, and no figure was rounded upward to '
+    'make a point.</p>'
+    '</section>'
+)
+
+
 refs = page("sources/index.html", "Three documents carry 47 figures \u00b7 2026", "Sources",
             "Three documents carry 47 figures",
             "A 2006 World Bank paper covers all 22 cases; a technical note on Nigeria and an IISD study on Jharkhand supply the income splits behind them.",

@@ -212,7 +212,7 @@ def footer_eu(depth):
             '</div></footer>')
 
 
-def page(name, title, eyebrow, h1, standfirst, body, active):
+def page(name, title, eyebrow, h1, standfirst, body, active, raw=False, extra_css=""):
     depth = "" if "/" not in name else "../"
     hd = header_eu(depth, active)
     for href, key in (("index.html", "home"), ("alternative/", "insights"),
@@ -238,6 +238,15 @@ def page(name, title, eyebrow, h1, standfirst, body, active):
                      ("{{PUBLISHER}}", "ElectrifySimon"), ("{{BUILD_MONTH}}", "December 2026")):
         hd = hd.replace(tok, val)
         ft = ft.replace(tok, val)
+    article = "" if raw else (
+        '<section class="hero"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 100 100">'
+        '<rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/>'
+        '<rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/>'
+        '<rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg></div>'
+        f'<div class="wrap"><p class="eyebrow">{eyebrow}</p><h1>{h1}</h1>'
+        f'<p class="standfirst">{standfirst}</p></div></section>')
+    if raw:
+        cta_html = ""
     return f"""<!doctype html>
 <html lang="en" data-theme="light" data-shell="story/v2">
 <head>
@@ -251,17 +260,11 @@ def page(name, title, eyebrow, h1, standfirst, body, active):
 <link rel="icon" type="image/png" sizes="16x16" href="{depth}assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="{depth}assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0B2233">
-<style>{CSS}{EXTRA_CSS}</style>
+<style>{CSS}{EXTRA_CSS}{extra_css}</style>
 </head>
 <body>
 {hd}
-<section class="hero"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg></div>
-  <div class="wrap">
-    <p class="eyebrow">{eyebrow}</p>
-    <h1>{h1}</h1>
-    <p class="standfirst">{standfirst}</p>
-  </div>
-</section>
+{article}
 <main class="wrap">
 {body}
 {cta_html}
@@ -672,113 +675,11 @@ refs = page("sources/index.html", "Sources and method \u00b7 2026", "Sources",
             ref_body, "refs")
 
 
-# ---------- page 5: the dashboard ----------
-CASES_DESC = sorted(CASES, key=lambda r: -r[1])
-MED = v("omega_median")
-
-
-def case_label(name):
-    return name.replace("_", " ").title()
-
-
-def dots(vals):
-    """Deviation strip: every case against the 1.00 neutral line. No categories, so no bar chart."""
-    lo, hi = 0.20, 1.06
-    x = lambda t: L + (R - L - 40) * (t - lo) / (hi - lo)
-    out = [f'<svg viewBox="0 0 {W_} {H_}" role="img" preserveAspectRatio="xMidYMid meet">']
-    out.append(f'<text class="axname" x="{L}" y="{T-14}">index, 1.00 is a fair share</text>')
-    for tick in (0.2, 0.4, 0.6, 0.8, 1.0):
-        out.append(f'<text class="ax" x="{x(tick):.1f}" y="{B-6:.1f}" text-anchor="middle">{tick:.1f}</text>')
-    out.append(f'<line x1="{x(1.0):.1f}" y1="{T+6}" x2="{x(1.0):.1f}" y2="{B-20}" stroke="{INK}" stroke-width="1" stroke-dasharray="4 3"/>')
-    out.append(f'<text class="ax" x="{x(1.0)-6:.1f}" y="{T+2}" text-anchor="end">neutral</text>')
-    for i, (name, val) in enumerate(sorted(vals, key=lambda r: r[1])):
-        cy = T + 26 + (i % 11) * 17 + (0 if i < 11 else 0)
-        cx = x(val)
-        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.2" fill="{MAIN if i == len(vals)-1 else NEUTRAL}"/>')
-    out.append('</svg>')
-    return "".join(out)
-
-
-def dots_pair(vals):
-    set_geom("d"); d = dots(vals).replace('role="img"', 'class="s-d" role="img"')
-    set_geom("m"); m = dots(vals).replace('role="img"', 'class="s-m" role="img"')
-    set_geom("d")
-    return d + m
-
-
-def band_of(val):
-    if val >= 0.995:
-        return "100"
-    if val >= 0.8:
-        return "80-99"
-    if val >= 0.6:
-        return "60-79"
-    if val >= 0.4:
-        return "40-59"
-    return "0-39"
-
-
-rows = "".join(
-    f'<tr data-band="{band_of(val)}"><td>{case_label(name)}</td>'
-    f'<td class="num">{fmt(val, 2)}</td>'
-    f'<td class="num">{fmt(val - 1.0, 2)}</td></tr>'
-    for name, val in CASES_DESC)
-
-board_body = (
-    '<section class="act"><h2>Twenty-one of twenty-two cases sit below neutral</h2>'
-    '<p>Every figure on this page is read from the same ledger as the text. Sort the table by index, or '
-    'filter it to a band, and the counts above it recompute; nothing on the page is a picture of a number '
-    'that the table does not carry. The strip plots each case against the 1.00 line, where a household '
-    'group would receive a share equal to its size.</p>'
-    '<div class="stats">'
-    f'<div class="stat"><b>{fmt(v("omega_cases"), 0)}</b><span>cases measured</span></div>'
-    f'<div class="stat"><b>{fmt(v("omega_cases_below_neutral"), 0)}</b><span>below the neutral line</span></div>'
-    f'<div class="stat"><b>{fmt(MED, 2)}</b><span>median index</span></div>'
-    f'<div class="stat"><b>{fmt(v("nigeria_bottom40_share"), 0)}%</b><span>to Nigeria\u2019s poorest 40%</span></div>'
-    '</div></section>'
-    '<section class="act"><h2>The distribution clusters between 0.60 and 0.79</h2>'
-    + card("Nine of 22 cases fall between 0.60 and 0.79",
-           "Cases by benefit index band, 1.00 neutral (cases).",
-           bars_v(["0.0-0.39", "0.40-0.59", "0.60-0.79", "0.80-0.99", "1.00"],
-                  [v("omega_bin_00_40"), v("omega_bin_40_60"), v("omega_bin_60_80"),
-                   v("omega_bin_80_99"), v("omega_bin_100")],
-                  [fmt(v("omega_bin_00_40"), 0), fmt(v("omega_bin_40_60"), 0),
-                   fmt(v("omega_bin_60_80"), 0), fmt(v("omega_bin_80_99"), 0),
-                   fmt(v("omega_bin_100"), 0)], accent_i=2, ymax=12),
-           src("omega_cases"))
-    + '</section>'
-    '<section class="act"><h2>Every case, with the gap to a fair share</h2>'
-    + card("The weakest case collects a fifth of a fair share",
-           "Benefit index and gap to neutral, 22 cases (index).",
-           dots_pair(CASES),
-           src("omega_cases", "omega_cases_below_neutral"))
-    + '<div class="filterbar"><label for="band">Band</label>'
-      '<select id="band"><option value="">All cases</option>'
-      '<option value="100">1.00 exactly</option><option value="80-99">0.80 to 0.99</option>'
-      '<option value="60-79">0.60 to 0.79</option><option value="40-59">0.40 to 0.59</option>'
-      '<option value="0-39">below 0.40</option></select>'
-      '<span class="bstat" id="bstat">22 of 22 cases shown, 21 below neutral</span></div>'
-    '<div class="tablewrap"><table id="btable"><thead><tr><th data-sort="0">Case</th>'
-    '<th data-sort="1" class="num">Index</th><th data-sort="2" class="num">Gap to 1.00</th></tr></thead>'
-    f'<tbody>{rows}</tbody></table></div>'
-    '<script>(function(){{var t=document.getElementById("btable"),body=t.tBodies[0],'
-    'sel=document.getElementById("band"),out=document.getElementById("bstat");'
-    'function paint(){{var rows=[].slice.call(body.rows),shown=rows.filter(function(r){{return r.style.display!=="none";}});'
-    'var below=shown.filter(function(r){{return parseFloat(r.cells[1].textContent)<1;}}).length;'
-    'out.textContent=shown.length+" of "+rows.length+" cases shown, "+below+" below neutral";}}'
-    'sel.addEventListener("change",function(){{var v=sel.value;[].forEach.call(body.rows,function(r){{'
-    'r.style.display=(!v||r.getAttribute("data-band")===v)?"":"none";}});paint();}});'
-    '[].forEach.call(t.tHead.rows[0].cells,function(th,i){{var dir=1;th.style.cursor="pointer";'
-    'th.addEventListener("click",function(){{dir=-dir;var rows=[].slice.call(body.rows);'
-    'rows.sort(function(a,b){{var x=a.cells[i].textContent,y=b.cells[i].textContent;'
-    'var nx=parseFloat(x),ny=parseFloat(y);return (isNaN(nx)||isNaN(ny)?x.localeCompare(y):nx-ny)*dir;}});'
-    'rows.forEach(function(r){{body.appendChild(r);}});paint();}});}});paint();}})();</script>'
-    '</section>')
-
-board = page("dashboard/index.html", "Dashboard \u00b7 2026", "Dashboard",
-             "Twenty-two cases, against a fair share of 1.00",
-             "Sort the table or filter it to a band; the counts above recompute from the rows on screen.",
-             board_body, "board")
+# ---------- page 5: the dashboard (DashElectrify shell) ----------
+import dashbuild
+_dtitle, _dcss, _dbody = dashbuild.build_page()
+board = page("dashboard/index.html", _dtitle, "", "", "", _dbody, "board",
+             raw=True, extra_css=_dcss)
 
 for name, html_out in (("index.html", root), ("mechanism/index.html", mech),
                        ("alternative/index.html", ins),

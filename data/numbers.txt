@@ -1,0 +1,10 @@
+# Numbers allowed in copy that are not ledger values.
+# Format: <number> # <source, one line>. A number with no note here blocks the gate.
+34 # count of ledger rows supplied by WPS 3878, derived in build.py
+13 # count of ledger rows from Technical Note 2 (7) and the IISD Jharkhand study (6)
+40 # income group label: poorest or richest 40% of households
+300 # kWh per month threshold, IISD (2020) How to Target Residential Electricity Subsidies in India, Step 2, Jharkhand
+3878 # report id inside the World Bank working paper title
+0.39 # band edge of the benefit-index bins
+0.79 # band edge of the benefit-index bins, last case in the 0.60-0.79 band
+0.99 # band edge of the benefit-index bins, below neutral

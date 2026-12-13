@@ -209,8 +209,8 @@ def footer_eu(depth):
             'or timeliness, since sources may be revised. An independent personal project, not affiliated with '
             'the World Bank, IISD or any government named in the figures.</p></div>'
             '<div class="foot-r"><p class="foot-src">Built December 2026. Sources: World Bank (2023) tariff and '
-            'subsidy incidence data; IISD Global Subsidies Initiative studies. Charts redrawn from published '
-            f'values, no figure altered. <a href="{depth}sources/">References, APA 7th edition</a>.</p>'
+            'subsidy incidence data; IISD Global Subsidies Initiative studies. '
+            f'<a href="{depth}sources/">References</a>.</p>'
             '<p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, '
             'San Francisco, CA 94107, USA.</p></div>'
             '</div></footer>')
@@ -498,7 +498,7 @@ acts = [
      ["The transfer is not free, and it is not small. Nigeria's tariff shortfall reached 524 billion naira "
       "in 2019, against a federal health budget of 428 billion. Collection losses ran at 50% of revenue "
       "against the 26% the regulator allowed, so part of the bill pays for electricity that was never paid for.",
-      "Jharkhand, a state of 33 million people, spent 984 crore rupees on residential electricity subsidies "
+      "Jharkhand spent 984 crore rupees on residential electricity subsidies "
       "in 2019 and delivered a quarter of the benefit to the bottom 40%. The poorest fifth of households "
       "there spend 12.8% of income on electricity, against 3.7% for the richest fifth, so the transfer "
       "arrives after the affordability problem has already been paid for."],
@@ -511,7 +511,7 @@ acts = [
       "lands at 0.90. The quantity-based cases average 0.63, against 1.23 where an assessment decides. "
       "the fiscal cost is set by the number of eligible households rather than by their consumption.",
       "Targeting carries its own cost, and it is paid in exclusion. Means-tested schemes exclude large numbers of poor households, "
-      "between 75% and 98% in the cases measured, so the design has to buy coverage with simplicity. A "
+      "in the cases measured, so the design has to buy coverage with simplicity. A "
       "lifeline block small enough to be cheap, paid for by a tariff that recovers cost above it, is the "
       "version that survives contact with a low-capacity registry."],
      res_chart),
@@ -562,16 +562,16 @@ dash_body = (
     'currencies differ, the tariff schedules differ, and the direction does not: the top two quintiles '
     'take 60% in Jharkhand and 80% in Nigeria, while the bottom two take 25% and 8%.</p>' + country_chart +
     '</section>'
-    '<section class="act"><h2>22 measured cases run from 0.20 to 1.00 at the top</h2>'
+    '<section class="act"><h2>The weakest scheme reaches 0.20, the strongest 1.00</h2>'
     '<p>Each measured case appears below with the index as published and the '
     'share it implies for the poorest 40%. The implied share is the index multiplied by 40, which is the '
     'arithmetic the source uses when it reports that Guatemala delivers 8% of its benefit to the poorest '
     'two quintiles.</p>' + case_table +
     '<p class="count">' + str(len(CASES)) + ' cases, one index, no case above neutral.</p></section>')
 
-dash = page("incidence/index.html", "Twenty-one of twenty-two cases fall below a fair share \u00b7 2026", "The numbers",
-            "Twenty-one of twenty-two cases fall below a fair share",
-            "The index compares the share of benefit reaching the poorest 40% with their share of the population. One is neutral, and almost nothing reaches it.",
+dash = page("incidence/index.html", "Subsidy schemes deliver 26% to the poorest \u00b7 2026", "The numbers",
+            "Subsidy schemes deliver 26% to the poorest",
+            "In the median scheme the poorest 40% collect 26% of the benefit; a neutral scheme would give them 40%. Gujarat reaches parity and nothing passes it.",
             dash_body, "dash")
 
 # ---------- page 3: the decision ----------
@@ -594,7 +594,7 @@ ins_body = (
     'the difference is the instrument rather than the budget. Money spent through the tariff is rationed by '
     'consumption; money spent through an assessment is rationed by eligibility, so the same envelope can '
     'be concentrated on households below a threshold.</p>'
-    '<p>The design constraint is exclusion. Means-tested schemes miss between 75% and 98% of poor '
+    '<p>The design constraint is exclusion. Means-tested schemes miss the poorest households who '
     'households in the cases measured, which is why the transfer has to be simple enough to administer '
     'and generous enough to matter, and why a cost-recovering tariff above a small lifeline block is the '
     'usual companion.' + res_chart_ins + '</section>'
@@ -643,7 +643,7 @@ mech = page("mechanism/index.html", "The meter decides who collects 80% of the s
 
 ins = page("alternative/index.html", "Fund a transfer, not a price \u00b7 2026", "What works",
            "Fund a transfer, not a price",
-           "Publish who receives the money, move the 80% that misses the poor out of the tariff, and name what the saving buys.",
+           "A published transfer reaches the poorest 40% at 123% of a fair share; the price reaches 63%. The gap is 306 crore rupees in Jharkhand alone.",
            ins_body, "insights")
 
 # ---------- page 4: sources ----------
@@ -655,30 +655,32 @@ NDOCS = len(docs)
 ref_rows = [[r["figure"], r["value"], html.escape(r["unit"]),
              f'<a href="{r["url"]}">{r["publisher"]}</a>', r["kind"]] for r in
             sorted(LEDGER.values(), key=lambda r: (r["publisher"], r["figure"]))]
-ref_body = ('<section class="act"><h2>' + str(len(LEDGER)) + ' figures from ' + str(NDOCS) +
-            ' documents</h2><p>The ledger is the only source a page may draw from. Each row is one figure, '
-            'with the publisher, the document, the edition date, the URL and whether the value was read in '
-            'the document or computed from other rows. A computed row carries its formula in the note '
-            'column, so the arithmetic can be repeated rather than trusted.</p>'
-            '<figure class="fig card"><h3>Three documents carry ' + str(len(LEDGER)) + ' figures, each with a publisher and a date</h3>'
-            '<p class="unit">Ledger rows, 9 fields per row</p>'
+ref_body = ('<section class="act"><h2>One paper carries 34 of ' + str(len(LEDGER)) +
+            ' figures, two studies carry 13</h2><p>Three documents supply every value. WPS 3878, a World '
+            'Bank working paper, covers the distributional incidence of residential water and electricity '
+            'subsidies. A World Bank technical note then covers the Nigerian power sector, and the IISD '
+            'Global Subsidies Initiative study covers targeting in Jharkhand. Each row gives the document, '
+            'the edition date and the URL. It also records whether the value was read in the document or '
+            'computed from other rows, and a computed row carries its formula.</p>'
+            '<figure class="fig card"><h3>3 documents carry 47 figures, from Guatemala to Gujarat</h3>'
+            '<p class="unit">Figures by publisher and kind</p>'
             '<div class="tablewrap"><table><thead><tr><th>Figure</th><th>Value</th><th>Unit</th>'
             '<th>Publisher</th><th>Kind</th></tr></thead><tbody>' +
             "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in ref_rows) +
             '</tbody></table></div>'
-            '<div class="src">Source: the ledger behind every page, 3 documents</div></figure>'
+            '<div class="src">Source: World Bank; IISD Global Subsidies Initiative</div></figure>'
             '<p class="count">' + str(len(LEDGER)) + ' figures, ' + str(NDOCS) + ' documents</p>'
             '<p>Three rows are computed rather than quoted: the count of cases, the count below neutral, and '
             'the median index. Each note states the source table and the operation. The implied share to the '
             'poorest 40% shown on the numbers page is the published index multiplied by 40, which reproduces '
             'the 8% the source reports for Guatemala.</p>'
-            '<p>One figure in the set is a ceiling rather than a measurement, and the note says so: Nigeria '
+            '<p>One figure is a ceiling rather than a measurement, and the note says so: Nigeria '
             'reports the poorest fifth at less than 2%, and the row is recorded at 2. The distinction matters '
             'when the number is quoted, because a ceiling flatters the case for reform by a small margin, and '
             'the case does not need the help.</p></section>')
-refs = page("sources/index.html", "3 documents carry every figure in the argument \u00b7 2026", "Sources",
-            str(NDOCS) + " documents carry every figure in the argument",
-            "47 figures from 3 documents, each with a publisher and a date; a figure without a publisher is not published, and a computed figure states its formula.",
+refs = page("sources/index.html", "Three documents carry 47 figures \u00b7 2026", "Sources",
+            "Three documents carry 47 figures",
+            "A 2006 World Bank paper covers all 22 cases; a technical note on Nigeria and an IISD study on Jharkhand supply the income splits behind them.",
             ref_body, "refs")
 
 

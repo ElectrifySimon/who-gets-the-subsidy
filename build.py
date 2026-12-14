@@ -75,6 +75,14 @@ def nav(depth, active):
 
 
 EXTRA_CSS = """
+/* Wide tables scroll inside their own frame instead of pushing the page sideways. */
+.tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.tscroll > table { min-width: 460px; }
+@media (max-width: 520px) {
+  .tscroll > table { min-width: 400px; font-size: 12.5px; }
+  .tscroll th, .tscroll td { padding: 6px 7px; }
+}
+
 /* Header and footer: EU balancing shell (repo eu-balancing-2026-12-07). */
 .wrap{max-width:var(--wrap,1120px);margin:0 auto;padding:0 28px}
 .site-header{background:var(--surface,#fff);border-bottom:1px solid var(--line,#e3e3dd);position:relative;z-index:5}
@@ -222,6 +230,12 @@ def footer_eu(depth):
             '</div></footer>')
 
 
+def scroll_tables(html):
+    """Wrap every table in its own horizontal scroller, so a wide table scrolls
+    inside its card instead of pushing the page sideways on a phone."""
+    return re.sub(r"<table\b", '<div class="tscroll"><table', html).replace("</table>", "</table></div>")
+
+
 def page(name, title, eyebrow, h1, standfirst, body, active, raw=False, extra_css=""):
     depth = "" if "/" not in name else "../"
     hd = header_eu(depth, active)
@@ -276,7 +290,7 @@ def page(name, title, eyebrow, h1, standfirst, body, active, raw=False, extra_cs
 {hd}
 {article}
 <main class="wrap">
-{body}
+{scroll_tables(body)}
 {cta_html}
 </main>
 {ft}
@@ -335,6 +349,10 @@ def bars_v(*a, **k):
 def bars_h(*a, **k):
     set_geom("d"); d = _bars_h(*a, **k).replace('role="img"', 'class="s-d" role="img"')
     set_geom("m"); m = _bars_h(*a, **k).replace('role="img"', 'class="s-m" role="img"')
+    # Horizontal rows end at the baseline B. The portrait frame is 430 tall, which
+    # leaves a blank band under the last row on a phone, so crop the viewBox to the
+    # content and keep 14 units of breathing room for the value labels.
+    m = m.replace('viewBox="0 0 360 430"', 'viewBox="0 0 360 %d"' % (B + 14))
     set_geom("d")
     return d + m
 

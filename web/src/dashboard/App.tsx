@@ -9,7 +9,7 @@ const GROUPS = data.groups as { label: string; value: number }[];
 const TABS = [
   { id: "overview", label: "Overview", Icon: LayoutDashboard },
   { id: "db-cases", label: "Cases", Icon: ListOrdered },
-  { id: "groups", label: "Income groups", Icon: Users },
+  { id: "groups", label: "Groups", Icon: Users },
   { id: "instruments", label: "Instruments", Icon: SlidersHorizontal },
 ];
 
@@ -24,32 +24,42 @@ function Kpi({ title, value, note, tone }: { title: string; value: string; note:
 }
 
 /** Vertical db-bars drawn as SVG: no chart library, no legend furniture. */
-function Bars({ rows, max, unit }: { rows: { label: string; value: number }[]; max: number; unit: string }) {
-  const w = 560, h = 200;
-  const pad = { t: 24, r: 10, b: 36, l: 38 };
+function Bars({ rows, max, unit, variant = "d" }: { rows: { label: string; value: number }[]; max: number; unit: string; variant?: "d" | "m" }) {
+  // Two viewBoxes, because one fixed frame scales the type under the 10px floor
+  // on a phone. tokens.css shows exactly one of them.
+  const small = variant === "m";
+  const w = small ? 340 : 560;
+  const h = small ? 210 : 200;
+  const pad = small ? { t: 26, r: 8, b: 38, l: 30 } : { t: 24, r: 10, b: 36, l: 38 };
+  const fs = small ? 13 : 16;
   const bw = (w - pad.l - pad.r) / rows.length;
   const y = (v: number) => h - pad.b - (v / max) * (h - pad.t - pad.b);
   const ticks = [0, max / 2, max];
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="db-bars" role="img" aria-label={`${unit}, ${rows.length} bars`}>
+    <svg
+      viewBox={`0 0 ${w} ${h}`}
+      className={small ? "db-bars db-bars-m" : "db-bars db-bars-d"}
+      role="img"
+      aria-label={`${unit}, ${rows.length} bars`}
+    >
       {ticks.map((t) => (
         <g key={t}>
           <line x1={pad.l} x2={w - pad.r} y1={y(t)} y2={y(t)} className="grid" />
-          <text x={pad.l - 6} y={y(t) + 3.5} className="tick" textAnchor="end">
+          <text x={pad.l - 6} y={y(t) + fs * 0.34} className="tick" textAnchor="end" style={{ fontSize: fs }}>
             {Number.isInteger(t) ? t : t.toFixed(1)}
           </text>
         </g>
       ))}
       {rows.map((r, i) => {
-        const x = pad.l + i * bw + bw * 0.18;
-        const barW = bw * 0.64;
+        const x = pad.l + i * bw + bw * 0.2;
+        const barW = bw * 0.6;
         return (
           <g key={r.label}>
             <rect x={x} y={y(r.value)} width={barW} height={h - pad.b - y(r.value)} rx={2} className="fill" />
-            <text x={x + barW / 2} y={y(r.value) - 5} className="val" textAnchor="middle">
+            <text x={x + barW / 2} y={y(r.value) - 5} className="val" textAnchor="middle" style={{ fontSize: fs }}>
               {Number.isInteger(r.value) ? r.value : r.value.toFixed(2)}
             </text>
-            <text x={x + barW / 2} y={h - pad.b + 14} className="tick" textAnchor="middle">
+            <text x={x + barW / 2} y={h - pad.b + fs + 2} className="tick" textAnchor="middle" style={{ fontSize: fs }}>
               {r.label}
             </text>
           </g>
@@ -59,14 +69,23 @@ function Bars({ rows, max, unit }: { rows: { label: string; value: number }[]; m
   );
 }
 
+function BarsPair(props: { rows: { label: string; value: number }[]; max: number; unit: string }) {
+  return (
+    <>
+      <Bars {...props} variant="d" />
+      <Bars {...props} variant="m" />
+    </>
+  );
+}
+
 function CaseTable({ rows, max }: { rows: { label: string; value: number }[]; max: number }) {
   return (
     <table className="db-cases">
       <thead>
         <tr>
           <th>Case</th>
-          <th className="num">Benefit index</th>
-          <th className="scale">Against a fair share of 1.00</th>
+          <th className="num">Index</th>
+          <th className="scale"><span className="sr">Share of a fair share of 1.00</span></th>
         </tr>
       </thead>
       <tbody>
@@ -125,7 +144,7 @@ export function App() {
           </div>
           <div className="db-grid2">
             <Panel title="Cases by band of the benefit index" unit="Count of cases">
-              <Bars rows={BINS} max={10} unit="Cases" />
+              <BarsPair rows={BINS} max={10} unit="Cases" />
             </Panel>
             <Panel title="The six best served cases" unit="Benefit index, 1.00 is a fair share">
               <CaseTable rows={desc.slice(0, 6)} max={1} />
@@ -146,7 +165,7 @@ export function App() {
 
         <TabsContent value="groups">
           <Panel title="Benefit index by targeting instrument" unit="Index, 1.00 is a fair share">
-            <Bars rows={GROUPS} max={1.4} unit="Index" />
+            <BarsPair rows={GROUPS} max={1.4} unit="Index" />
           </Panel>
         </TabsContent>
 

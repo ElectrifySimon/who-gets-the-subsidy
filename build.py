@@ -270,7 +270,7 @@ def page(name, title, eyebrow, h1, standfirst, body, active, raw=False, extra_cs
 <link rel="icon" type="image/png" sizes="16x16" href="{depth}assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="{depth}assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0B2233">
-<style>{CSS}{EXTRA_CSS}{extra_css}</style>
+{extra_css}<style>{CSS}{EXTRA_CSS}</style>
 </head>
 <body>
 {hd}
@@ -297,7 +297,7 @@ function paint(){{var n=body.rows.length;if(count)count.textContent=n+' countrie
   dir=-dir;rows.forEach(function(r){{body.appendChild(r);}});paint();}});}});
 paint();}})();
 </script>
-</body>
+<script type="module" src="{depth}assets/app/story.js"></script></body>
 </html>
 """
 
@@ -411,10 +411,20 @@ def label(name):
 
 
 def statband(items, kpi=False):
-    cells = "".join(
-        '<div class="kpi"><div class="stat"><b>{}</b><span>{}</span></div></div>'.format(b, t)
-        if kpi else
-        '<div class="stat"><b>{}</b><span>{}</span></div>'.format(b, t) for b, t in items)
+    # data-count drives the count-up island in assets/app/story.js. The figure is
+    # written as text first, so the page is complete without JavaScript.
+    def cell(b, t):
+        num, suffix, decimals = b.replace(",", ""), "", 0
+        if num.endswith("%"):
+            num, suffix = num[:-1], "%"
+        if "." in num:
+            decimals = len(num.split(".")[1])
+        hook = ' data-count="{}"{} data-decimals="{}"'.format(
+            num, ' data-suffix="%s"' % suffix if suffix else "", decimals)
+        body = '<b{}>{}</b><span>{}</span>'.format(hook, b, t)
+        return '<div class="kpi"><div class="stat">{}</div></div>'.format(body) if kpi \
+            else '<div class="stat">{}</div>'.format(body)
+    cells = "".join(cell(b, t) for b, t in items)
     return '<div class="stats">' + cells + '</div>' 
 
 
@@ -747,9 +757,15 @@ refs = page("sources/index.html", "Three documents carry 47 figures \u00b7 2026"
 
 # ---------- page 5: the dashboard (DashElectrify shell) ----------
 import dash2
-_dtitle, _dcss, _dbody = dash2.build_page()
-board = page("dashboard/index.html", _dtitle, "", "", "", _dbody, "board",
-             raw=True, extra_css=_dcss)
+# The dashboard is a React app built on Ethereal UI. It is server-rendered to
+# HTML by web/scripts/render-dashboard.mjs, so the markup, numbers and headings
+# are in the page for crawlers and for every gate that reads static HTML; the
+# bundle then hydrates the same tree.
+_ssr = (W / "web/.cache/dashboard-body.html").read_text()
+_dtheme = ('<link rel="stylesheet" href="../assets/app/dashboard.css">'
+           '<script type="module" src="../assets/app/dashboard.js"></script>')
+board = page("dashboard/index.html", "Tariff Incidence Dashboard \u00b7 2026", "", "", "",
+             '<div id="root">' + _ssr + "</div>", "board", raw=True, extra_css=_dtheme)
 
 for name, html_out in (("index.html", root), ("mechanism/index.html", mech),
                        ("alternative/index.html", ins),

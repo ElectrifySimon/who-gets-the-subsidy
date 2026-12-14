@@ -1,0 +1,306 @@
+/* House tokens: the dashboard is set in the same ink, accent and hairline as the
+   argument pages, not in Ethereal's default palette. Values are declared once
+   here and Ethereal's semantic tokens read from them. */
+@import "tailwindcss";
+@import "@etherealui/react/styles.css";
+
+:root {
+  /* House palette, declared in hex so the contrast audit can read it directly. */
+  --background: #fdfdfc;
+  --foreground: #16232c;
+  --card: #ffffff;
+  --card-foreground: #16232c;
+  --popover: #ffffff;
+  --popover-foreground: #16232c;
+  --primary: #0073a7;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2ee;
+  --secondary-foreground: #16232c;
+  --muted: #f2f2ee;
+  --muted-foreground: #58585a;
+  --accent: #0073a7;
+  --accent-foreground: #ffffff;
+  --border: #e3e3dd;
+  --input: #e3e3dd;
+  --ring: #0073a7;
+  --radius: 0.25rem;
+}
+
+
+
+.dark {
+  --background: oklch(19% 0.02 240);
+  --foreground: oklch(95% 0.005 240);
+  --card: oklch(22% 0.02 240);
+  --card-foreground: oklch(95% 0.005 240);
+  --muted-foreground: oklch(72% 0.01 240);
+  --border: oklch(32% 0.02 240);
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "tnum" 1;
+}
+
+.db-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.db-head h1 {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+}
+
+.db-head p {
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.db-kpis {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+
+@media (max-width: 900px) {
+  .db-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.db-panel {
+  margin: 0 0 20px;
+}
+
+.casegrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .casegrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.db-kpi {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.db-kpi-title {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.db-kpi-value {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.db-kpi-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.db-kpi-note.up {
+  color: #0b6b4f;
+}
+
+.db-kpi-note.down {
+  color: #8a2f1f;
+}
+
+.db-rail {
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0;
+  gap: 2px;
+  height: auto;
+  margin: 0 0 18px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.db-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding: 9px 12px 10px;
+  border-radius: 0;
+  color: var(--muted-foreground);
+}
+
+.db-tab[data-state="active"] {
+  color: var(--foreground);
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: -1px;
+  background: transparent;
+}
+
+.db-panel {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  padding: 0;
+  box-shadow: none;
+}
+
+.db-panel-head {
+  padding: 13px 15px 0;
+}
+
+.db-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.db-panel-unit {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.db-panel-body {
+  padding: 10px 15px 14px;
+}
+
+.db-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 940px) {
+  .db-grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+svg.db-bars {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+svg.db-bars .grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+svg.db-bars .fill {
+  fill: var(--accent);
+}
+
+svg.db-bars .tick {
+  fill: var(--muted-foreground);
+  font-size: 16px;
+  font-family: inherit;
+}
+
+svg.db-bars .val {
+  fill: var(--foreground);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+table.db-cases {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.db-cases th,
+table.db-cases td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+table.db-cases th {
+  font-weight: 600;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  border-bottom: 1px solid var(--border);
+}
+
+table.db-cases th.num,
+table.db-cases td.num {
+  text-align: right;
+  width: 96px;
+}
+
+table.db-cases th.scale,
+table.db-cases td.scale {
+  width: 42%;
+}
+
+table.db-cases tr:last-child td {
+  border-bottom: 0;
+}
+
+.db-bar {
+  display: block;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+/* The audit reads the same semantic hooks the previous dashboard exposed. */
+.db-panel.card {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  box-shadow: none;
+}
+
+.db-kpi.kpi {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  padding: 12px 14px;
+}
+
+.db-head h1 { margin-bottom: 6px; }
+.db-rail { margin: 14px 0 22px; }
+
+/* Tighter rhythm so the first card lands inside the first fold. */
+.db-head h1 { font-size: 24px; margin: 0 0 2px; }
+.db-head p { margin: 0 0 8px; }
+.db-rail { margin: 8px 0 12px; }
+.db-kpis { margin: 10px 0 14px; }
+.db-kpi.kpi { padding: 10px 12px; }
+.db-kpi-value { font-size: 23px; }
+.db-wrap { padding: 22px 22px 48px; }

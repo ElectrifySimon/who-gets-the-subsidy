@@ -1,0 +1,163 @@
+{
+ "kpis": [
+  {
+   "title": "Cases",
+   "value": "22",
+   "change": "22 countries and states",
+   "trend": "neutral"
+  },
+  {
+   "title": "Below a fair share",
+   "value": "21",
+   "change": "1 case reaches parity",
+   "trend": "down"
+  },
+  {
+   "title": "Median index",
+   "value": "0.66",
+   "change": "0.66 against 1.00",
+   "trend": "down"
+  },
+  {
+   "title": "Geographic targeting",
+   "value": "0.90",
+   "change": "best instrument",
+   "trend": "up"
+  },
+  {
+   "title": "Means testing",
+   "value": "1.23",
+   "change": "above parity",
+   "trend": "up"
+  }
+ ],
+ "cases": [
+  {
+   "label": "Guatemala",
+   "value": 0.2
+  },
+  {
+   "label": "Rwanda",
+   "value": 0.35
+  },
+  {
+   "label": "Sao Tome",
+   "value": 0.41
+  },
+  {
+   "label": "Bihar",
+   "value": 0.43
+  },
+  {
+   "label": "Cape Verde",
+   "value": 0.48
+  },
+  {
+   "label": "Honduras",
+   "value": 0.49
+  },
+  {
+   "label": "Tamil Nadu",
+   "value": 0.53
+  },
+  {
+   "label": "Delhi",
+   "value": 0.57
+  },
+  {
+   "label": "West Bengal",
+   "value": 0.62
+  },
+  {
+   "label": "Kerala",
+   "value": 0.65
+  },
+  {
+   "label": "Uttar Pradesh",
+   "value": 0.66
+  },
+  {
+   "label": "Maharashtra",
+   "value": 0.66
+  },
+  {
+   "label": "Haryana",
+   "value": 0.66
+  },
+  {
+   "label": "Madhya Pradesh",
+   "value": 0.7
+  },
+  {
+   "label": "Orissa",
+   "value": 0.71
+  },
+  {
+   "label": "Karnataka",
+   "value": 0.74
+  },
+  {
+   "label": "Andhra Pradesh",
+   "value": 0.78
+  },
+  {
+   "label": "Peru",
+   "value": 0.82
+  },
+  {
+   "label": "Rajasthan",
+   "value": 0.84
+  },
+  {
+   "label": "Punjab",
+   "value": 0.91
+  },
+  {
+   "label": "Hungary",
+   "value": 0.98
+  },
+  {
+   "label": "Gujarat",
+   "value": 1.0
+  }
+ ],
+ "bins": [
+  {
+   "label": "00-40",
+   "value": 2.0
+  },
+  {
+   "label": "40-60",
+   "value": 6.0
+  },
+  {
+   "label": "60-80",
+   "value": 9.0
+  },
+  {
+   "label": "80-99",
+   "value": 4.0
+  },
+  {
+   "label": "100",
+   "value": 1.0
+  }
+ ],
+ "groups": [
+  {
+   "label": "Existing tariff",
+   "value": 0.63,
+   "secondary": 0.63
+  },
+  {
+   "label": "Geographic",
+   "value": 0.9,
+   "secondary": 0.9
+  },
+  {
+   "label": "Means tested",
+   "value": 1.23,
+   "secondary": 1.23
+  }
+ ]
+}

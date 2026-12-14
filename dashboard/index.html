@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
 <meta name="theme-color" content="#0B2233">
-<style>
+<link rel="stylesheet" href="../assets/app/dashboard.css"><script type="module" src="../assets/app/dashboard.js"></script><style>
 :root{--ink:#16232c;--line:#dbe2e6;--accent:#0073AB;--surface:#ffffff;--muted:#58585A;
       --font-display:Montserrat,system-ui,sans-serif;--font-ui:Inter,system-ui,sans-serif}
 [data-theme="dark"]{--ink:#ffffff;--line:rgba(255,255,255,.16);--surface:#0b1620;--muted:rgba(255,255,255,.72)}
@@ -156,220 +156,13 @@ svg .note{fill:var(--muted);font-size:13px}
   .stats,.kpis{grid-template-columns:1fr}
   .card{padding:18px 16px 16px}
 }
-
-.dash{--ink:#16232c;--muted:#58585a;--line:#e3e3dd;--surface:#ffffff;--ground:#f7f7f4;
-      --accent:#0073a7;--neutral:#c3ccd4;--amber:#f3913a;
-      background:var(--ground);border:1px solid var(--line);border-radius:4px;
-      padding:26px 26px 22px;margin:6px 0 0;color:var(--ink)}
-html[data-theme="dark"] .dash{--ink:#eef4f8;--muted:#8fa8b8;--line:#1c3543;
-      --surface:#132630;--ground:#0d1b24;--neutral:#3b5265}
-.dash h1{font-size:22px;margin:0;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
-.dash .dek{font-size:13px;color:var(--muted);margin:4px 0 0;max-width:78ch;line-height:1.45}
-.dash .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:10px 0 2px}
-.dash .kpi{border:1px solid var(--line);border-radius:3px;padding:9px 12px;background:var(--surface)}
-.dash .kpi .lab{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.3}
-.dash .kpi .val{font-size:23px;font-weight:600;line-height:1.15;margin-top:4px;color:var(--ink);
-      font-variant-numeric:tabular-nums}
-.dash .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 10px}
-.dash .tab{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13.5px;color:var(--muted);
-      background:none;border:0;padding:9px 13px;cursor:pointer;border-bottom:2px solid transparent}
-.dash .tab svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round}
-.dash .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
-.dash .pane[hidden]{display:none}
-.dash .fig{border:1px solid var(--line);border-radius:3px;background:var(--surface);
-      padding:16px 18px 12px;margin:0 0 14px}
-.dash .fignum{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-      white-space:nowrap}
-.dash .fig h3{font-size:15.5px;font-weight:600;margin:6px 0 3px;color:var(--ink);line-height:1.3}
-.dash .fig .unit{font-size:12.5px;color:var(--muted);margin:0 0 4px}
-.dash .fig .key{font-size:11.5px;color:var(--muted);margin:2px 0 8px}
-.dash .fig .key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}.dash .fig .key .sw{background:var(--accent)}.dash .fig .key .ln{width:14px;height:0;border-top:1px dashed var(--muted);border-radius:0}
-.dash .plot{width:100%;height:300px}
-.dash .plot.tall{height:520px}
-.dash .src{font-size:9.8px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
-      border-top:1px solid var(--line);padding-top:8px;margin:10px 0 0}
-.dash table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
-.dash th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
-      color:var(--muted);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line);cursor:pointer}
-.dash td{padding:7px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;color:var(--ink)}
-.dash tr:last-child td{border-bottom:0}
-.dash .num{text-align:right}
-.dash .bar{display:inline-block;height:5px;background:var(--accent);vertical-align:middle}
-.dash .toolbar{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--muted);margin:10px 0 2px}
-.dash select{font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);
-      border-radius:2px;background:var(--surface);color:var(--ink)}
-@media(max-width:760px){
-  .dash{padding:16px}
-  .dash .kpis{grid-template-columns:1fr 1fr}
-  .dash .tabs{overflow-x:auto}
-  .dash .plot{height:260px}
-  .dash .plot.tall{height:560px}
-}
 </style>
 </head>
 <body>
 <header class="site-header"><div class="wrap hd"><div class="brand"><svg viewBox="0 0 100 100" width="17" height="17" aria-hidden="true" focusable="false"><rect x="11" y="52" width="18" height="36" rx="5" fill="#FFB020"/><rect x="41" y="30" width="18" height="58" rx="5" fill="#FFB020"/><rect x="71" y="8" width="18" height="80" rx="5" fill="#FFB020"/></svg><span class="b1">Tariff incidence</span><span class="b2">&middot; Electricity subsidy &middot; 2026</span></div><div class="nav"><a class="ibtn" href="../index.html" aria-label="What happened" title="What happened"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></a><a class="ibtn" href="../mechanism/" aria-label="Mechanism" title="Mechanism"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/></svg></a><a class="ibtn" href="../alternative/" aria-label="Insights" title="Insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.6l2.1 6.1 6.1 2.1-6.1 2.1L12 19l-2.1-6.1L3.8 10.8l6.1-2.1z"/></svg></a><a class="ibtn on" href="../dashboard/" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></a><a class="ibtn" href="../incidence/" aria-label="Incidence" title="Incidence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-4M12 4v1.5M20 12h-1.5M12 20v-1.5M4 12h1.5"/></svg></a><a class="ibtn" href="../sources/" aria-label="References" title="References"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg></a><button class="tbtn" type="button" data-toggle-theme aria-label="Switch theme" title="Switch theme">&#9790;</button></div></div></header>
 
 <main class="wrap">
-<div class="dash"><h1>Tariff Incidence Dashboard</h1><div class="kpis"><div class="kpi"><div class="lab">Cases measured</div><div class="val">22</div></div><div class="kpi"><div class="lab">Below fair share</div><div class="val">21</div></div><div class="kpi"><div class="lab">Median index</div><div class="val">0.66</div></div><div class="kpi"><div class="lab">Geographic index</div><div class="val">0.90</div></div><div class="kpi"><div class="lab">Means testing</div><div class="val">1.23</div></div></div><div class="tabs" role="tablist"><button class="tab" data-pane="p-over" role="tab" aria-selected="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><span>Overview</span></button><button class="tab" data-pane="p-case" role="tab" aria-selected="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8"/></svg><span>Cases</span></button><button class="tab" data-pane="p-grp" role="tab" aria-selected="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V7M6 13V3M10 13V9M14 13V5"/></svg><span>Income groups</span></button><button class="tab" data-pane="p-ins" role="tab" aria-selected="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="8" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="13" cy="8" r="1.6"/></svg><span>Instruments</span></button></div><div class="pane" id="p-over"><figure class="fig card"><div class="fignum">Figure 1.1</div><h3>Benefit index by case</h3><p class="unit">1.00 = a fair share · 22 cases, highest at the top</p><p class="key"><i class="sw"></i>reaches a fair share <span style="margin-left:16px"><i class="ln"></i>1.00, a fair share</span></p><div class="plot tall" id="f11"></div><div class="src">Source: World Bank (2006), WPS 3878, Table 1; n = 22 cases</div></figure><figure class="fig card"><div class="fignum">Figure 1.2</div><h3>Cases by band of the benefit index</h3><p class="unit">Count of cases · 0.20 steps, last band open</p><div class="plot" id="f12"></div><div class="src">Source: World Bank (2006), WPS 3878, Table 1; n = 22 cases</div></figure></div><div class="pane" id="p-case" hidden><figure class="fig card"><div class="fignum">Figure 2.1</div><h3>Every measured case</h3><p class="unit">Index and gap to a fair share; filter by band</p><div class="toolbar"><label for="dband">Band</label><select id="dband"><option value="">All cases</option><option value="0.00-0.39">0.00-0.39</option><option value="0.40-0.59">0.40-0.59</option><option value="0.60-0.79">0.60-0.79</option><option value="0.80-0.99">0.80-0.99</option><option value="1.00">1.00</option></select><span id="dstat" style="margin-left:auto"></span></div><table><thead><tr><th>Case</th><th class="num">Index</th><th class="num">Gap</th><th></th></tr></thead><tbody><tr data-band="1.00"><td>Gujarat</td><td class="num">1.00</td><td class="num">+0.00</td><td style="width:110px"><span class="bar" style="width:100%"></span></td></tr><tr data-band="0.80-0.99"><td>Hungary</td><td class="num">0.98</td><td class="num">-0.02</td><td style="width:110px"><span class="bar" style="width:98%"></span></td></tr><tr data-band="0.80-0.99"><td>Punjab</td><td class="num">0.91</td><td class="num">-0.09</td><td style="width:110px"><span class="bar" style="width:91%"></span></td></tr><tr data-band="0.80-0.99"><td>Rajasthan</td><td class="num">0.84</td><td class="num">-0.16</td><td style="width:110px"><span class="bar" style="width:84%"></span></td></tr><tr data-band="0.80-0.99"><td>Peru</td><td class="num">0.82</td><td class="num">-0.18</td><td style="width:110px"><span class="bar" style="width:82%"></span></td></tr><tr data-band="0.60-0.79"><td>Andhra Pradesh</td><td class="num">0.78</td><td class="num">-0.22</td><td style="width:110px"><span class="bar" style="width:78%"></span></td></tr><tr data-band="0.60-0.79"><td>Karnataka</td><td class="num">0.74</td><td class="num">-0.26</td><td style="width:110px"><span class="bar" style="width:74%"></span></td></tr><tr data-band="0.60-0.79"><td>Orissa</td><td class="num">0.71</td><td class="num">-0.29</td><td style="width:110px"><span class="bar" style="width:71%"></span></td></tr><tr data-band="0.60-0.79"><td>Madhya Pradesh</td><td class="num">0.70</td><td class="num">-0.30</td><td style="width:110px"><span class="bar" style="width:70%"></span></td></tr><tr data-band="0.60-0.79"><td>Uttar Pradesh</td><td class="num">0.66</td><td class="num">-0.34</td><td style="width:110px"><span class="bar" style="width:66%"></span></td></tr><tr data-band="0.60-0.79"><td>Maharashtra</td><td class="num">0.66</td><td class="num">-0.34</td><td style="width:110px"><span class="bar" style="width:66%"></span></td></tr><tr data-band="0.60-0.79"><td>Haryana</td><td class="num">0.66</td><td class="num">-0.34</td><td style="width:110px"><span class="bar" style="width:66%"></span></td></tr><tr data-band="0.60-0.79"><td>Kerala</td><td class="num">0.65</td><td class="num">-0.35</td><td style="width:110px"><span class="bar" style="width:65%"></span></td></tr><tr data-band="0.60-0.79"><td>West Bengal</td><td class="num">0.62</td><td class="num">-0.38</td><td style="width:110px"><span class="bar" style="width:62%"></span></td></tr><tr data-band="0.40-0.59"><td>Delhi</td><td class="num">0.57</td><td class="num">-0.43</td><td style="width:110px"><span class="bar" style="width:57%"></span></td></tr><tr data-band="0.40-0.59"><td>Tamil Nadu</td><td class="num">0.53</td><td class="num">-0.47</td><td style="width:110px"><span class="bar" style="width:53%"></span></td></tr><tr data-band="0.40-0.59"><td>Honduras</td><td class="num">0.49</td><td class="num">-0.51</td><td style="width:110px"><span class="bar" style="width:49%"></span></td></tr><tr data-band="0.40-0.59"><td>Cape Verde</td><td class="num">0.48</td><td class="num">-0.52</td><td style="width:110px"><span class="bar" style="width:48%"></span></td></tr><tr data-band="0.40-0.59"><td>Bihar</td><td class="num">0.43</td><td class="num">-0.57</td><td style="width:110px"><span class="bar" style="width:43%"></span></td></tr><tr data-band="0.40-0.59"><td>Sao Tome</td><td class="num">0.41</td><td class="num">-0.59</td><td style="width:110px"><span class="bar" style="width:41%"></span></td></tr><tr data-band="0.00-0.39"><td>Rwanda</td><td class="num">0.35</td><td class="num">-0.65</td><td style="width:110px"><span class="bar" style="width:35%"></span></td></tr><tr data-band="0.00-0.39"><td>Guatemala</td><td class="num">0.20</td><td class="num">-0.80</td><td style="width:110px"><span class="bar" style="width:20%"></span></td></tr></tbody></table><div class="src">Source: World Bank (2006), WPS 3878, Table 1; n = 22 cases</div></figure></div><div class="pane" id="p-grp" hidden><figure class="fig card"><div class="fignum">Figure 3.1</div><h3>Transfer share by income group</h3><p class="unit">Per cent of transfer; Nigeria and Jharkhand</p><div class="plot" id="f21"></div><div class="src">Source: World Bank (2023), Nigeria and Jharkhand tariff incidence tables</div></figure></div><div class="pane" id="p-ins" hidden><figure class="fig card"><div class="fignum">Figure 4.1</div><h3>Index by targeting instrument</h3><p class="unit">Index, 1.00 = a fair share; mean across the cases in each class</p><p class="key"><i class="sw"></i>clears 1.00 <span style="margin-left:16px"><i class="ln"></i>1.00, a fair share</span></p><div class="plot" id="f31"></div><div class="src">Source: World Bank (2006), WPS 3878, Table 1; n = 22 cases</div></figure></div></div><script src="../vendor/echarts.min.js"></script><script>
-(function(){
-  var D = {"cases": [["Guatemala", 0.2], ["Rwanda", 0.35], ["Sao Tome", 0.41], ["Bihar", 0.43], ["Cape Verde", 0.48], ["Honduras", 0.49], ["Tamil Nadu", 0.53], ["Delhi", 0.57], ["West Bengal", 0.62], ["Kerala", 0.65], ["Uttar Pradesh", 0.66], ["Maharashtra", 0.66], ["Haryana", 0.66], ["Madhya Pradesh", 0.7], ["Orissa", 0.71], ["Karnataka", 0.74], ["Andhra Pradesh", 0.78], ["Peru", 0.82], ["Rajasthan", 0.84], ["Punjab", 0.91], ["Hungary", 0.98], ["Gujarat", 1.0]], "bins": [["0.00-0.39", 2], ["0.40-0.59", 6], ["0.60-0.79", 9], ["0.80-0.99", 4], ["1.00", 1]], "groups": [{"country": "Nigeria", "rich": 80.0, "poor": 8.0}, {"country": "Jharkhand", "rich": 60.0, "poor": 25.0}], "instruments": [["Existing consumption subsidy", 0.63], ["Geographic targeting", 0.9], ["Means testing", 1.23]]};
-  var charts = {};
-  function tok(n){
-    return getComputedStyle(document.querySelector('.dash')).getPropertyValue(n).trim();
-  }
-  function frame(){
-    return {ink:tok('--ink'),muted:tok('--muted'),line:tok('--line'),
-            accent:tok('--accent'),neutral:tok('--neutral'),amber:tok('--amber')};
-  }
-  function axisValue(t){
-    return {type:'value',axisLine:{show:false},axisTick:{show:false},
-      axisLabel:{color:t.muted,fontSize:10.5},
-      splitLine:{show:true,lineStyle:{color:t.line,opacity:.55}}};
-  }
-  function axisCat(t){
-    return {type:'category',axisLine:{show:false},axisTick:{show:false},
-      axisLabel:{color:t.muted,fontSize:10.5}};
-  }
-  function mount(id, build){
-    var el=document.getElementById(id);
-    if(!el || !el.offsetHeight){return;}
-    var c=charts[id]||(charts[id]=echarts.init(el));
-    c.setOption(build(frame()), true);
-    c.resize();
-  }
-  var builders = {
-    f11: function(t){
-      var o={
-        textStyle:{fontFamily:'Figtree,system-ui,sans-serif'},
-        animation:false,
-        grid:{left:158,right:50,top:40,bottom:28,containLabel:false},
-        tooltip:{confine:true,backgroundColor:t.ink,borderWidth:0,
-                 textStyle:{color:'#fff',fontSize:12},
-                 formatter:function(p){return p.value[1]+' &nbsp; '+p.value[0].toFixed(2);}},
-        xAxis:Object.assign(axisValue(t),{min:0.2,max:1.05,interval:0.2}),
-        yAxis:Object.assign(axisCat(t),{data:D.cases.map(function(r){return r[0];})})
-      };
-      o.series=[
-        {type:'scatter',symbolSize:7,
-         data:D.cases.map(function(r){return {value:[r[1],r[0]],
-           itemStyle:{color:r[1]>=0.995?t.accent:t.muted}};}),
-         markLine:{silent:true,symbol:'none',label:{show:false},
-           lineStyle:{color:t.muted,type:'dashed',width:1},data:[{xAxis:1}]}},
-        {type:'scatter',symbolSize:0,
-         data:D.cases.filter(function(r){return r[1]>=0.995;}).map(function(r){
-           return {value:[r[1],r[0]],label:{show:true,position:'right',distance:10,
-             formatter:r[1].toFixed(2),color:t.ink,fontSize:11.5,fontWeight:600}};})}];
-      return o;
-    },
-    f12: function(t){
-      return {
-        textStyle:{fontFamily:'Figtree,system-ui,sans-serif'},
-        animation:false,
-        grid:{left:40,right:26,top:38,bottom:28,containLabel:false},
-        tooltip:{confine:true,backgroundColor:t.ink,borderWidth:0,
-                 textStyle:{color:'#fff',fontSize:12}},
-        xAxis:Object.assign(axisCat(t),{data:D.bins.map(function(r){return r[0];})}),
-        yAxis:Object.assign(axisValue(t),{min:0,max:10,splitNumber:3}),
-        series:[{type:'bar',barMaxWidth:26,barCategoryGap:'42%',
-          data:D.bins.map(function(r){return {value:r[1],
-            itemStyle:{color:r[0]==='0.60-0.79'?t.accent:t.neutral}};}),
-          label:{show:true,position:'top',color:t.ink,fontSize:11.5,fontWeight:600}}]
-      };
-    },
-    f21: function(t){
-      return {
-        textStyle:{fontFamily:'Figtree,system-ui,sans-serif'},
-        animation:false,
-        grid:{left:96,right:70,top:46,bottom:26,containLabel:false},
-        legend:{left:0,top:0,icon:'rect',itemWidth:9,itemHeight:9,itemGap:14,
-                textStyle:{color:t.muted,fontSize:11}},
-        tooltip:{confine:true,backgroundColor:t.ink,borderWidth:0,
-                 textStyle:{color:'#fff',fontSize:12}},
-        xAxis:Object.assign(axisValue(t),{min:0,max:100,
-          axisLabel:{color:t.muted,fontSize:10.5,formatter:'{value}%'}}),
-        yAxis:Object.assign(axisCat(t),{inverse:true,data:D.groups.map(function(r){return r.country;}),
-          axisLabel:{color:t.ink,fontSize:11.5}}),
-        series:[
-          {name:'Richest 40%',type:'bar',barMaxWidth:14,barCategoryGap:'46%',
-           itemStyle:{color:t.accent},data:D.groups.map(function(r){return r.rich;}),
-           label:{show:true,position:'right',color:t.ink,fontSize:11.5,formatter:'{c}%'}},
-          {name:'Poorest 40%',type:'bar',barMaxWidth:14,barCategoryGap:'46%',
-           itemStyle:{color:t.amber},data:D.groups.map(function(r){return r.poor;}),
-           label:{show:true,position:'right',color:t.ink,fontSize:11.5,formatter:'{c}%'}}]
-      };
-    },
-    f31: function(t){
-      return {
-        textStyle:{fontFamily:'Figtree,system-ui,sans-serif'},
-        animation:false,
-        grid:{left:238,right:70,top:30,bottom:28,containLabel:false},
-        tooltip:{confine:true,backgroundColor:t.ink,borderWidth:0,
-                 textStyle:{color:'#fff',fontSize:12}},
-        xAxis:Object.assign(axisValue(t),{min:0,max:1.4}),
-        yAxis:Object.assign(axisCat(t),{inverse:true,data:D.instruments.map(function(r){return r[0];}),
-          axisLabel:{color:t.ink,fontSize:11.5}}),
-        series:[{type:'scatter',symbolSize:12,
-          data:D.instruments.map(function(r){return {value:[r[1],r[0]],
-            itemStyle:{color:r[1]>=1?t.accent:t.neutral},
-            label:{show:true,position:'right',distance:10,formatter:r[1].toFixed(2),
-              color:t.ink,fontSize:11.5,fontWeight:600}};}),
-          markLine:{silent:true,symbol:'none',label:{show:false},
-            lineStyle:{color:t.muted,type:'dashed',width:1},data:[{xAxis:1}]}}]
-      };
-    }
-  };
-  var PANES=[['f11','p-over'],['f12','p-over'],['f21','p-grp'],['f31','p-ins']];
-  function mountAll(){
-    PANES.forEach(function(p){
-      var pane=document.getElementById(p[1]);
-      if(pane && !pane.hidden){ mount(p[0],builders[p[0]]); }
-    });
-  }
-  var tabs=[].slice.call(document.querySelectorAll('.dash .tabs .tab'));
-  tabs.forEach(function(b){
-    b.addEventListener('click',function(){
-      tabs.forEach(function(x){x.setAttribute('aria-selected','false');});
-      b.setAttribute('aria-selected','true');
-      [].forEach.call(document.querySelectorAll('.dash .pane'),function(p){p.hidden=true;});
-      var pane=document.getElementById(b.getAttribute('data-pane'));
-      if(pane){pane.hidden=false;}
-      mountAll();
-    });
-  });
-  var tb=document.querySelector('.dash table');
-  if(tb){
-    var body=tb.tBodies[0], sel=document.getElementById('dband'), stat=document.getElementById('dstat');
-    function paint(){
-      if(!stat){return;}
-      var rows=[].slice.call(body.rows);
-      var shown=rows.filter(function(r){return r.style.display!=='none';});
-      var below=shown.filter(function(r){return parseFloat(r.cells[1].textContent)<1;}).length;
-      stat.textContent=shown.length+' of '+rows.length+' cases shown, '+below+' below a fair share';
-    }
-    if(sel){sel.addEventListener('change',function(){
-      [].forEach.call(body.rows,function(r){
-        r.style.display=(!sel.value||r.getAttribute('data-band')===sel.value)?'':'none';});
-      paint();});}
-    [].forEach.call(tb.tHead.rows[0].cells,function(th,i){
-      var dir=1;
-      th.addEventListener('click',function(){
-        dir=-dir;
-        var rows=[].slice.call(body.rows);
-        rows.sort(function(a,b){
-          var x=a.cells[i].textContent,y=b.cells[i].textContent,nx=parseFloat(x),ny=parseFloat(y);
-          return (isNaN(nx)||isNaN(ny)?x.localeCompare(y):nx-ny)*dir;});
-        rows.forEach(function(r){body.appendChild(r);});paint();});
-    });
-    paint();
-  }
-  mountAll();
-  window.addEventListener('resize',function(){mountAll();});
-  new MutationObserver(function(){mountAll();})
-    .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-  window.__dash = {mountAll:mountAll, charts:charts};
-})();
-</script>
+<div id="root"><div class="db-wrap"><header class="db-head"><h1>Tariff Incidence Dashboard</h1><p>22 countries and states, share of the subsidy reaching the poorest 40% against a fair share of 1.00</p></header><div dir="ltr" data-orientation="horizontal"><div role="tablist" aria-orientation="horizontal" class="inline-flex items-center text-muted-foreground h-9 rounded-lg border border-border bg-muted/80 p-1 gap-1 db-rail tabs" aria-label="Dashboard views" tabindex="-1" data-orientation="horizontal" style="outline:none"><button type="button" role="tab" aria-selected="true" aria-controls="radix-_R_2_-content-overview" data-state="active" id="radix-_R_2_-trigger-overview" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-medium transition-all focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none rounded-md px-3 py-1 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs hover:text-foreground db-tab tab" tabindex="-1" data-orientation="horizontal" data-radix-collection-item=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span>Overview</span></button><button type="button" role="tab" aria-selected="false" aria-controls="radix-_R_2_-content-db-cases" data-state="inactive" id="radix-_R_2_-trigger-db-cases" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-medium transition-all focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none rounded-md px-3 py-1 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs hover:text-foreground db-tab tab" tabindex="-1" data-orientation="horizontal" data-radix-collection-item=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-ordered" aria-hidden="true"><path d="M10 12h11"></path><path d="M10 18h11"></path><path d="M10 6h11"></path><path d="M4 10h2"></path><path d="M4 6h1v4"></path><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg><span>Cases</span></button><button type="button" role="tab" aria-selected="false" aria-controls="radix-_R_2_-content-groups" data-state="inactive" id="radix-_R_2_-trigger-groups" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-medium transition-all focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none rounded-md px-3 py-1 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs hover:text-foreground db-tab tab" tabindex="-1" data-orientation="horizontal" data-radix-collection-item=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Income groups</span></button><button type="button" role="tab" aria-selected="false" aria-controls="radix-_R_2_-content-instruments" data-state="inactive" id="radix-_R_2_-trigger-instruments" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs font-medium transition-all focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none rounded-md px-3 py-1 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-2xs hover:text-foreground db-tab tab" tabindex="-1" data-orientation="horizontal" data-radix-collection-item=""><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-horizontal" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg><span>Instruments</span></button></div><div data-state="active" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-_R_2_-trigger-overview" id="radix-_R_2_-content-overview" tabindex="0" class="mt-3 focus-visible:outline-none" style="animation-duration:0s"><div id="kpis" class="db-kpis"><div class="db-kpi kpi"><p class="db-kpi-title t">Cases</p><p class="db-kpi-value k">22</p><p class="db-kpi-note d">22 countries and states</p></div><div class="db-kpi kpi"><p class="db-kpi-title t">Below a fair share</p><p class="db-kpi-value k">21</p><p class="db-kpi-note d down">1 case reaches parity</p></div><div class="db-kpi kpi"><p class="db-kpi-title t">Median index</p><p class="db-kpi-value k">0.66</p><p class="db-kpi-note d down">0.66 against 1.00</p></div><div class="db-kpi kpi"><p class="db-kpi-title t">Geographic targeting</p><p class="db-kpi-value k">0.90</p><p class="db-kpi-note d up">best instrument</p></div><div class="db-kpi kpi"><p class="db-kpi-title t">Means testing</p><p class="db-kpi-value k">1.23</p><p class="db-kpi-note d up">above parity</p></div></div><div class="db-grid2"><div class="rounded-2xl border border-zinc-200/90 bg-white text-zinc-950 shadow-2xs transition-colors dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 db-panel card"><div class="flex flex-col space-y-1.5 p-6 db-panel-head"><h3 class="text-lg font-semibold leading-none tracking-tight text-zinc-900 dark:text-zinc-100 db-panel-title">Cases by band of the benefit index</h3><p class="db-panel-unit">Count of cases</p></div><div class="p-6 pt-0 db-panel-body"><svg viewBox="0 0 560 200" class="db-bars" role="img" aria-label="Cases, 5 bars"><g><line x1="38" x2="550" y1="164" y2="164" class="grid"></line><text x="32" y="167.5" class="tick" text-anchor="end">0</text></g><g><line x1="38" x2="550" y1="94" y2="94" class="grid"></line><text x="32" y="97.5" class="tick" text-anchor="end">5</text></g><g><line x1="38" x2="550" y1="24" y2="24" class="grid"></line><text x="32" y="27.5" class="tick" text-anchor="end">10</text></g><g><rect x="56.432" y="136" width="65.536" height="28" rx="2" class="fill"></rect><text x="89.2" y="131" class="val" text-anchor="middle">2</text><text x="89.2" y="178" class="tick" text-anchor="middle">00-40</text></g><g><rect x="158.832" y="80" width="65.536" height="84" rx="2" class="fill"></rect><text x="191.6" y="75" class="val" text-anchor="middle">6</text><text x="191.6" y="178" class="tick" text-anchor="middle">40-60</text></g><g><rect x="261.232" y="38" width="65.536" height="126" rx="2" class="fill"></rect><text x="294" y="33" class="val" text-anchor="middle">9</text><text x="294" y="178" class="tick" text-anchor="middle">60-80</text></g><g><rect x="363.63200000000006" y="108" width="65.536" height="56" rx="2" class="fill"></rect><text x="396.4000000000001" y="103" class="val" text-anchor="middle">4</text><text x="396.4000000000001" y="178" class="tick" text-anchor="middle">80-99</text></g><g><rect x="466.03200000000004" y="150" width="65.536" height="14" rx="2" class="fill"></rect><text x="498.80000000000007" y="145" class="val" text-anchor="middle">1</text><text x="498.80000000000007" y="178" class="tick" text-anchor="middle">100</text></g></svg></div></div><div class="rounded-2xl border border-zinc-200/90 bg-white text-zinc-950 shadow-2xs transition-colors dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 db-panel card"><div class="flex flex-col space-y-1.5 p-6 db-panel-head"><h3 class="text-lg font-semibold leading-none tracking-tight text-zinc-900 dark:text-zinc-100 db-panel-title">The six best served cases</h3><p class="db-panel-unit">Benefit index, 1.00 is a fair share</p></div><div class="p-6 pt-0 db-panel-body"><table class="db-cases"><thead><tr><th>Case</th><th class="num">Benefit index</th><th class="scale">Against a fair share of 1.00</th></tr></thead><tbody><tr><td>Gujarat</td><td class="num">1.00</td><td class="scale"><span class="db-bar" style="width:100%"></span></td></tr><tr><td>Hungary</td><td class="num">0.98</td><td class="scale"><span class="db-bar" style="width:98%"></span></td></tr><tr><td>Punjab</td><td class="num">0.91</td><td class="scale"><span class="db-bar" style="width:91%"></span></td></tr><tr><td>Rajasthan</td><td class="num">0.84</td><td class="scale"><span class="db-bar" style="width:84%"></span></td></tr><tr><td>Peru</td><td class="num">0.82</td><td class="scale"><span class="db-bar" style="width:82%"></span></td></tr><tr><td>Andhra Pradesh</td><td class="num">0.78</td><td class="scale"><span class="db-bar" style="width:78%"></span></td></tr></tbody></table></div></div></div></div><div data-state="inactive" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-_R_2_-trigger-db-cases" hidden="" id="radix-_R_2_-content-db-cases" tabindex="0" class="mt-3 focus-visible:outline-none"></div><div data-state="inactive" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-_R_2_-trigger-groups" hidden="" id="radix-_R_2_-content-groups" tabindex="0" class="mt-3 focus-visible:outline-none"></div><div data-state="inactive" data-orientation="horizontal" role="tabpanel" aria-labelledby="radix-_R_2_-trigger-instruments" hidden="" id="radix-_R_2_-content-instruments" tabindex="0" class="mt-3 focus-visible:outline-none"></div></div></div></div>
 
 </main>
 <footer class="site-foot"><div class="wrap ft"><div class="foot-l"><p class="foot-disc">This page republishes published tariff and subsidy data for information only: not investment or policy advice, and no warranty of accuracy, completeness or timeliness, since sources may be revised. An independent personal project, not affiliated with the World Bank, IISD or any government named in the figures.</p></div><div class="foot-r"><p class="foot-src">Built December 2026. Sources: World Bank (2023) tariff and subsidy incidence data; IISD Global Subsidies Initiative studies. <a href="../sources/">References</a>.</p><p class="foot-legal">H&eacute;bergeur&nbsp;: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p></div></div></footer>
@@ -390,5 +183,5 @@ function paint(){var n=body.rows.length;if(count)count.textContent=n+' countries
   dir=-dir;rows.forEach(function(r){body.appendChild(r);});paint();});});
 paint();})();
 </script>
-</body>
+<script type="module" src="../assets/app/story.js"></script></body>
 </html>

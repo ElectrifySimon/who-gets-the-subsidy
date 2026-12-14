@@ -1,2 +1,5 @@
-shots/
 __pycache__/
+shots/
+web/.cache/
+web/dist/
+web/node_modules/
